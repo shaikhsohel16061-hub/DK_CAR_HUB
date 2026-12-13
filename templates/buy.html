@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Verified Used Cars | DK CAR HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #4F1D7A;
+            --brand-accent: #7C3AED;
+            --brand-dark: #2E054E;
+            --brand-soft: #F3E8FF;
+            --whatsapp-green: #16A34A;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --bg-page: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .admin-mode-bar {
+            background: #1E1B4B;
+            color: #FFFFFF;
+            padding: 10px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-mode-bar a {
+            background: #7C3AED;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 8px 14px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .navbar {
+            background: #FFFFFF;
+            padding: 14px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .city-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F8FAFC;
+            border: 1.5px solid var(--border-color);
+            padding: 6px 14px;
+            min-height: 44px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .city-pill select {
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--brand-primary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 18px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
+        .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
+
+        .buy-hero {
+            background:
+                linear-gradient(135deg, rgba(46, 5, 78, 0.93) 0%, rgba(27, 20, 100, 0.91) 100%),
+                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
+            color: #FFFFFF;
+            padding: 64px 24px 72px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .buy-hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .buy-hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 620px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .btn-primary-large {
+            background: #FFFFFF;
+            color: var(--brand-primary);
+            text-decoration: none;
+            padding: 15px 28px;
+            min-height: 48px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 52px 24px 12px;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-top h2 { font-size: 26px; font-weight: 800; }
+        .section-top p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+        .view-all-link { color: var(--brand-primary); font-weight: 700; font-size: 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+        .budget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .budget-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .budget-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--brand-accent);
+        }
+
+        .budget-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--brand-accent); }
+        .budget-amount { font-size: 22px; font-weight: 800; }
+        .budget-sub { font-size: 13px; color: var(--text-muted); }
+
+        .quick-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+        }
+
+        .type-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            min-height: 48px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-accent);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 22px;
+            margin-bottom: 56px;
+        }
+
+        .feat-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .feat-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 205px;
+            background: #0F172A;
+            overflow: hidden;
+        }
+
+        .feat-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .feat-img-wrap.is-sold img {
+            opacity: 0.72;
+        }
+
+        .sold-ribbon {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #DC2626;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            z-index: 6;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
+        }
+
+        .feat-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.94);
+            color: #0F172A;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+            z-index: 5;
+        }
+
+        .feat-arrow.prev { left: 10px; }
+        .feat-arrow.next { right: 10px; }
+
+        .feat-photo-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            z-index: 5;
+        }
+
+        .feat-link-area { text-decoration: none; color: inherit; display: block; }
+        .feat-body { padding: 18px; }
+        .feat-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+        .feat-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+
+        .feat-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .feat-price { font-size: 22px; font-weight: 800; color: var(--brand-primary); }
+        .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
+        .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
+
+        /* ADMIN-ONLY CONTROLS ON CARD */
+        .admin-card-controls {
+            background: #F5F3FF;
+            border-top: 1.5px solid #DDD6FE;
+            padding: 12px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .adm-btn {
+            padding: 10px;
+            min-height: 44px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .adm-edit { background: #3B82F6; color: #FFFFFF; }
+        .adm-photo { background: #4F1D7A; color: #FFFFFF; }
+        .adm-sold { background: #F59E0B; color: #FFFFFF; }
+        .adm-sold.is-sold { background: #10B981; color: #FFFFFF; }
+        .adm-del { background: #EF4444; color: #FFFFFF; }
+
+        .admin-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .admin-modal-card {
+            background: #FFFFFF;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 24px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .admin-form-grid input,
+        .admin-form-grid textarea {
+            width: 100%;
+            padding: 10px 12px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .admin-form-grid label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-mode-bar {
+                padding: 8px 12px;
+                font-size: 11px;
+                gap: 6px;
+            }
+            .admin-mode-bar a {
+                min-height: 34px;
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+            .navbar {
+                padding: 10px 12px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .nav-left {
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: nowrap;
+            }
+            .logo {
+                height: 34px;
+            }
+            .city-pill {
+                min-height: 34px;
+                padding: 4px 10px;
+                font-size: 12px;
+                border-radius: 10px;
+            }
+            .city-pill select {
+                font-size: 12px;
+            }
+            .nav-actions {
+                width: 100%;
+                gap: 6px;
+            }
+            .nav-btn {
+                flex: 1;
+                min-height: 36px;
+                padding: 7px 10px;
+                font-size: 12px;
+                border-radius: 9px;
+            }
+            .buy-hero {
+                padding: 32px 14px 36px;
+            }
+            .buy-hero h1 {
+                font-size: 24px;
+                margin-bottom: 8px;
+            }
+            .buy-hero p {
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+            .btn-primary-large {
+                width: 100%;
+                min-height: 40px;
+                font-size: 13px;
+                padding: 10px 14px;
+                border-radius: 10px;
+            }
+            .section {
+                padding: 20px 12px 6px;
+            }
+            .section-top {
+                margin-bottom: 12px;
+                gap: 4px;
+            }
+            .section-top h2 {
+                font-size: 17px;
+            }
+            .section-top p {
+                font-size: 12px;
+                margin-top: 2px;
+            }
+            .view-all-link {
+                min-height: 28px;
+                font-size: 12px;
+            }
+
+            /* Compact Budget Filter Cards on Mobile */
+            .budget-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .budget-card {
+                padding: 10px 11px;
+                border-radius: 12px;
+                gap: 2px;
+            }
+            .budget-tag {
+                font-size: 9px;
+                letter-spacing: 0.02em;
+            }
+            .budget-amount {
+                font-size: 14px;
+                line-height: 1.25;
+            }
+            .budget-sub {
+                font-size: 10.5px;
+                line-height: 1.3;
+            }
+
+            /* Compact Transmission & Fuel Filter Pills on Mobile */
+            .quick-pills-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 7px;
+            }
+            .type-card {
+                min-height: 36px;
+                padding: 7px 8px;
+                font-size: 11.5px;
+                border-radius: 10px;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                margin-bottom: 28px;
+            }
+            .feat-img-wrap {
+                height: 190px;
+            }
+            .feat-body {
+                padding: 14px;
+            }
+            .feat-title {
+                font-size: 17px;
+            }
+            .feat-price {
+                font-size: 19px;
+            }
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+            input, select, textarea {
+                font-size: 14px !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .quick-pills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% if is_admin is sameas true %}
+    <div class="admin-mode-bar">
+        <span>&#128274; Admin Mode Active — Edit Details, Upload Photos, Mark Sold, or Delete Any Vehicle</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <a href="/admin">&larr; Admin Dashboard</a>
+            <a href="/logout" style="background:#DC2626;">Admin Logout</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/home" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--brand-primary);font-weight:800;font-size:20px;">
+                <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
+                <span>DK CAR HUB</span>
+            </a>
+
+            <div class="city-pill">
+                <span>&#128205;</span>
+                <select id="buyCitySelect" aria-label="City">
+                    <option value="">All Cities</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Nizamabad">Nizamabad</option>
+                    <option value="Latur">Latur</option>
+                    <option value="Nanded">Nanded</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/home" class="nav-btn home">Home</a>
+            <a href="/cars" id="navAllCarsBtn" class="nav-btn catalog">Browse All Cars &rarr;</a>
+        </div>
+    </nav>
+
+    <section class="buy-hero">
+        <div class="hero-badge">DK Assured Quality</div>
+        <h1>Buy Verified Used Cars in <span id="buyHeroCity">All Cities</span></h1>
+        <p>Every vehicle is inspected, verified for clean RC history, and available with instant EMI calculation and direct seller support.</p>
+        <div class="hero-cta-group">
+            <a href="/cars" id="heroBrowseBtn" class="btn-primary-large">
+                Explore Full Car Catalog ({{ vehicles|length }} Listed) &rarr;
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Shop by Budget</h2>
+                <p>Find quality-checked cars that fit your monthly EMI plan</p>
+            </div>
+            <a href="/cars" class="view-all-link">View All &rarr;</a>
+        </div>
+
+        <div class="budget-grid">
+            <a href="/cars?price=3" class="budget-card dynamic-link" data-base="/cars?price=3">
+                <span class="budget-tag">Value Picks</span>
+                <span class="budget-amount">Under ₹3 Lakhs</span>
+                <span class="budget-sub">Ideal first &amp; city commute cars</span>
+            </a>
+            <a href="/cars?price=5" class="budget-card dynamic-link" data-base="/cars?price=5">
+                <span class="budget-tag">Most Popular</span>
+                <span class="budget-amount">Under ₹5 Lakhs</span>
+                <span class="budget-sub">Top-selling hatchbacks &amp; sedans</span>
+            </a>
+            <a href="/cars?price=10" class="budget-card dynamic-link" data-base="/cars?price=10">
+                <span class="budget-tag">Family Upgrade</span>
+                <span class="budget-amount">Under ₹10 Lakhs</span>
+                <span class="budget-sub">Compact SUVs &amp; automatic sedans</span>
+            </a>
+            <a href="/cars?price=25" class="budget-card dynamic-link" data-base="/cars?price=25">
+                <span class="budget-tag">Premium Range</span>
+                <span class="budget-amount">₹10L – ₹25 Lakhs</span>
+                <span class="budget-sub">Full-size SUVs &amp; luxury models</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Browse by Transmission &amp; Fuel</h2>
+                <p>Jump straight to the driving experience you prefer</p>
+            </div>
+        </div>
+
+        <div class="quick-pills-grid">
+            <a href="/cars?transmission=Manual" class="type-card dynamic-link" data-base="/cars?transmission=Manual">Manual Cars</a>
+            <a href="/cars?transmission=Automatic" class="type-card dynamic-link" data-base="/cars?transmission=Automatic">Automatic Cars</a>
+            <a href="/cars?fuel=Petrol" class="type-card dynamic-link" data-base="/cars?fuel=Petrol">Petrol Cars</a>
+            <a href="/cars?fuel=Diesel" class="type-card dynamic-link" data-base="/cars?fuel=Diesel">Diesel Cars</a>
+            <a href="/cars?fuel=CNG" class="type-card dynamic-link" data-base="/cars?fuel=CNG">CNG Cars</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Latest Verified Arrivals ({{ vehicles|length }})</h2>
+                <p>Use arrows to view all uploaded photos, or click any car to open full specs &amp; EMI options</p>
+            </div>
+            <a href="/cars" class="view-all-link">See All {{ vehicles|length }} Cars &rarr;</a>
+        </div>
+
+        <div class="featured-grid">
+            {% for car in vehicles %}
+            {% set card_pics = all_photos_map.get(car[0]|string, [car[14]] if car[14] else ['bmw-dark.jpg']) %}
+            {% if card_pics|length == 0 %}
+                {% set card_pics = ['bmw-dark.jpg'] %}
+            {% endif %}
+            {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
+
+            <div class="feat-card">
+                <div class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos='{{ card_pics[:6] | tojson }}' data-idx="0">
+                    {% if car[15] == 'Sold' %}
+                    <span class="sold-ribbon">SOLD OUT</span>
+                    {% endif %}
+                    <a
+                        href="/cars"
+                        class="feat-link-area"
+                        onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')"
+                    >
+                        <img
+                            src="/static/uploads/{{ card_pics[0] }}"
+                            alt="{{ car[4] }} {{ car[5] }}"
+                            onerror="this.src='/static/uploads/bmw-dark.jpg';"
+                        >
+                    </a>
+                    {% if card_pics|length > 1 %}
+                    <button type="button" class="feat-arrow prev" onclick="stepFeaturedPhoto(this.parentElement, -1)">&#8249;</button>
+                    <button type="button" class="feat-arrow next" onclick="stepFeaturedPhoto(this.parentElement, 1)">&#8250;</button>
+                    {% endif %}
+                    <span class="feat-photo-badge">1 / {{ card_pics[:6]|length }}</span>
+                </div>
+
+                <a
+                    href="/cars"
+                    class="feat-link-area"
+                    onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')"
+                >
+                    <div class="feat-body">
+                        <div class="feat-title">{{ car[4] }} {{ car[5] }} ({{ car[6] }})</div>
+                        <div class="feat-meta">
+                            {{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[11] }}
+                        </div>
+                        <div class="feat-footer">
+                            <span class="feat-price">₹{{ car[13] }}</span>
+                            {% if car[15] == 'Sold' %}
+                            <span class="feat-cta sold-text">Marked Sold</span>
+                            {% else %}
+                            <span class="feat-cta">View Photos &amp; EMI &rarr;</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+
+                {% if is_admin is sameas true %}
+                <div class="admin-card-controls">
+                    <button
+                        type="button"
+                        class="adm-btn adm-edit"
+                        onclick='openAdminEditModal({{ car | tojson }})'
+                    >Edit Details</button>
+
+                    <button
+                        type="button"
+                        class="adm-btn adm-photo"
+                        onclick="openAdminPhotoModal({{ car[0] }}, '{{ car[4] }} {{ car[5] }}', {{ card_pics[:6]|length }})"
+                    >+ Photos ({{ card_pics[:6]|length }}/6)</button>
+
+                    <a
+                        href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/buy"
+                        class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}"
+                    >{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</a>
+
+                    <a
+                        href="/admin/inventory/delete/{{ car[0] }}?next=/buy"
+                        class="adm-btn adm-del"
+                        onclick="return confirm('Permanently delete {{ car[4] }} {{ car[5] }}?');"
+                    >Delete Car</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if is_admin is sameas true %}
+    <!-- ADMIN EDIT MODAL -->
+    <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
+        <div class="admin-modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:20px;font-weight:800;">Edit Vehicle Details</h3>
+                <button type="button" onclick="document.getElementById('adminEditModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+            </div>
+            <form id="adminEditForm" method="POST">
+                <input type="hidden" name="next_page" value="/buy">
+                <div class="admin-form-grid">
+                    <div><label>Brand</label><input type="text" name="brand" id="edBrand" required></div>
+                    <div><label>Model</label><input type="text" name="model" id="edModel" required></div>
+                    <div><label>Reg Year</label><input type="text" name="reg_year" id="edYear" required></div>
+                    <div><label>Fuel Type</label><input type="text" name="fuel_type" id="edFuel" required></div>
+                    <div><label>Transmission</label><input type="text" name="transmission" id="edTrans" required></div>
+                    <div><label>KM Driven</label><input type="text" name="km_driven" id="edKm" required></div>
+                    <div><label>Owner</label><input type="text" name="owner_type" id="edOwner"></div>
+                    <div><label>Location</label><input type="text" name="location" id="edLoc" required></div>
+                    <div style="grid-column:1/-1;"><label>Selling Price (₹)</label><input type="text" name="selling_price" id="edPrice" required></div>
+                    <div style="grid-column:1/-1;"><label>Description</label><textarea name="description" id="edDesc" rows="3"></textarea></div>
+                </div>
+                <button type="submit" style="margin-top:16px;width:100%;padding:13px;min-height:48px;background:var(--brand-primary);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN UPLOAD PHOTOS MODAL -->
+    <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
+        <div class="admin-modal-card" style="max-width:440px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:18px;font-weight:800;" id="photoModalTitle">Upload Vehicle Photos</h3>
+                <button type="button" onclick="document.getElementById('adminPhotoModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+            </div>
+            <p id="photoModalInfo" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+            <form id="adminPhotoForm" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="next_page" value="/buy">
+                <input type="file" name="extra_photos" accept="image/*" multiple required style="width:100%;padding:12px;border:1.5px dashed #C084FC;border-radius:12px;margin-bottom:14px;">
+                <button type="submit" style="width:100%;padding:13px;min-height:48px;background:var(--brand-primary);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer;">Upload Photos</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        const buyCitySelect = document.getElementById('buyCitySelect');
+        const buyHeroCity = document.getElementById('buyHeroCity');
+        const heroBrowseBtn = document.getElementById('heroBrowseBtn');
+        const navAllCarsBtn = document.getElementById('navAllCarsBtn');
+        const dynamicLinks = document.querySelectorAll('.dynamic-link');
+
+        function trackBuyerInquiry(carTitle, location) {
+            const payload = JSON.stringify({ car: carTitle, location: location || "" });
+            if (navigator.sendBeacon) {
+                const blob = new Blob([payload], { type: 'application/json' });
+                navigator.sendBeacon('/track-buyer', blob);
+            }
+            fetch('/track-buyer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: payload
+            }).catch(() => {});
+        }
+
+        function syncCityLinks(city) {
+            buyHeroCity.textContent = city ? city : 'All Cities';
+            const cityParam = city ? `?city=${encodeURIComponent(city)}` : '';
+            heroBrowseBtn.href = `/cars${cityParam}`;
+            navAllCarsBtn.href = `/cars${cityParam}`;
+
+            dynamicLinks.forEach(link => {
+                const base = link.getAttribute('data-base');
+                link.href = city ? `${base}&city=${encodeURIComponent(city)}` : base;
+            });
+        }
+
+        function stepFeaturedPhoto(wrap, delta) {
+            const photos = JSON.parse(wrap.dataset.photos || '[]');
+            if (photos.length <= 1) return;
+            let idx = (parseInt(wrap.dataset.idx || '0') + delta + photos.length) % photos.length;
+            wrap.dataset.idx = idx;
+            wrap.querySelector('img').src = `/static/uploads/${photos[idx]}`;
+            const badge = wrap.querySelector('.feat-photo-badge');
+            if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        {% if is_admin is sameas true %}
+        function openAdminEditModal(car) {
+            document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
+            document.getElementById('edBrand').value = car[4] || '';
+            document.getElementById('edModel').value = car[5] || '';
+            document.getElementById('edYear').value = car[6] || '';
+            document.getElementById('edFuel').value = car[7] || '';
+            document.getElementById('edTrans').value = car[8] || '';
+            document.getElementById('edKm').value = car[9] || '';
+            document.getElementById('edOwner').value = car[10] || '';
+            document.getElementById('edLoc').value = car[11] || '';
+            document.getElementById('edDesc').value = car[12] || '';
+            document.getElementById('edPrice').value = car[13] || '';
+            document.getElementById('adminEditModal').style.display = 'flex';
+        }
+
+        function openAdminPhotoModal(id, title, count) {
+            document.getElementById('adminPhotoForm').action = `/admin/inventory/upload-photos/${id}`;
+            document.getElementById('photoModalTitle').textContent = `Add Photos: ${title}`;
+            document.getElementById('photoModalInfo').textContent = `Currently ${count}/6 photos uploaded. You can add up to ${Math.max(0, 6 - count)} more.`;
+            document.getElementById('adminPhotoModal').style.display = 'flex';
+        }
+        {% endif %}
+
+        // Always start on "All Cities" ("") when loading the Buy page
+        buyCitySelect.value = '';
+        syncCityLinks('');
+
+        buyCitySelect.addEventListener('change', (e) => {
+            syncCityLinks(e.target.value);
+        });
+    </script>
+
+</body>
+
+</html>

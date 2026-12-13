@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DK AUTO HUB - EMI Calculator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#08142f;
+    color:white;
+    font-family:Arial,sans-serif;
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:#1b2945;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,191,255,.35);
+}
+
+h1{
+    text-align:center;
+    color:#00BFFF;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    background:#ff9800;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e68900;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#0f172a;
+    border-radius:10px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#00ff88;
+}
+
+.home-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#00BFFF;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧮 EMI Calculator</h1>
+
+<form method="POST">
+
+<input
+type="hidden"
+name="vehicle_price"
+value="{{ vehicle_price }}">
+
+<input
+type="number"
+name="loan_amount"
+value="{{ vehicle_price }}"
+placeholder="Loan Amount"
+required>
+
+<input
+type="number"
+step="0.01"
+name="interest_rate"
+placeholder="Interest Rate (%)"
+required>
+
+<input
+type="number"
+name="months"
+placeholder="Loan Tenure (Months)"
+required>
+
+<button type="submit">
+🧮 Calculate EMI
+</button>
+
+</form>
+
+{% if emi %}
+
+<div class="result">
+
+Monthly EMI: ₹{{ emi }}
+
+</div>
+
+{% endif %}
+
+<a href="/cars" class="home-btn">
+🚗 Back to Cars
+</a>
+
+</div>
+
+</body>
+
+</html>
