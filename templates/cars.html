@@ -39,7 +39,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ADMIN TOP BANNER */
         .admin-mode-bar {
             background: #1E1B4B;
             color: #FFFFFF;
@@ -65,7 +64,6 @@
             font-size: 12px;
         }
 
-        /* NAVBAR */
         .navbar {
             background: #FFFFFF;
             padding: 14px 48px;
@@ -146,7 +144,6 @@
             color: #FFFFFF;
         }
 
-        /* HEADER BANNER */
         .page-header {
             background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
             color: #FFFFFF;
@@ -166,7 +163,6 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
-        /* FLOATING FILTER BAR */
         .filter-wrapper {
             max-width: 1220px;
             margin: -38px auto 28px;
@@ -235,7 +231,6 @@
             color: var(--brand-primary);
         }
 
-        /* RESULTS BAR */
         .results-meta {
             max-width: 1220px;
             margin: 0 auto 18px;
@@ -253,7 +248,6 @@
             font-weight: 800;
         }
 
-        /* CAR GRID */
         .cars-grid {
             max-width: 1220px;
             margin: 0 auto 64px;
@@ -303,7 +297,6 @@
             transform: scale(1.04);
         }
 
-        /* CARD PHOTO NEXT/PREV ARROWS */
         .card-arrow {
             position: absolute;
             top: 50%;
@@ -479,7 +472,6 @@
             border-color: var(--brand-accent);
         }
 
-        /* INLINE SINGLE-LINE EMI CALCULATOR */
         .card-emi-strip {
             background: #F8FAFC;
             border: 1px solid var(--border-color);
@@ -532,7 +524,6 @@
             font-size: 14px;
         }
 
-        /* CALL & WHATSAPP BUTTONS */
         .contact-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -589,7 +580,6 @@
             border: 1px solid #FECACA;
         }
 
-        /* ADMIN-ONLY CONTROLS ON CARD */
         .admin-card-controls {
             background: #F5F3FF;
             border-top: 1.5px solid #DDD6FE;
@@ -620,7 +610,6 @@
         .adm-sold.is-sold { background: #10B981; color: #FFFFFF; }
         .adm-del { background: #EF4444; color: #FFFFFF; }
 
-        /* EMPTY STATE */
         .empty-state {
             grid-column: 1 / -1;
             background: #FFFFFF;
@@ -642,7 +631,6 @@
             margin-bottom: 18px;
         }
 
-        /* MULTI-PHOTO DETAIL MODAL */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -876,7 +864,6 @@
             font-weight: 800;
         }
 
-        /* DUAL CALL NUMBERS MODAL */
         .call-modal-backdrop {
             display: none;
             position: fixed;
@@ -998,7 +985,6 @@
             font-weight: 700;
         }
 
-        /* ADMIN EDIT / UPLOAD MODALS */
         .admin-modal-backdrop {
             display: none;
             position: fixed;
@@ -1197,7 +1183,6 @@
     </div>
     {% endif %}
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <a href="/home" style="text-decoration:none;">
             <img
@@ -1221,13 +1206,11 @@
         </div>
     </nav>
 
-    <!-- HEADER BANNER -->
     <header class="page-header">
         <h1>Available Cars Catalog</h1>
         <p>Filter by brand, transmission, fuel type, city, or budget — click any car for multiple photos</p>
     </header>
 
-    <!-- FILTER BAR -->
     <div class="filter-wrapper">
         <div class="filter-bar">
             <div class="filter-group">
@@ -1295,13 +1278,11 @@
         </div>
     </div>
 
-    <!-- RESULTS COUNT -->
     <div class="results-meta">
         <div class="results-count">Showing <span id="visibleCount">{{ vehicles|length }}</span> Vehicle(s)</div>
         <div>Click any car card to view full photo gallery</div>
     </div>
 
-    <!-- CARS GRID -->
     <div class="cars-grid" id="carsGrid">
         {% set photos_lookup = extra_photos_map | default({}) %}
 
@@ -1311,6 +1292,8 @@
         {% if all_photos|length == 0 %}
             {% set all_photos = ['bmw-dark.jpg'] %}
         {% endif %}
+        {% set first_photo = all_photos[0] %}
+        {% set first_photo_src = first_photo if first_photo.startswith('http') else url_for('static', filename='uploads/' ~ first_photo) %}
 
         <div
             class="car-card"
@@ -1339,7 +1322,7 @@
                 <span class="sold-ribbon">SOLD OUT</span>
                 {% endif %}
                 <img
-                    src="/static/uploads/{{ all_photos[0] }}"
+                    src="{{ first_photo_src }}"
                     alt="{{ car[4] }} {{ car[5] }}"
                     onerror="this.src='/static/uploads/bmw-dark.jpg';"
                 >
@@ -1603,7 +1586,6 @@
     </div>
 
     {% if is_admin is sameas true %}
-    <!-- ADMIN EDIT DETAILS MODAL -->
     <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1629,7 +1611,6 @@
         </div>
     </div>
 
-    <!-- ADMIN UPLOAD PHOTOS MODAL -->
     <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card" style="max-width:440px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1652,13 +1633,24 @@
         }
 
         const WHATSAPP_NUMBER = "917013953342";
+        const FALLBACK_PHOTO_URL = "/static/uploads/bmw-dark.jpg";
+
+        function resolvePhotoUrl(photoRef) {
+            const val = String(photoRef || "").trim();
+            if (!val) return FALLBACK_PHOTO_URL;
+            if (val.startsWith("http://") || val.startsWith("https://")) return val;
+            if (val.startsWith("/")) return val;
+            return `/static/uploads/${val}`;
+        }
 
         function stepCardPhoto(wrap, delta) {
             const photos = JSON.parse(wrap.dataset.photos || '[]');
             if (photos.length <= 1) return;
             let idx = (parseInt(wrap.dataset.idx || '0') + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
-            wrap.querySelector('img').src = `/static/uploads/${photos[idx]}`;
+            const img = wrap.querySelector('img');
+            img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
+            img.src = resolvePhotoUrl(photos[idx]);
             const counter = wrap.querySelector('.photo-counter-text');
             if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
         }
@@ -1799,7 +1791,6 @@
                 filterPrice.value = String(pLakhs);
             }
         }
-        // Default to All Cities ("") unless an explicit city query param is provided
         filterLocation.value = "";
         const initialCity = (urlParams.get('city') || urlParams.get('location') || "").trim();
         if (initialCity && initialCity.toLowerCase() !== "all cities" && initialCity.toLowerCase() !== "all locations") {
@@ -1930,15 +1921,15 @@
             const thumbStrip = document.getElementById('modalThumbStrip');
             const currentFile = currentModalPhotos[currentPhotoIdx];
 
-            mainImg.src = `/static/uploads/${currentFile}`;
-            mainImg.onerror = () => { mainImg.src = '/static/uploads/bmw-dark.jpg'; };
+            mainImg.onerror = () => { mainImg.src = FALLBACK_PHOTO_URL; };
+            mainImg.src = resolvePhotoUrl(currentFile);
 
             thumbStrip.innerHTML = "";
             currentModalPhotos.forEach((file, idx) => {
                 const img = document.createElement('img');
-                img.src = `/static/uploads/${file}`;
+                img.src = resolvePhotoUrl(file);
                 img.className = `thumb-item ${idx === currentPhotoIdx ? 'active' : ''}`;
-                img.onerror = () => { img.src = '/static/uploads/bmw-dark.jpg'; };
+                img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
                 img.onclick = () => {
                     currentPhotoIdx = idx;
                     renderModalGallery();
