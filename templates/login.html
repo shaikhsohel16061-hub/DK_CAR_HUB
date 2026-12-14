@@ -50,6 +50,7 @@
 
         .left {
             flex: 1.05;
+            order: 1;
             background:
                 linear-gradient(160deg, rgba(46, 5, 78, 0.92) 0%, rgba(27, 20, 100, 0.94) 100%),
                 url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
@@ -138,6 +139,7 @@
 
         .right {
             flex: 0.95;
+            order: 2;
             padding: 46px 52px;
             display: flex;
             flex-direction: column;
@@ -336,13 +338,80 @@
         }
 
         @media (max-width: 900px) {
-            body { padding: 12px; }
-            .container { flex-direction: column; border-radius: 20px; }
-            .left { padding: 36px 24px; }
-            .left h1 { font-size: 32px; }
-            .left-footer { display: none; }
-            .right { padding: 32px 24px; }
-            .contact-footer { flex-direction: column; gap: 12px; text-align: center; }
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+
+            /* Show login form first on mobile, then "Find Your Perfect Car" below */
+            .right {
+                order: 1;
+                padding: 24px 20px;
+            }
+
+            .left {
+                order: 2;
+                padding: 28px 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+            }
+
+            .top-bar-right {
+                margin-bottom: 18px;
+            }
+
+            .logo {
+                height: 48px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+
+            .form-subtitle {
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+
+            .input-group {
+                margin-bottom: 14px;
+            }
+
+            button[type="submit"] {
+                padding: 14px 20px;
+            }
+
+            .contact-footer {
+                margin-top: 20px;
+                padding-top: 14px;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .badge-pill {
+                margin-bottom: 16px;
+            }
+
+            .left h1 {
+                font-size: 30px;
+            }
+
+            .left-subtitle {
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+
+            .features {
+                gap: 12px;
+            }
+
+            .left-footer {
+                display: none;
+            }
         }
     </style>
 </head>
