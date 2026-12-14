@@ -35,7 +35,6 @@
             color: var(--text-main);
         }
 
-        /* TOP NAVBAR */
         .navbar {
             background: #FFFFFF;
             padding: 14px 32px;
@@ -73,7 +72,6 @@
             letter-spacing: 0.05em;
         }
 
-        /* 3-PAGE TAB SWITCHER */
         .page-tabs {
             display: flex;
             gap: 6px;
@@ -144,7 +142,6 @@
             color: var(--brand-primary);
         }
 
-        /* MAIN WRAPPER */
         .container {
             max-width: 1200px;
             margin: 32px auto 64px;
@@ -172,7 +169,6 @@
             margin-top: 4px;
         }
 
-        /* PAGE 1: SELL REQUEST CARDS & PHOTO VIEWER */
         .req-card {
             background: #FFFFFF;
             border: 1.5px solid var(--border-color);
@@ -194,12 +190,23 @@
             overflow: hidden;
             height: 215px;
             background: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .req-photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        .no-photo-placeholder {
+            color: #CBD5E1;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 16px;
+            text-align: center;
         }
 
         .photo-arrow {
@@ -401,7 +408,6 @@
             text-decoration: none;
         }
 
-        /* PAGE 2 & PAGE 3: METRICS & TABLES */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -573,7 +579,16 @@
 
 <body>
 
-    <!-- NAVBAR WITH 3 PAGE TABS -->
+    {% macro photo_url(p) -%}
+        {%- if p and (p.startswith('http://') or p.startswith('https://') or p.startswith('/')) -%}
+            {{ p }}
+        {%- elif p -%}
+            /static/uploads/{{ p }}
+        {%- else -%}
+            /static/logo.png
+        {%- endif -%}
+    {%- endmacro %}
+
     <nav class="navbar">
         <div class="nav-brand">
             <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
@@ -602,9 +617,6 @@
 
     <div class="container">
 
-        <!-- ==========================================================
-             PAGE 1: ACTIVE CAR SELL REQUESTS
-             ========================================================== -->
         {% if active_tab == 'requests' %}
         <div class="page-title-bar">
             <div>
@@ -622,24 +634,27 @@
 
         {% for req in sell_requests %}
         {% set req_photos = photos_by_req.get(req[0], []) %}
-        {% set all_req_pics = ([req[14]] if req[14] else []) + req_photos %}
-        {% if all_req_pics|length == 0 %}
-            {% set all_req_pics = ['bmw-dark.jpg'] %}
-        {% endif %}
+        {% set combined_raw = ([req[14]] if req[14] else []) + req_photos %}
+        {% set all_req_pics = combined_raw[:6] %}
 
         <div class="req-card" id="req-{{ req[0] }}">
             <div class="req-top">
-                <div class="req-photo-box" data-photos='{{ all_req_pics[:6] | tojson }}' data-idx="0">
+                <div class="req-photo-box" data-photos='{{ all_req_pics | tojson }}' data-idx="0">
+                    {% if all_req_pics|length > 0 %}
                     <img
-                        src="/static/uploads/{{ all_req_pics[0] }}"
+                        src="{{ photo_url(all_req_pics[0]) }}"
                         alt="{{ req[3] }} {{ req[4] }}"
-                        onerror="this.src='/static/uploads/bmw-dark.jpg';"
+                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                     >
+                    <div class="no-photo-placeholder" style="display:none;">Photo unavailable</div>
                     {% if all_req_pics|length > 1 %}
                     <button type="button" class="photo-arrow prev" onclick="stepAdminPhoto(this.parentElement, -1)">&#8249;</button>
                     <button type="button" class="photo-arrow next" onclick="stepAdminPhoto(this.parentElement, 1)">&#8250;</button>
                     {% endif %}
-                    <span class="photo-counter">1 / {{ all_req_pics[:6]|length }}</span>
+                    <span class="photo-counter">1 / {{ all_req_pics|length }}</span>
+                    {% else %}
+                    <div class="no-photo-placeholder">No photo uploaded by seller</div>
+                    {% endif %}
                 </div>
 
                 <div>
@@ -682,7 +697,7 @@
                         </div>
                         <div class="spec-cell">
                             <span>Total Photos</span>
-                            <strong>{{ all_req_pics[:6]|length }} / 6</strong>
+                            <strong>{{ all_req_pics|length }} / 6</strong>
                         </div>
                         <div class="spec-cell">
                             <span>Request ID</span>
@@ -785,8 +800,8 @@
 
                 {% if all_req_pics|length > 0 %}
                 <div class="extra-thumbs">
-                    {% for p in all_req_pics[:6] %}
-                    <img src="/static/uploads/{{ p }}" alt="Car Photo {{ loop.index }}" onclick="setAdminPhoto(document.querySelector('#req-{{ req[0] }} .req-photo-box'), {{ loop.index0 }})">
+                    {% for p in all_req_pics %}
+                    <img src="{{ photo_url(p) }}" alt="Car Photo {{ loop.index }}" onclick="setAdminPhoto(document.querySelector('#req-{{ req[0] }} .req-photo-box'), {{ loop.index0 }})">
                     {% endfor %}
                 </div>
                 {% endif %}
@@ -794,10 +809,6 @@
         </div>
         {% endfor %}
 
-
-        <!-- ==========================================================
-             PAGE 2: DASHBOARD OVERVIEW
-             ========================================================== -->
         {% elif active_tab == 'dashboard' %}
         <div class="page-title-bar">
             <div>
@@ -866,10 +877,6 @@
             </table>
         </div>
 
-
-        <!-- ==========================================================
-             PAGE 3: CONTACT DETAILS (NAME, CONTACT, LOCATION, DATE)
-             ========================================================== -->
         {% elif active_tab == 'buyers' %}
         <div class="page-title-bar">
             <div>
@@ -916,6 +923,14 @@
     </div>
 
     <script>
+        function resolvePhotoUrl(entry) {
+            if (!entry) return '';
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) {
+                return entry;
+            }
+            return `/static/uploads/${entry}`;
+        }
+
         function toggleStudio(id) {
             const el = document.getElementById(id);
             if (el) {
@@ -933,8 +948,7 @@
         function stepAdminPhoto(box, delta) {
             const photos = JSON.parse(box.dataset.photos || '[]');
             if (photos.length <= 1) return;
-            let idx = parseInt(box.dataset.idx || '0') + delta;
-            idx = (idx + photos.length) % photos.length;
+            let idx = (parseInt(box.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
             setAdminPhoto(box, idx);
         }
 
@@ -943,7 +957,11 @@
             const photos = JSON.parse(box.dataset.photos || '[]');
             if (!photos.length) return;
             box.dataset.idx = idx;
-            box.querySelector('img').src = `/static/uploads/${photos[idx]}`;
+            const img = box.querySelector('img');
+            if (img) {
+                img.style.display = 'block';
+                img.src = resolvePhotoUrl(photos[idx]);
+            }
             const counter = box.querySelector('.photo-counter');
             if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
         }
