@@ -278,7 +278,7 @@
             position: relative;
             height: 220px;
             background: #0F172A;
-            cursor: pointer;
+            cursor: zoom-in;
             overflow: hidden;
         }
 
@@ -631,6 +631,124 @@
             margin-bottom: 18px;
         }
 
+        /* PHOTO-ONLY ZOOM LIGHTBOX (NO TEXT / PRICE / SPECS) */
+        .photo-zoom-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.94);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .photo-zoom-backdrop.open {
+            display: flex;
+        }
+
+        .zoom-close-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1120;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-close-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .zoom-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 76vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .zoom-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0F172A;
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        .zoom-nav-btn.prev { left: 10px; }
+        .zoom-nav-btn.next { right: 10px; }
+
+        .zoom-counter-pill {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .zoom-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 4px;
+        }
+
+        .zoom-thumb-img {
+            width: 72px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 8px;
+            opacity: 0.5;
+            border: 2px solid transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .zoom-thumb-img.active,
+        .zoom-thumb-img:hover {
+            opacity: 1;
+            border-color: #A855F7;
+        }
+
+        /* DETAILS MODAL (OPENED BY CLICKING CAR TITLE/DETAILS) */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -651,7 +769,7 @@
         .modal-card {
             background: #FFFFFF;
             width: 100%;
-            max-width: 960px;
+            max-width: 580px;
             border-radius: 24px;
             overflow: hidden;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
@@ -681,79 +799,6 @@
 
         .modal-scroll {
             overflow-y: auto;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-        }
-
-        .modal-gallery {
-            background: #0F172A;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .main-stage {
-            position: relative;
-            height: 340px;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #1E293B;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .main-stage img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .gallery-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--text-main);
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gallery-nav.prev { left: 12px; }
-        .gallery-nav.next { right: 12px; }
-
-        .thumb-strip {
-            display: flex;
-            gap: 10px;
-            margin-top: 14px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .thumb-item {
-            width: 72px;
-            height: 54px;
-            border-radius: 10px;
-            object-fit: cover;
-            cursor: pointer;
-            opacity: 0.55;
-            border: 2px solid transparent;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-        }
-
-        .thumb-item.active,
-        .thumb-item:hover {
-            opacity: 1;
-            border-color: #A855F7;
         }
 
         .modal-details {
@@ -1055,11 +1100,8 @@
                 font-size: 12px;
                 border-radius: 8px;
             }
-            .modal-scroll {
-                grid-template-columns: 1fr;
-            }
-            .main-stage {
-                height: 240px;
+            .zoom-stage {
+                height: 62vh;
             }
         }
 
@@ -1173,6 +1215,16 @@
 
 <body>
 
+    {% macro photo_url(p) -%}
+        {%- if p and (p.startswith('http://') or p.startswith('https://') or p.startswith('/')) -%}
+            {{ p }}
+        {%- elif p -%}
+            /static/uploads/{{ p }}
+        {%- else -%}
+            /static/logo.png
+        {%- endif -%}
+    {%- endmacro %}
+
     {% if is_admin is sameas true %}
     <div class="admin-mode-bar">
         <span>&#128274; Admin Mode Active — Edit Details, Upload Photos, Mark Sold, or Delete Any Vehicle</span>
@@ -1208,7 +1260,7 @@
 
     <header class="page-header">
         <h1>Available Cars Catalog</h1>
-        <p>Filter by brand, transmission, fuel type, city, or budget — click any car for multiple photos</p>
+        <p>Filter by brand, transmission, fuel type, city, or budget — click any car photo to zoom</p>
     </header>
 
     <div class="filter-wrapper">
@@ -1280,7 +1332,7 @@
 
     <div class="results-meta">
         <div class="results-count">Showing <span id="visibleCount">{{ vehicles|length }}</span> Vehicle(s)</div>
-        <div>Click any car card to view full photo gallery</div>
+        <div>Click any car photo to zoom in</div>
     </div>
 
     <div class="cars-grid" id="carsGrid">
@@ -1289,11 +1341,6 @@
         {% for car in vehicles %}
         {% set extra_list = photos_lookup.get(car[0]|string, []) %}
         {% set all_photos = (([car[14]] if car[14] else []) + extra_list)[:6] %}
-        {% if all_photos|length == 0 %}
-            {% set all_photos = ['bmw-dark.jpg'] %}
-        {% endif %}
-        {% set first_photo = all_photos[0] %}
-        {% set first_photo_src = first_photo if first_photo.startswith('http') else url_for('static', filename='uploads/' ~ first_photo) %}
 
         <div
             class="car-card"
@@ -1315,16 +1362,16 @@
                 class="card-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
                 data-photos='{{ all_photos | tojson }}'
                 data-idx="0"
-                onclick="openCarModal(this.closest('.car-card'))"
+                onclick="openPhotoZoom(this)"
             >
                 <span class="verified-badge">DK Assured</span>
                 {% if car[15] == 'Sold' %}
                 <span class="sold-ribbon">SOLD OUT</span>
                 {% endif %}
+                {% if all_photos|length > 0 %}
                 <img
-                    src="{{ first_photo_src }}"
+                    src="{{ photo_url(all_photos[0]) }}"
                     alt="{{ car[4] }} {{ car[5] }}"
-                    onerror="this.src='/static/uploads/bmw-dark.jpg';"
                 >
                 {% if all_photos|length > 1 %}
                 <button type="button" class="card-arrow prev" onclick="event.stopPropagation(); stepCardPhoto(this.parentElement, -1)">&#8249;</button>
@@ -1334,6 +1381,7 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                     <span class="photo-counter-text">1 / {{ all_photos|length }}</span>
                 </span>
+                {% endif %}
             </div>
 
             <div class="card-body">
@@ -1359,7 +1407,7 @@
                         <div class="price-label">Selling Price</div>
                         <div class="price-value">₹{{ car[13] }}</div>
                     </div>
-                    <button type="button" class="view-photos-btn" onclick="openCarModal(this.closest('.car-card'))">
+                    <button type="button" class="view-photos-btn" onclick="openPhotoZoom(this.closest('.car-card').querySelector('.card-img-wrap'))">
                         View Photos &rarr;
                     </button>
                 </div>
@@ -1456,21 +1504,23 @@
         </div>
     </div>
 
-    <!-- MULTI-PHOTO DETAIL MODAL -->
+    <!-- PHOTO-ONLY ZOOM LIGHTBOX -->
+    <div class="photo-zoom-backdrop" id="photoZoomModal" onclick="if(event.target === this) closePhotoZoom()">
+        <button type="button" class="zoom-close-btn" onclick="closePhotoZoom()" aria-label="Close Zoom">&times;</button>
+        <div class="zoom-stage">
+            <button type="button" class="zoom-nav-btn prev" id="zoomPrevBtn" onclick="stepZoomPhoto(-1)">&#8249;</button>
+            <img id="zoomMainImg" src="" alt="Zoomed Vehicle Photo">
+            <button type="button" class="zoom-nav-btn next" id="zoomNextBtn" onclick="stepZoomPhoto(1)">&#8250;</button>
+        </div>
+        <div class="zoom-counter-pill" id="zoomCounter">1 / 1</div>
+        <div class="zoom-thumbs" id="zoomThumbs"></div>
+    </div>
+
+    <!-- VEHICLE DETAILS MODAL -->
     <div class="modal-backdrop" id="carModal" onclick="if(event.target === this) closeCarModal()">
         <div class="modal-card">
             <button type="button" class="modal-close" onclick="closeCarModal()" aria-label="Close">&times;</button>
-
             <div class="modal-scroll">
-                <div class="modal-gallery">
-                    <div class="main-stage">
-                        <button type="button" class="gallery-nav prev" onclick="stepPhoto(-1)">&#8249;</button>
-                        <img id="modalMainImg" src="" alt="Car Photo">
-                        <button type="button" class="gallery-nav next" onclick="stepPhoto(1)">&#8250;</button>
-                    </div>
-                    <div class="thumb-strip" id="modalThumbStrip"></div>
-                </div>
-
                 <div class="modal-details">
                     <div>
                         <h2 class="modal-title" id="modalTitle">Car Name</h2>
@@ -1535,16 +1585,7 @@
                         </div>
                     </div>
 
-                    <div class="contact-actions" id="modalContactActions">
-                        <button type="button" id="modalCallBtn" class="btn-call">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                            Call Now
-                        </button>
-                        <a id="modalWaBtn" href="#" target="_blank" class="btn-whatsapp">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                            WhatsApp
-                        </a>
-                    </div>
+                    <div class="contact-actions" id="modalContactActions"></div>
                 </div>
             </div>
         </div>
@@ -1633,26 +1674,81 @@
         }
 
         const WHATSAPP_NUMBER = "917013953342";
-        const FALLBACK_PHOTO_URL = "/static/uploads/bmw-dark.jpg";
 
-        function resolvePhotoUrl(photoRef) {
-            const val = String(photoRef || "").trim();
-            if (!val) return FALLBACK_PHOTO_URL;
-            if (val.startsWith("http://") || val.startsWith("https://")) return val;
-            if (val.startsWith("/")) return val;
-            return `/static/uploads/${val}`;
+        function resolvePhotoUrl(entry) {
+            if (!entry) return '';
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) {
+                return entry;
+            }
+            return `/static/uploads/${entry}`;
         }
 
         function stepCardPhoto(wrap, delta) {
             const photos = JSON.parse(wrap.dataset.photos || '[]');
             if (photos.length <= 1) return;
-            let idx = (parseInt(wrap.dataset.idx || '0') + delta + photos.length) % photos.length;
+            let idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
             const img = wrap.querySelector('img');
-            img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
-            img.src = resolvePhotoUrl(photos[idx]);
+            if (img) img.src = resolvePhotoUrl(photos[idx]);
             const counter = wrap.querySelector('.photo-counter-text');
             if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        let zoomPhotos = [];
+        let zoomIdx = 0;
+
+        function openPhotoZoom(wrap) {
+            if (!wrap) return;
+            try {
+                zoomPhotos = JSON.parse(wrap.dataset.photos || '[]');
+            } catch (e) {
+                zoomPhotos = [];
+            }
+            if (!zoomPhotos.length) return;
+            zoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
+            if (zoomIdx < 0 || zoomIdx >= zoomPhotos.length) zoomIdx = 0;
+
+            renderPhotoZoom();
+            document.getElementById('photoZoomModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhotoZoom() {
+            document.getElementById('photoZoomModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderPhotoZoom() {
+            const mainImg = document.getElementById('zoomMainImg');
+            const counter = document.getElementById('zoomCounter');
+            const thumbs = document.getElementById('zoomThumbs');
+            const prevBtn = document.getElementById('zoomPrevBtn');
+            const nextBtn = document.getElementById('zoomNextBtn');
+
+            mainImg.src = resolvePhotoUrl(zoomPhotos[zoomIdx]);
+            counter.textContent = `${zoomIdx + 1} / ${zoomPhotos.length}`;
+
+            const showArrows = zoomPhotos.length > 1;
+            prevBtn.style.display = showArrows ? 'flex' : 'none';
+            nextBtn.style.display = showArrows ? 'flex' : 'none';
+
+            thumbs.innerHTML = '';
+            zoomPhotos.forEach((p, idx) => {
+                const t = document.createElement('img');
+                t.src = resolvePhotoUrl(p);
+                t.className = `zoom-thumb-img ${idx === zoomIdx ? 'active' : ''}`;
+                t.onclick = () => {
+                    zoomIdx = idx;
+                    renderPhotoZoom();
+                };
+                thumbs.appendChild(t);
+            });
+        }
+
+        function stepZoomPhoto(delta) {
+            if (zoomPhotos.length <= 1) return;
+            zoomIdx = (zoomIdx + delta + zoomPhotos.length) % zoomPhotos.length;
+            renderPhotoZoom();
         }
 
         function buildDetailedWhatsAppUrl(carData) {
@@ -1784,7 +1880,7 @@
             filterFuel.value = urlParams.get('fuel');
         }
         if (urlParams.get('price')) {
-            const pLakhs = parseInt(urlParams.get('price'));
+            const pLakhs = parseInt(urlParams.get('price'), 10);
             if (pLakhs && pLakhs < 100) {
                 filterPrice.value = String(pLakhs * 100000);
             } else if (pLakhs) {
@@ -1852,25 +1948,12 @@
 
         applyFilters();
 
-        let currentModalPhotos = [];
-        let currentPhotoIdx = 0;
-
         function openCarModal(card) {
             const carData = extractCarData(card);
             const fullCarName = `${carData.brand} ${carData.model} (${carData.year}) - ₹${carData.price}`;
             const isSold = carData.status === 'Sold';
 
             trackBuyerInquiry(fullCarName, carData.location);
-
-            try {
-                currentModalPhotos = JSON.parse(card.dataset.photos || "[]");
-            } catch (e) {
-                currentModalPhotos = [];
-            }
-            if (currentModalPhotos.length === 0) {
-                currentModalPhotos = ["bmw-dark.jpg"];
-            }
-            currentPhotoIdx = 0;
 
             document.getElementById('modalTitle').textContent = isSold
                 ? `${carData.brand} ${carData.model} [SOLD OUT]`
@@ -1906,7 +1989,6 @@
                 document.getElementById('modalWaBtn').onclick = () => trackBuyerInquiry(fullCarName, carData.location);
             }
 
-            renderModalGallery();
             document.getElementById('carModal').classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -1916,38 +1998,10 @@
             document.body.style.overflow = '';
         }
 
-        function renderModalGallery() {
-            const mainImg = document.getElementById('modalMainImg');
-            const thumbStrip = document.getElementById('modalThumbStrip');
-            const currentFile = currentModalPhotos[currentPhotoIdx];
-
-            mainImg.onerror = () => { mainImg.src = FALLBACK_PHOTO_URL; };
-            mainImg.src = resolvePhotoUrl(currentFile);
-
-            thumbStrip.innerHTML = "";
-            currentModalPhotos.forEach((file, idx) => {
-                const img = document.createElement('img');
-                img.src = resolvePhotoUrl(file);
-                img.className = `thumb-item ${idx === currentPhotoIdx ? 'active' : ''}`;
-                img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
-                img.onclick = () => {
-                    currentPhotoIdx = idx;
-                    renderModalGallery();
-                };
-                thumbStrip.appendChild(img);
-            });
-        }
-
-        function stepPhoto(delta) {
-            if (currentModalPhotos.length <= 1) return;
-            currentPhotoIdx = (currentPhotoIdx + delta + currentModalPhotos.length) % currentModalPhotos.length;
-            renderModalGallery();
-        }
-
         function calculateModalEMI() {
             const loan = parseFloat(document.getElementById('modalLoan').value) || 0;
             const rate = parseFloat(document.getElementById('modalRate').value) || 0;
-            const tenure = parseInt(document.getElementById('modalTenure').value) || 60;
+            const tenure = parseInt(document.getElementById('modalTenure').value, 10) || 60;
             const emi = computeMonthlyEMI(loan, rate, tenure);
             document.getElementById('modalEmiOutput').textContent = `₹${emi.toLocaleString('en-IN')} / mo`;
         }
@@ -1978,12 +2032,16 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closePhotoZoom();
                 closeCallNumbersModal();
                 closeCarModal();
                 const edM = document.getElementById('adminEditModal');
                 const phM = document.getElementById('adminPhotoModal');
                 if (edM) edM.style.display = 'none';
                 if (phM) phM.style.display = 'none';
+            } else if (document.getElementById('photoZoomModal').classList.contains('open')) {
+                if (e.key === 'ArrowLeft') stepZoomPhoto(-1);
+                if (e.key === 'ArrowRight') stepZoomPhoto(1);
             }
         });
     </script>
