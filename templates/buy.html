@@ -136,9 +136,7 @@
         .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
 
         .buy-hero {
-            background:
-                linear-gradient(135deg, rgba(46, 5, 78, 0.93) 0%, rgba(27, 20, 100, 0.91) 100%),
-                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
+            background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
             color: #FFFFFF;
             padding: 64px 24px 72px;
             text-align: center;
@@ -259,6 +257,10 @@
             height: 205px;
             background: #0F172A;
             overflow: hidden;
+            cursor: zoom-in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .feat-img-wrap img {
@@ -270,6 +272,14 @@
 
         .feat-img-wrap.is-sold img {
             opacity: 0.72;
+        }
+
+        .no-photo-label {
+            color: #CBD5E1;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 16px;
+            text-align: center;
         }
 
         .sold-ribbon {
@@ -341,6 +351,120 @@
         .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
         .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
 
+        /* PHOTO-ONLY ZOOM LIGHTBOX */
+        .photo-zoom-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.94);
+            z-index: 1250;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .photo-zoom-backdrop.open {
+            display: flex;
+        }
+
+        .zoom-close-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1260;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 76vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .zoom-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0F172A;
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        .zoom-nav-btn.prev { left: 10px; }
+        .zoom-nav-btn.next { right: 10px; }
+
+        .zoom-counter-pill {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .zoom-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 4px;
+        }
+
+        .zoom-thumb-img {
+            width: 72px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 8px;
+            opacity: 0.5;
+            border: 2px solid transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .zoom-thumb-img.active,
+        .zoom-thumb-img:hover {
+            opacity: 1;
+            border-color: #A855F7;
+        }
+
+        /* ADMIN-ONLY CONTROLS ON CARD */
         .admin-card-controls {
             background: #F5F3FF;
             border-top: 1.5px solid #DDD6FE;
@@ -499,7 +623,6 @@
                 min-height: 28px;
                 font-size: 12px;
             }
-
             .quick-pills-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 7px;
@@ -510,7 +633,6 @@
                 font-size: 11.5px;
                 border-radius: 10px;
             }
-
             .featured-grid {
                 grid-template-columns: 1fr;
                 gap: 14px;
@@ -527,6 +649,9 @@
             }
             .feat-price {
                 font-size: 19px;
+            }
+            .zoom-stage {
+                height: 62vh;
             }
             .admin-form-grid {
                 grid-template-columns: 1fr;
@@ -546,6 +671,16 @@
 </head>
 
 <body>
+
+    {% macro photo_url(p) -%}
+        {%- if p and (p.startswith('http://') or p.startswith('https://') or p.startswith('/')) -%}
+            {{ p }}
+        {%- elif p -%}
+            /static/uploads/{{ p }}
+        {%- else -%}
+            /static/logo.png
+        {%- endif -%}
+    {%- endmacro %}
 
     {% if is_admin is sameas true %}
     <div class="admin-mode-bar">
@@ -613,42 +748,42 @@
         <div class="section-top">
             <div>
                 <h2>Latest Verified Arrivals ({{ vehicles|length }})</h2>
-                <p>Use arrows to view all uploaded photos, or click any car to open full specs &amp; EMI options</p>
+                <p>Click any photo to zoom, use arrows to browse photos, or click a car for full specs &amp; EMI options</p>
             </div>
             <a href="/cars" class="view-all-link">See All {{ vehicles|length }} Cars &rarr;</a>
         </div>
 
         <div class="featured-grid">
+            {% set photos_lookup = all_photos_map | default({}) %}
             {% for car in vehicles %}
-            {% set card_pics = all_photos_map.get(car[0]|string, [car[14]] if car[14] else ['bmw-dark.jpg']) %}
-            {% if card_pics|length == 0 %}
-                {% set card_pics = ['bmw-dark.jpg'] %}
-            {% endif %}
-            {% set first_pic = card_pics[0] %}
-            {% set first_pic_src = first_pic if first_pic.startswith('http') else url_for('static', filename='uploads/' ~ first_pic) %}
+            {% set card_pics = (photos_lookup.get(car[0]|string, []) or ([car[14]] if car[14] else []))[:6] %}
             {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
 
             <div class="feat-card">
-                <div class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos='{{ card_pics[:6] | tojson }}' data-idx="0">
+                <div
+                    class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
+                    data-photos='{{ card_pics | tojson }}'
+                    data-idx="0"
+                    onclick="openBuyPhotoZoom(this)"
+                >
                     {% if car[15] == 'Sold' %}
                     <span class="sold-ribbon">SOLD OUT</span>
                     {% endif %}
-                    <a
-                        href="/cars"
-                        class="feat-link-area"
-                        onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')"
+                    {% if card_pics|length > 0 %}
+                    <img
+                        src="{{ photo_url(card_pics[0]) }}"
+                        alt="{{ car[4] }} {{ car[5] }}"
+                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
                     >
-                        <img
-                            src="{{ first_pic_src }}"
-                            alt="{{ car[4] }} {{ car[5] }}"
-                            onerror="this.src='/static/uploads/bmw-dark.jpg';"
-                        >
-                    </a>
+                    <div class="no-photo-label" style="display:none;">Photo unavailable</div>
                     {% if card_pics|length > 1 %}
-                    <button type="button" class="feat-arrow prev" onclick="stepFeaturedPhoto(this.parentElement, -1)">&#8249;</button>
-                    <button type="button" class="feat-arrow next" onclick="stepFeaturedPhoto(this.parentElement, 1)">&#8250;</button>
+                    <button type="button" class="feat-arrow prev" onclick="event.stopPropagation(); stepFeaturedPhoto(this.parentElement, -1)">&#8249;</button>
+                    <button type="button" class="feat-arrow next" onclick="event.stopPropagation(); stepFeaturedPhoto(this.parentElement, 1)">&#8250;</button>
                     {% endif %}
-                    <span class="feat-photo-badge">1 / {{ card_pics[:6]|length }}</span>
+                    <span class="feat-photo-badge">1 / {{ card_pics|length }}</span>
+                    {% else %}
+                    <div class="no-photo-label">No photo available</div>
+                    {% endif %}
                 </div>
 
                 <a
@@ -666,7 +801,7 @@
                             {% if car[15] == 'Sold' %}
                             <span class="feat-cta sold-text">Marked Sold</span>
                             {% else %}
-                            <span class="feat-cta">View Photos &amp; EMI &rarr;</span>
+                            <span class="feat-cta">View Specs &amp; EMI &rarr;</span>
                             {% endif %}
                         </div>
                     </div>
@@ -683,8 +818,8 @@
                     <button
                         type="button"
                         class="adm-btn adm-photo"
-                        onclick="openAdminPhotoModal({{ car[0] }}, '{{ car[4] }} {{ car[5] }}', {{ card_pics[:6]|length }})"
-                    >+ Photos ({{ card_pics[:6]|length }}/6)</button>
+                        onclick="openAdminPhotoModal({{ car[0] }}, '{{ car[4] }} {{ car[5] }}', {{ card_pics|length }})"
+                    >+ Photos ({{ card_pics|length }}/6)</button>
 
                     <a
                         href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/buy"
@@ -703,7 +838,20 @@
         </div>
     </section>
 
+    <!-- PHOTO-ONLY ZOOM LIGHTBOX -->
+    <div class="photo-zoom-backdrop" id="buyPhotoZoomModal" onclick="if(event.target === this) closeBuyPhotoZoom()">
+        <button type="button" class="zoom-close-btn" onclick="closeBuyPhotoZoom()" aria-label="Close Zoom">&times;</button>
+        <div class="zoom-stage">
+            <button type="button" class="zoom-nav-btn prev" id="buyZoomPrevBtn" onclick="stepBuyZoomPhoto(-1)">&#8249;</button>
+            <img id="buyZoomMainImg" src="" alt="Zoomed Vehicle Photo">
+            <button type="button" class="zoom-nav-btn next" id="buyZoomNextBtn" onclick="stepBuyZoomPhoto(1)">&#8250;</button>
+        </div>
+        <div class="zoom-counter-pill" id="buyZoomCounter">1 / 1</div>
+        <div class="zoom-thumbs" id="buyZoomThumbs"></div>
+    </div>
+
     {% if is_admin is sameas true %}
+    <!-- ADMIN EDIT MODAL -->
     <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -729,6 +877,7 @@
         </div>
     </div>
 
+    <!-- ADMIN UPLOAD PHOTOS MODAL -->
     <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card" style="max-width:440px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -751,14 +900,13 @@
         const heroBrowseBtn = document.getElementById('heroBrowseBtn');
         const navAllCarsBtn = document.getElementById('navAllCarsBtn');
         const dynamicLinks = document.querySelectorAll('.dynamic-link');
-        const FALLBACK_PHOTO_URL = "/static/uploads/bmw-dark.jpg";
 
-        function resolvePhotoUrl(photoRef) {
-            const val = String(photoRef || "").trim();
-            if (!val) return FALLBACK_PHOTO_URL;
-            if (val.startsWith("http://") || val.startsWith("https://")) return val;
-            if (val.startsWith("/")) return val;
-            return `/static/uploads/${val}`;
+        function resolvePhotoUrl(entry) {
+            if (!entry) return '';
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) {
+                return entry;
+            }
+            return `/static/uploads/${entry}`;
         }
 
         function trackBuyerInquiry(carTitle, location) {
@@ -792,13 +940,72 @@
         function stepFeaturedPhoto(wrap, delta) {
             const photos = JSON.parse(wrap.dataset.photos || '[]');
             if (photos.length <= 1) return;
-            let idx = (parseInt(wrap.dataset.idx || '0') + delta + photos.length) % photos.length;
+            let idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
             const img = wrap.querySelector('img');
-            img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
-            img.src = resolvePhotoUrl(photos[idx]);
+            if (img) {
+                img.style.display = 'block';
+                img.src = resolvePhotoUrl(photos[idx]);
+            }
             const badge = wrap.querySelector('.feat-photo-badge');
             if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        let buyZoomPhotos = [];
+        let buyZoomIdx = 0;
+
+        function openBuyPhotoZoom(wrap) {
+            if (!wrap) return;
+            try {
+                buyZoomPhotos = JSON.parse(wrap.dataset.photos || '[]');
+            } catch (e) {
+                buyZoomPhotos = [];
+            }
+            if (!buyZoomPhotos.length) return;
+            buyZoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
+            if (buyZoomIdx < 0 || buyZoomIdx >= buyZoomPhotos.length) buyZoomIdx = 0;
+
+            renderBuyPhotoZoom();
+            document.getElementById('buyPhotoZoomModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBuyPhotoZoom() {
+            document.getElementById('buyPhotoZoomModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderBuyPhotoZoom() {
+            const mainImg = document.getElementById('buyZoomMainImg');
+            const counter = document.getElementById('buyZoomCounter');
+            const thumbs = document.getElementById('buyZoomThumbs');
+            const prevBtn = document.getElementById('buyZoomPrevBtn');
+            const nextBtn = document.getElementById('buyZoomNextBtn');
+
+            mainImg.src = resolvePhotoUrl(buyZoomPhotos[buyZoomIdx]);
+            counter.textContent = `${buyZoomIdx + 1} / ${buyZoomPhotos.length}`;
+
+            const showArrows = buyZoomPhotos.length > 1;
+            prevBtn.style.display = showArrows ? 'flex' : 'none';
+            nextBtn.style.display = showArrows ? 'flex' : 'none';
+
+            thumbs.innerHTML = '';
+            buyZoomPhotos.forEach((p, idx) => {
+                const t = document.createElement('img');
+                t.src = resolvePhotoUrl(p);
+                t.className = `zoom-thumb-img ${idx === buyZoomIdx ? 'active' : ''}`;
+                t.onclick = () => {
+                    buyZoomIdx = idx;
+                    renderBuyPhotoZoom();
+                };
+                thumbs.appendChild(t);
+            });
+        }
+
+        function stepBuyZoomPhoto(delta) {
+            if (buyZoomPhotos.length <= 1) return;
+            buyZoomIdx = (buyZoomIdx + delta + buyZoomPhotos.length) % buyZoomPhotos.length;
+            renderBuyPhotoZoom();
         }
 
         {% if is_admin is sameas true %}
@@ -825,6 +1032,20 @@
         }
         {% endif %}
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBuyPhotoZoom();
+                const edM = document.getElementById('adminEditModal');
+                const phM = document.getElementById('adminPhotoModal');
+                if (edM) edM.style.display = 'none';
+                if (phM) phM.style.display = 'none';
+            } else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
+                if (e.key === 'ArrowLeft') stepBuyZoomPhoto(-1);
+                if (e.key === 'ArrowRight') stepBuyZoomPhoto(1);
+            }
+        });
+
+        // Always start on "All Cities" ("") when loading the Buy page
         buyCitySelect.value = '';
         syncCityLinks('');
 
