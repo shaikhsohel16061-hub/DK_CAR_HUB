@@ -9,6 +9,11 @@ import hmac
 import cloudinary
 import cloudinary.uploader
 
+try:
+    import psycopg2
+except ImportError:
+    psycopg2 = None
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "DK_AUTO_HUB_PROD_SECRET_2026")
 
@@ -17,8 +22,12 @@ app.config["SESSION_PERMANENT"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+USE_POSTGRES = bool(DATABASE_URL and psycopg2 is not None)
+
 DATA_DIR = os.environ.get("DATA_DIR", ".")
-os.makedirs(DATA_DIR, exist_ok=True)
+if not USE_POSTGRES:
+    os.makedirs(DATA_DIR, exist_ok=True)
 
 DB_NAME = os.path.join(DATA_DIR, "dk_auto_hub.db")
 UPLOAD_FOLDER = os.path.join("static", "uploads")
@@ -26,6 +35,106 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 36 * 1024 * 1024
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+
+# ==================================
+# DATABASE CONNECTION & QUERY ADAPTER
+# ==================================
+
+INSERT_ID_TABLES = (
+    "INTO users",
+    "INTO sell_requests",
+    "INTO inventory",
+    "INTO vehicle_photos",
+    "INTO buyer_inquiries",
+)
+
+
+class DBCursor:
+    def __init__(self, cur, is_postgres):
+        self._cur = cur
+        self._is_postgres = is_postgres
+        self.lastrowid = getattr(cur, "lastrowid", None)
+
+    def _adapt_sql(self, sql):
+        if self._is_postgres:
+            return sql.replace("?", "%s")
+        return sql
+
+    def execute(self, sql, params=()):
+        adapted = self._adapt_sql(sql)
+        upper_sql = adapted.strip().upper()
+        if (
+            self._is_postgres
+            and upper_sql.startswith("INSERT")
+            and "RETURNING" not in upper_sql
+            and any(tbl in adapted for tbl in INSERT_ID_TABLES)
+        ):
+            adapted_ret = f"{adapted.rstrip().rstrip(';')} RETURNING id"
+            self._cur.execute(adapted_ret, params)
+            row = self._cur.fetchone()
+            if row:
+                self.lastrowid = row[0]
+            return self
+
+        self._cur.execute(adapted, params)
+        self.lastrowid = getattr(self._cur, "lastrowid", None)
+        return self
+
+    def fetchone(self):
+        return self._cur.fetchone()
+
+    def fetchall(self):
+        return self._cur.fetchall()
+
+
+class DBConnection:
+    def __init__(self, conn, is_postgres):
+        self._conn = conn
+        self._is_postgres = is_postgres
+
+    def cursor(self):
+        return DBCursor(self._conn.cursor(), self._is_postgres)
+
+    def execute(self, sql, params=()):
+        cur = self.cursor()
+        return cur.execute(sql, params)
+
+    def commit(self):
+        self._conn.commit()
+
+    def rollback(self):
+        if hasattr(self._conn, "rollback"):
+            self._conn.rollback()
+
+    def close(self):
+        try:
+            self._conn.close()
+        except Exception:
+            pass
+
+
+def _connect_raw():
+    if USE_POSTGRES:
+        conn_str = DATABASE_URL
+        if "sslmode=" not in conn_str:
+            sep = "&" if "?" in conn_str else "?"
+            conn_str = f"{conn_str}{sep}sslmode=require"
+        return psycopg2.connect(conn_str, connect_timeout=10), True
+    return sqlite3.connect(DB_NAME), False
+
+
+def get_db():
+    try:
+        raw_conn, is_pg = _connect_raw()
+        return DBConnection(raw_conn, is_pg)
+    except Exception:
+        if USE_POSTGRES:
+            time.sleep(0.4)
+            raw_conn, is_pg = _connect_raw()
+            return DBConnection(raw_conn, is_pg)
+        raise
+
 
 # ==================================
 # CLOUDINARY CONFIGURATION & HELPER
@@ -121,95 +230,102 @@ def prevent_sensitive_caching(response):
 # ==================================
 
 def create_tables():
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
     cursor = conn.cursor()
+    pk = "SERIAL PRIMARY KEY" if USE_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        mobile TEXT
-    )
-    """)
+    try:
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS users (
+            id {pk},
+            name TEXT,
+            mobile TEXT
+        )
+        """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS sell_requests (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        seller_name TEXT,
-        seller_mobile TEXT,
-        brand TEXT,
-        model TEXT,
-        reg_year TEXT,
-        fuel_type TEXT,
-        transmission TEXT,
-        km_driven TEXT,
-        owner_type TEXT,
-        location TEXT,
-        description TEXT,
-        asking_price TEXT,
-        final_price TEXT,
-        photo_name TEXT,
-        status TEXT DEFAULT 'Pending'
-    )
-    """)
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS sell_requests (
+            id {pk},
+            seller_name TEXT,
+            seller_mobile TEXT,
+            brand TEXT,
+            model TEXT,
+            reg_year TEXT,
+            fuel_type TEXT,
+            transmission TEXT,
+            km_driven TEXT,
+            owner_type TEXT,
+            location TEXT,
+            description TEXT,
+            asking_price TEXT,
+            final_price TEXT,
+            photo_name TEXT,
+            status TEXT DEFAULT 'Pending'
+        )
+        """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS inventory (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        source TEXT,
-        seller_name TEXT,
-        seller_mobile TEXT,
-        brand TEXT,
-        model TEXT,
-        reg_year TEXT,
-        fuel_type TEXT,
-        transmission TEXT,
-        km_driven TEXT,
-        owner_type TEXT,
-        location TEXT,
-        description TEXT,
-        selling_price TEXT,
-        photo_name TEXT,
-        status TEXT DEFAULT 'Published',
-        request_id INTEGER
-    )
-    """)
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS inventory (
+            id {pk},
+            source TEXT,
+            seller_name TEXT,
+            seller_mobile TEXT,
+            brand TEXT,
+            model TEXT,
+            reg_year TEXT,
+            fuel_type TEXT,
+            transmission TEXT,
+            km_driven TEXT,
+            owner_type TEXT,
+            location TEXT,
+            description TEXT,
+            selling_price TEXT,
+            photo_name TEXT,
+            status TEXT DEFAULT 'Published',
+            request_id INTEGER
+        )
+        """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS vehicle_photos (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        request_id INTEGER,
-        file_name TEXT,
-        inventory_id INTEGER
-    )
-    """)
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS vehicle_photos (
+            id {pk},
+            request_id INTEGER,
+            file_name TEXT,
+            inventory_id INTEGER
+        )
+        """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS buyer_inquiries (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        buyer_name TEXT,
-        buyer_mobile TEXT,
-        car_name TEXT,
-        buyer_location TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-    """)
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS buyer_inquiries (
+            id {pk},
+            buyer_name TEXT,
+            buyer_mobile TEXT,
+            car_name TEXT,
+            buyer_location TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
 
-    for stmt in [
-        "ALTER TABLE inventory ADD COLUMN request_id INTEGER",
-        "ALTER TABLE vehicle_photos ADD COLUMN inventory_id INTEGER",
-        "ALTER TABLE buyer_inquiries ADD COLUMN buyer_location TEXT DEFAULT ''"
-    ]:
-        try:
-            cursor.execute(stmt)
-        except sqlite3.OperationalError:
-            pass
+        conn.commit()
 
-    conn.commit()
-    conn.close()
+        for stmt in [
+            "ALTER TABLE inventory ADD COLUMN request_id INTEGER",
+            "ALTER TABLE vehicle_photos ADD COLUMN inventory_id INTEGER",
+            "ALTER TABLE buyer_inquiries ADD COLUMN buyer_location TEXT DEFAULT ''"
+        ]:
+            try:
+                cursor.execute(stmt)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+    finally:
+        conn.close()
 
 
-create_tables()
+try:
+    create_tables()
+except Exception as exc:
+    app.logger.warning(f"Initial table setup deferred: {exc}")
 
 
 # ==================================
@@ -397,14 +513,16 @@ def login():
             name = request.form.get("name", "").strip()
             mobile = request.form.get("mobile", "").strip()
 
-            conn = sqlite3.connect(DB_NAME)
-            existing = conn.execute("SELECT id FROM users WHERE mobile=?", (mobile,)).fetchone()
-            if existing:
-                conn.execute("UPDATE users SET name=? WHERE id=?", (name, existing[0]))
-            else:
-                conn.execute("INSERT INTO users (name, mobile) VALUES (?, ?)", (name, mobile))
-            conn.commit()
-            conn.close()
+            conn = get_db()
+            try:
+                existing = conn.execute("SELECT id FROM users WHERE mobile=?", (mobile,)).fetchone()
+                if existing:
+                    conn.execute("UPDATE users SET name=? WHERE id=?", (name, existing[0]))
+                else:
+                    conn.execute("INSERT INTO users (name, mobile) VALUES (?, ?)", (name, mobile))
+                conn.commit()
+            finally:
+                conn.close()
 
             session.clear()
             session.permanent = False
@@ -440,25 +558,26 @@ def buy():
         return redirect(url_for("login"))
 
     admin_flag = is_strict_admin()
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
+    try:
+        if not admin_flag and session.get("mobile"):
+            record_buyer_lead(
+                conn,
+                session.get("name", ""),
+                session.get("mobile", ""),
+                "Browsing Buy Cars",
+                request.args.get("city", "All Cities")
+            )
+            conn.commit()
 
-    if not admin_flag and session.get("mobile"):
-        record_buyer_lead(
-            conn,
-            session.get("name", ""),
-            session.get("mobile", ""),
-            "Browsing Buy Cars",
-            request.args.get("city", "All Cities")
-        )
-        conn.commit()
+        vehicles = conn.execute(
+            "SELECT * FROM inventory WHERE status IN ('Published', 'Sold') ORDER BY id DESC"
+        ).fetchall()
 
-    vehicles = conn.execute(
-        "SELECT * FROM inventory WHERE status IN ('Published', 'Sold') ORDER BY id DESC"
-    ).fetchall()
-
-    extra_photos_map = get_extra_photos_map(conn, vehicles)
-    all_photos_map = get_all_photos_map(conn, vehicles)
-    conn.close()
+        extra_photos_map = get_extra_photos_map(conn, vehicles)
+        all_photos_map = get_all_photos_map(conn, vehicles)
+    finally:
+        conn.close()
 
     return render_template(
         "buy.html",
@@ -475,40 +594,41 @@ def cars():
         return redirect(url_for("login"))
 
     admin_flag = is_strict_admin()
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
+    try:
+        if not admin_flag and session.get("mobile"):
+            selected_city = request.args.get("city") or request.args.get("location") or "All Cities"
+            record_buyer_lead(
+                conn,
+                session.get("name", ""),
+                session.get("mobile", ""),
+                "Browsing Buy Cars",
+                selected_city
+            )
+            conn.commit()
 
-    if not admin_flag and session.get("mobile"):
-        selected_city = request.args.get("city") or request.args.get("location") or "All Cities"
-        record_buyer_lead(
-            conn,
-            session.get("name", ""),
-            session.get("mobile", ""),
-            "Browsing Buy Cars",
-            selected_city
-        )
-        conn.commit()
+        vehicles = conn.execute(
+            "SELECT * FROM inventory WHERE status IN ('Published', 'Sold') ORDER BY id DESC"
+        ).fetchall()
 
-    vehicles = conn.execute(
-        "SELECT * FROM inventory WHERE status IN ('Published', 'Sold') ORDER BY id DESC"
-    ).fetchall()
+        brands = conn.execute("""
+            SELECT DISTINCT brand
+            FROM inventory
+            WHERE status IN ('Published', 'Sold') AND brand IS NOT NULL AND brand != ''
+            ORDER BY brand
+        """).fetchall()
 
-    brands = conn.execute("""
-        SELECT DISTINCT brand
-        FROM inventory
-        WHERE status IN ('Published', 'Sold') AND brand IS NOT NULL AND brand != ''
-        ORDER BY brand
-    """).fetchall()
+        locations = conn.execute("""
+            SELECT DISTINCT location
+            FROM inventory
+            WHERE status IN ('Published', 'Sold') AND location IS NOT NULL AND location != ''
+            ORDER BY location
+        """).fetchall()
 
-    locations = conn.execute("""
-        SELECT DISTINCT location
-        FROM inventory
-        WHERE status IN ('Published', 'Sold') AND location IS NOT NULL AND location != ''
-        ORDER BY location
-    """).fetchall()
-
-    extra_photos_map = get_extra_photos_map(conn, vehicles)
-    all_photos_map = get_all_photos_map(conn, vehicles)
-    conn.close()
+        extra_photos_map = get_extra_photos_map(conn, vehicles)
+        all_photos_map = get_all_photos_map(conn, vehicles)
+    finally:
+        conn.close()
 
     return render_template(
         "cars.html",
@@ -532,39 +652,41 @@ def admin_edit_inventory(vehicle_id):
         return redirect(url_for("login", admin=1))
 
     next_page = request.form.get("next_page", "/cars")
-    conn = sqlite3.connect(DB_NAME)
-    conn.execute(
-        """
-        UPDATE inventory
-        SET
-            brand=?,
-            model=?,
-            reg_year=?,
-            fuel_type=?,
-            transmission=?,
-            km_driven=?,
-            owner_type=?,
-            location=?,
-            selling_price=?,
-            description=?
-        WHERE id=?
-        """,
-        (
-            request.form.get("brand", ""),
-            request.form.get("model", ""),
-            request.form.get("reg_year", ""),
-            request.form.get("fuel_type", ""),
-            request.form.get("transmission", ""),
-            request.form.get("km_driven", ""),
-            request.form.get("owner_type", "1st Owner"),
-            request.form.get("location", ""),
-            request.form.get("selling_price", ""),
-            request.form.get("description", ""),
-            vehicle_id
+    conn = get_db()
+    try:
+        conn.execute(
+            """
+            UPDATE inventory
+            SET
+                brand=?,
+                model=?,
+                reg_year=?,
+                fuel_type=?,
+                transmission=?,
+                km_driven=?,
+                owner_type=?,
+                location=?,
+                selling_price=?,
+                description=?
+            WHERE id=?
+            """,
+            (
+                request.form.get("brand", ""),
+                request.form.get("model", ""),
+                request.form.get("reg_year", ""),
+                request.form.get("fuel_type", ""),
+                request.form.get("transmission", ""),
+                request.form.get("km_driven", ""),
+                request.form.get("owner_type", "1st Owner"),
+                request.form.get("location", ""),
+                request.form.get("selling_price", ""),
+                request.form.get("description", ""),
+                vehicle_id
+            )
         )
-    )
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(next_page)
 
 
@@ -576,35 +698,36 @@ def admin_upload_inventory_photos(vehicle_id):
 
     next_page = request.form.get("next_page", "/cars")
     files = [f for f in request.files.getlist("extra_photos") if f and f.filename]
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
+    try:
+        car = conn.execute("SELECT photo_name, request_id FROM inventory WHERE id=?", (vehicle_id,)).fetchone()
+        if car:
+            primary_photo, req_id = car[0], car[1]
+            existing_rows = conn.execute(
+                "SELECT DISTINCT file_name FROM vehicle_photos WHERE inventory_id=? OR (request_id IS NOT NULL AND request_id=?)",
+                (vehicle_id, req_id)
+            ).fetchall()
+            current_count = (1 if primary_photo else 0) + len(existing_rows)
+            remaining_slots = max(0, 6 - current_count)
+            base_ts = int(time.time())
 
-    car = conn.execute("SELECT photo_name, request_id FROM inventory WHERE id=?", (vehicle_id,)).fetchone()
-    if car:
-        primary_photo, req_id = car[0], car[1]
-        existing_rows = conn.execute(
-            "SELECT DISTINCT file_name FROM vehicle_photos WHERE inventory_id=? OR (request_id IS NOT NULL AND request_id=?)",
-            (vehicle_id, req_id)
-        ).fetchall()
-        current_count = (1 if primary_photo else 0) + len(existing_rows)
-        remaining_slots = max(0, 6 - current_count)
-        base_ts = int(time.time())
+            for idx, photo in enumerate(files[:remaining_slots]):
+                saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/inventory")
+                if not saved_ref:
+                    continue
 
-        for idx, photo in enumerate(files[:remaining_slots]):
-            saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/inventory")
-            if not saved_ref:
-                continue
+                if not primary_photo and idx == 0:
+                    conn.execute("UPDATE inventory SET photo_name=? WHERE id=?", (saved_ref, vehicle_id))
+                    primary_photo = saved_ref
+                else:
+                    conn.execute(
+                        "INSERT INTO vehicle_photos (request_id, file_name, inventory_id) VALUES (?, ?, ?)",
+                        (req_id, saved_ref, vehicle_id)
+                    )
 
-            if not primary_photo and idx == 0:
-                conn.execute("UPDATE inventory SET photo_name=? WHERE id=?", (saved_ref, vehicle_id))
-                primary_photo = saved_ref
-            else:
-                conn.execute(
-                    "INSERT INTO vehicle_photos (request_id, file_name, inventory_id) VALUES (?, ?, ?)",
-                    (req_id, saved_ref, vehicle_id)
-                )
-
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(next_page)
 
 
@@ -615,13 +738,15 @@ def admin_toggle_sold(vehicle_id):
         return redirect(url_for("login", admin=1))
 
     next_page = request.args.get("next", "/cars")
-    conn = sqlite3.connect(DB_NAME)
-    row = conn.execute("SELECT status FROM inventory WHERE id=?", (vehicle_id,)).fetchone()
-    if row:
-        new_status = "Published" if row[0] == "Sold" else "Sold"
-        conn.execute("UPDATE inventory SET status=? WHERE id=?", (new_status, vehicle_id))
-        conn.commit()
-    conn.close()
+    conn = get_db()
+    try:
+        row = conn.execute("SELECT status FROM inventory WHERE id=?", (vehicle_id,)).fetchone()
+        if row:
+            new_status = "Published" if row[0] == "Sold" else "Sold"
+            conn.execute("UPDATE inventory SET status=? WHERE id=?", (new_status, vehicle_id))
+            conn.commit()
+    finally:
+        conn.close()
     return redirect(next_page)
 
 
@@ -632,10 +757,12 @@ def admin_delete_inventory(vehicle_id):
         return redirect(url_for("login", admin=1))
 
     next_page = request.args.get("next", "/cars")
-    conn = sqlite3.connect(DB_NAME)
-    conn.execute("DELETE FROM inventory WHERE id=?", (vehicle_id,))
-    conn.commit()
-    conn.close()
+    conn = get_db()
+    try:
+        conn.execute("DELETE FROM inventory WHERE id=?", (vehicle_id,))
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(next_page)
 
 
@@ -660,10 +787,12 @@ def track_buyer():
     if not buyer_mobile:
         return jsonify({"status": "no_mobile"})
 
-    conn = sqlite3.connect(DB_NAME)
-    record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location)
-    conn.commit()
-    conn.close()
+    conn = get_db()
+    try:
+        record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location)
+        conn.commit()
+    finally:
+        conn.close()
     return jsonify({"status": "ok"})
 
 
@@ -714,48 +843,50 @@ def sell():
         asking_price = pick_form_value(request.form, "asking_price", "price", "expected_price")
         final_price = pick_form_value(request.form, "final_price", default=asking_price)
 
-        conn = sqlite3.connect(DB_NAME)
-        cursor = conn.cursor()
-        cursor.execute(
-            """
-            INSERT INTO sell_requests (
-                seller_name, seller_mobile,
-                brand, model, reg_year,
-                fuel_type, transmission,
-                km_driven, owner_type,
-                location, description,
-                asking_price, final_price,
-                photo_name, status
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending')
-            """,
-            (
-                seller_name,
-                seller_mobile,
-                brand,
-                model,
-                reg_year,
-                fuel_type,
-                transmission,
-                km_driven,
-                owner_type,
-                location,
-                description,
-                asking_price,
-                final_price,
-                photo_name
-            )
-        )
-        new_req_id = cursor.lastrowid
-
-        for extra_file in extra_names:
+        conn = get_db()
+        try:
+            cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO vehicle_photos (request_id, file_name) VALUES (?, ?)",
-                (new_req_id, extra_file)
+                """
+                INSERT INTO sell_requests (
+                    seller_name, seller_mobile,
+                    brand, model, reg_year,
+                    fuel_type, transmission,
+                    km_driven, owner_type,
+                    location, description,
+                    asking_price, final_price,
+                    photo_name, status
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending')
+                """,
+                (
+                    seller_name,
+                    seller_mobile,
+                    brand,
+                    model,
+                    reg_year,
+                    fuel_type,
+                    transmission,
+                    km_driven,
+                    owner_type,
+                    location,
+                    description,
+                    asking_price,
+                    final_price,
+                    photo_name
+                )
             )
+            new_req_id = cursor.lastrowid
 
-        conn.commit()
-        conn.close()
+            for extra_file in extra_names:
+                cursor.execute(
+                    "INSERT INTO vehicle_photos (request_id, file_name) VALUES (?, ?)",
+                    (new_req_id, extra_file)
+                )
+
+            conn.commit()
+        finally:
+            conn.close()
 
         return render_template("sell.html", success=True, photo_count=len(saved_names))
 
@@ -773,58 +904,72 @@ def admin_login():
 
 
 def render_admin_tab(active_tab):
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
+    try:
+        users = conn.execute("""
+            SELECT MIN(id) as id, MAX(name) as name, mobile
+            FROM users
+            WHERE mobile IS NOT NULL AND mobile != ''
+            GROUP BY mobile
+            ORDER BY id DESC
+        """).fetchall()
 
-    users = conn.execute("""
-        SELECT MIN(id) as id, MAX(name) as name, mobile
-        FROM users
-        WHERE mobile IS NOT NULL AND mobile != ''
-        GROUP BY mobile
-        ORDER BY id DESC
-    """).fetchall()
+        active_sell_requests = conn.execute(
+            "SELECT * FROM sell_requests WHERE status != 'Listed' ORDER BY id DESC"
+        ).fetchall()
 
-    active_sell_requests = conn.execute(
-        "SELECT * FROM sell_requests WHERE status != 'Listed' ORDER BY id DESC"
-    ).fetchall()
+        all_sell_requests = conn.execute("SELECT * FROM sell_requests ORDER BY id DESC").fetchall()
 
-    all_sell_requests = conn.execute("SELECT * FROM sell_requests ORDER BY id DESC").fetchall()
+        unique_sellers = conn.execute("""
+            SELECT MIN(id) as id, MAX(seller_name) as seller_name, seller_mobile,
+                   STRING_AGG(brand || ' ' || model, ', ') as cars
+            FROM sell_requests
+            WHERE seller_mobile IS NOT NULL AND seller_mobile != ''
+            GROUP BY seller_mobile
+            ORDER BY id DESC
+        """ if USE_POSTGRES else """
+            SELECT MIN(id) as id, MAX(seller_name) as seller_name, seller_mobile,
+                   GROUP_CONCAT(brand || ' ' || model, ', ') as cars
+            FROM sell_requests
+            WHERE seller_mobile IS NOT NULL AND seller_mobile != ''
+            GROUP BY seller_mobile
+            ORDER BY id DESC
+        """).fetchall()
 
-    unique_sellers = conn.execute("""
-        SELECT MIN(id) as id, MAX(seller_name) as seller_name, seller_mobile,
-               GROUP_CONCAT(brand || ' ' || model, ', ') as cars
-        FROM sell_requests
-        WHERE seller_mobile IS NOT NULL AND seller_mobile != ''
-        GROUP BY seller_mobile
-        ORDER BY id DESC
-    """).fetchall()
+        unique_buyers = conn.execute("""
+            SELECT MIN(id) as id, MAX(buyer_name) as buyer_name, buyer_mobile,
+                   STRING_AGG(car_name, ', ') as cars
+            FROM buyer_inquiries
+            WHERE buyer_mobile IS NOT NULL AND buyer_mobile != ''
+            GROUP BY buyer_mobile
+            ORDER BY id DESC
+        """ if USE_POSTGRES else """
+            SELECT MIN(id) as id, MAX(buyer_name) as buyer_name, buyer_mobile,
+                   GROUP_CONCAT(car_name, ', ') as cars
+            FROM buyer_inquiries
+            WHERE buyer_mobile IS NOT NULL AND buyer_mobile != ''
+            GROUP BY buyer_mobile
+            ORDER BY id DESC
+        """).fetchall()
 
-    unique_buyers = conn.execute("""
-        SELECT MIN(id) as id, MAX(buyer_name) as buyer_name, buyer_mobile,
-               GROUP_CONCAT(car_name, ', ') as cars
-        FROM buyer_inquiries
-        WHERE buyer_mobile IS NOT NULL AND buyer_mobile != ''
-        GROUP BY buyer_mobile
-        ORDER BY id DESC
-    """).fetchall()
+        interested_buyers = conn.execute("""
+            SELECT MAX(id) as id, MAX(buyer_name) as buyer_name, buyer_mobile,
+                   car_name, MAX(buyer_location) as buyer_location, MAX(created_at) as created_at
+            FROM buyer_inquiries
+            WHERE buyer_mobile IS NOT NULL AND buyer_mobile != ''
+            GROUP BY buyer_mobile, car_name
+            ORDER BY id DESC
+        """).fetchall()
 
-    interested_buyers = conn.execute("""
-        SELECT MAX(id) as id, MAX(buyer_name) as buyer_name, buyer_mobile,
-               car_name, MAX(buyer_location) as buyer_location, MAX(created_at) as created_at
-        FROM buyer_inquiries
-        WHERE buyer_mobile IS NOT NULL AND buyer_mobile != ''
-        GROUP BY buyer_mobile, car_name
-        ORDER BY id DESC
-    """).fetchall()
+        inventory_count = conn.execute("SELECT COUNT(*) FROM inventory WHERE status='Published'").fetchone()[0]
 
-    inventory_count = conn.execute("SELECT COUNT(*) FROM inventory WHERE status='Published'").fetchone()[0]
-
-    extra_rows = conn.execute("SELECT request_id, file_name FROM vehicle_photos ORDER BY id ASC").fetchall()
-    photos_by_req = {}
-    for req_id, fname in extra_rows:
-        if req_id:
-            photos_by_req.setdefault(req_id, []).append(fname)
-
-    conn.close()
+        extra_rows = conn.execute("SELECT request_id, file_name FROM vehicle_photos ORDER BY id ASC").fetchall()
+        photos_by_req = {}
+        for req_id, fname in extra_rows:
+            if req_id:
+                photos_by_req.setdefault(req_id, []).append(fname)
+    finally:
+        conn.close()
 
     return render_template(
         "admin_dashboard.html",
@@ -878,10 +1023,12 @@ def admin_approve(req_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    conn = sqlite3.connect(DB_NAME)
-    conn.execute("UPDATE sell_requests SET status='Approved' WHERE id=?", (req_id,))
-    conn.commit()
-    conn.close()
+    conn = get_db()
+    try:
+        conn.execute("UPDATE sell_requests SET status='Approved' WHERE id=?", (req_id,))
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(url_for("admin") + f"#req-{req_id}")
 
 
@@ -891,10 +1038,12 @@ def admin_reject(req_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    conn = sqlite3.connect(DB_NAME)
-    conn.execute("UPDATE sell_requests SET status='Rejected' WHERE id=?", (req_id,))
-    conn.commit()
-    conn.close()
+    conn = get_db()
+    try:
+        conn.execute("UPDATE sell_requests SET status='Rejected' WHERE id=?", (req_id,))
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(url_for("admin"))
 
 
@@ -904,37 +1053,39 @@ def admin_edit(req_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    conn = sqlite3.connect(DB_NAME)
-    conn.execute(
-        """
-        UPDATE sell_requests
-        SET
-            brand=?,
-            model=?,
-            reg_year=?,
-            fuel_type=?,
-            transmission=?,
-            km_driven=?,
-            location=?,
-            final_price=?,
-            description=?
-        WHERE id=?
-        """,
-        (
-            request.form.get("brand", ""),
-            request.form.get("model", ""),
-            request.form.get("reg_year", ""),
-            request.form.get("fuel_type", ""),
-            request.form.get("transmission", ""),
-            request.form.get("km_driven", ""),
-            request.form.get("location", ""),
-            request.form.get("final_price", ""),
-            request.form.get("description", ""),
-            req_id
+    conn = get_db()
+    try:
+        conn.execute(
+            """
+            UPDATE sell_requests
+            SET
+                brand=?,
+                model=?,
+                reg_year=?,
+                fuel_type=?,
+                transmission=?,
+                km_driven=?,
+                location=?,
+                final_price=?,
+                description=?
+            WHERE id=?
+            """,
+            (
+                request.form.get("brand", ""),
+                request.form.get("model", ""),
+                request.form.get("reg_year", ""),
+                request.form.get("fuel_type", ""),
+                request.form.get("transmission", ""),
+                request.form.get("km_driven", ""),
+                request.form.get("location", ""),
+                request.form.get("final_price", ""),
+                request.form.get("description", ""),
+                req_id
+            )
         )
-    )
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(url_for("admin") + f"#req-{req_id}")
 
 
@@ -945,30 +1096,31 @@ def admin_upload_photos(req_id):
         return redirect(url_for("login", admin=1))
 
     files = [f for f in request.files.getlist("extra_photos") if f and f.filename]
-    conn = sqlite3.connect(DB_NAME)
+    conn = get_db()
+    try:
+        req = conn.execute("SELECT photo_name FROM sell_requests WHERE id=?", (req_id,)).fetchone()
+        existing_extra = conn.execute("SELECT COUNT(*) FROM vehicle_photos WHERE request_id=?", (req_id,)).fetchone()[0]
+        current_count = (1 if (req and req[0]) else 0) + existing_extra
+        remaining_slots = max(0, 6 - current_count)
+        base_ts = int(time.time())
 
-    req = conn.execute("SELECT photo_name FROM sell_requests WHERE id=?", (req_id,)).fetchone()
-    existing_extra = conn.execute("SELECT COUNT(*) FROM vehicle_photos WHERE request_id=?", (req_id,)).fetchone()[0]
-    current_count = (1 if (req and req[0]) else 0) + existing_extra
-    remaining_slots = max(0, 6 - current_count)
-    base_ts = int(time.time())
+        for idx, photo in enumerate(files[:remaining_slots]):
+            saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/sell-requests")
+            if not saved_ref:
+                continue
 
-    for idx, photo in enumerate(files[:remaining_slots]):
-        saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/sell-requests")
-        if not saved_ref:
-            continue
+            if not (req and req[0]) and idx == 0:
+                conn.execute("UPDATE sell_requests SET photo_name=? WHERE id=?", (saved_ref, req_id))
+                req = (saved_ref,)
+            else:
+                conn.execute(
+                    "INSERT INTO vehicle_photos (request_id, file_name) VALUES (?, ?)",
+                    (req_id, saved_ref)
+                )
 
-        if not (req and req[0]) and idx == 0:
-            conn.execute("UPDATE sell_requests SET photo_name=? WHERE id=?", (saved_ref, req_id))
-            req = (saved_ref,)
-        else:
-            conn.execute(
-                "INSERT INTO vehicle_photos (request_id, file_name) VALUES (?, ?)",
-                (req_id, saved_ref)
-            )
-
-    conn.commit()
-    conn.close()
+        conn.commit()
+    finally:
+        conn.close()
     return redirect(url_for("admin") + f"#req-{req_id}")
 
 
@@ -978,54 +1130,55 @@ def admin_publish(req_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    conn = sqlite3.connect(DB_NAME)
-    vehicle = conn.execute("SELECT * FROM sell_requests WHERE id=?", (req_id,)).fetchone()
+    conn = get_db()
+    try:
+        vehicle = conn.execute("SELECT * FROM sell_requests WHERE id=?", (req_id,)).fetchone()
 
-    if vehicle:
-        already_listed = conn.execute("SELECT id FROM inventory WHERE request_id=?", (req_id,)).fetchone()
-        if not already_listed:
-            final_selling_price = vehicle[13] if vehicle[13] else vehicle[12]
-            cursor = conn.cursor()
-            cursor.execute(
-                """
-                INSERT INTO inventory (
-                    source, seller_name, seller_mobile,
-                    brand, model, reg_year,
-                    fuel_type, transmission,
-                    km_driven, owner_type,
-                    location, description,
-                    selling_price, photo_name, status, request_id
+        if vehicle:
+            already_listed = conn.execute("SELECT id FROM inventory WHERE request_id=?", (req_id,)).fetchone()
+            if not already_listed:
+                final_selling_price = vehicle[13] if vehicle[13] else vehicle[12]
+                cursor = conn.cursor()
+                cursor.execute(
+                    """
+                    INSERT INTO inventory (
+                        source, seller_name, seller_mobile,
+                        brand, model, reg_year,
+                        fuel_type, transmission,
+                        km_driven, owner_type,
+                        location, description,
+                        selling_price, photo_name, status, request_id
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Published', ?)
+                    """,
+                    (
+                        "Seller",
+                        vehicle[1],
+                        vehicle[2],
+                        vehicle[3],
+                        vehicle[4],
+                        vehicle[5],
+                        vehicle[6],
+                        vehicle[7],
+                        vehicle[8],
+                        vehicle[9],
+                        vehicle[10],
+                        vehicle[11],
+                        final_selling_price,
+                        vehicle[14],
+                        req_id
+                    )
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Published', ?)
-                """,
-                (
-                    "Seller",
-                    vehicle[1],
-                    vehicle[2],
-                    vehicle[3],
-                    vehicle[4],
-                    vehicle[5],
-                    vehicle[6],
-                    vehicle[7],
-                    vehicle[8],
-                    vehicle[9],
-                    vehicle[10],
-                    vehicle[11],
-                    final_selling_price,
-                    vehicle[14],
-                    req_id
+                new_inv_id = cursor.lastrowid
+                conn.execute(
+                    "UPDATE vehicle_photos SET inventory_id=? WHERE request_id=?",
+                    (new_inv_id, req_id)
                 )
-            )
-            new_inv_id = cursor.lastrowid
-            conn.execute(
-                "UPDATE vehicle_photos SET inventory_id=? WHERE request_id=?",
-                (new_inv_id, req_id)
-            )
 
-        conn.execute("UPDATE sell_requests SET status='Listed' WHERE id=?", (req_id,))
-        conn.commit()
-
-    conn.close()
+            conn.execute("UPDATE sell_requests SET status='Listed' WHERE id=?", (req_id,))
+            conn.commit()
+    finally:
+        conn.close()
     return redirect(url_for("admin"))
 
 
