@@ -207,34 +207,6 @@
         .section-top p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
         .view-all-link { color: var(--brand-primary); font-weight: 700; font-size: 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 
-        .budget-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-
-        .budget-card {
-            background: #FFFFFF;
-            border: 1.5px solid var(--border-color);
-            border-radius: 18px;
-            padding: 22px 20px;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .budget-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--brand-accent);
-        }
-
-        .budget-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--brand-accent); }
-        .budget-amount { font-size: 22px; font-weight: 800; }
-        .budget-sub { font-size: 13px; color: var(--text-muted); }
-
         .quick-pills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -529,30 +501,7 @@
                 font-size: 12px;
             }
 
-            /* Compact Budget Filter Cards on Mobile */
-            .budget-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-            .budget-card {
-                padding: 10px 11px;
-                border-radius: 12px;
-                gap: 2px;
-            }
-            .budget-tag {
-                font-size: 9px;
-                letter-spacing: 0.02em;
-            }
-            .budget-amount {
-                font-size: 14px;
-                line-height: 1.25;
-            }
-            .budget-sub {
-                font-size: 10.5px;
-                line-height: 1.3;
-            }
-
-            /* Compact Transmission & Fuel Filter Pills on Mobile */
+            /* Compact Fuel Filter Pills on Mobile */
             .quick-pills-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 7px;
@@ -619,7 +568,7 @@
 
             <div class="city-pill">
                 <span>&#128205;</span>
-                <select id="buyCitySelect" aria-label="City">
+                <select id="buyCitySelect" aria-label="Location">
                     <option value="">All Cities</option>
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Nizamabad">Nizamabad</option>
@@ -649,47 +598,13 @@
     <section class="section">
         <div class="section-top">
             <div>
-                <h2>Shop by Budget</h2>
-                <p>Find quality-checked cars that fit your monthly EMI plan</p>
+                <h2>Browse by Fuel Type</h2>
+                <p>Jump straight to the fuel type you prefer</p>
             </div>
-            <a href="/cars" class="view-all-link">View All &rarr;</a>
-        </div>
-
-        <div class="budget-grid">
-            <a href="/cars?price=3" class="budget-card dynamic-link" data-base="/cars?price=3">
-                <span class="budget-tag">Value Picks</span>
-                <span class="budget-amount">Under ₹3 Lakhs</span>
-                <span class="budget-sub">Ideal first &amp; city commute cars</span>
-            </a>
-            <a href="/cars?price=5" class="budget-card dynamic-link" data-base="/cars?price=5">
-                <span class="budget-tag">Most Popular</span>
-                <span class="budget-amount">Under ₹5 Lakhs</span>
-                <span class="budget-sub">Top-selling hatchbacks &amp; sedans</span>
-            </a>
-            <a href="/cars?price=10" class="budget-card dynamic-link" data-base="/cars?price=10">
-                <span class="budget-tag">Family Upgrade</span>
-                <span class="budget-amount">Under ₹10 Lakhs</span>
-                <span class="budget-sub">Compact SUVs &amp; automatic sedans</span>
-            </a>
-            <a href="/cars?price=25" class="budget-card dynamic-link" data-base="/cars?price=25">
-                <span class="budget-tag">Premium Range</span>
-                <span class="budget-amount">₹10L – ₹25 Lakhs</span>
-                <span class="budget-sub">Full-size SUVs &amp; luxury models</span>
-            </a>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-top">
-            <div>
-                <h2>Browse by Transmission &amp; Fuel</h2>
-                <p>Jump straight to the driving experience you prefer</p>
-            </div>
+            <a href="/cars" class="view-all-link dynamic-link" data-base="/cars">View All &rarr;</a>
         </div>
 
         <div class="quick-pills-grid">
-            <a href="/cars?transmission=Manual" class="type-card dynamic-link" data-base="/cars?transmission=Manual">Manual Cars</a>
-            <a href="/cars?transmission=Automatic" class="type-card dynamic-link" data-base="/cars?transmission=Automatic">Automatic Cars</a>
             <a href="/cars?fuel=Petrol" class="type-card dynamic-link" data-base="/cars?fuel=Petrol">Petrol Cars</a>
             <a href="/cars?fuel=Diesel" class="type-card dynamic-link" data-base="/cars?fuel=Diesel">Diesel Cars</a>
             <a href="/cars?fuel=CNG" class="type-card dynamic-link" data-base="/cars?fuel=CNG">CNG Cars</a>
@@ -861,7 +776,9 @@
 
             dynamicLinks.forEach(link => {
                 const base = link.getAttribute('data-base');
-                link.href = city ? `${base}&city=${encodeURIComponent(city)}` : base;
+                if (!base) return;
+                const separator = base.includes('?') ? '&' : '?';
+                link.href = city ? `${base}${separator}city=${encodeURIComponent(city)}` : base;
             });
         }
 
