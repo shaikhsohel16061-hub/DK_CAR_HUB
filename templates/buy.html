@@ -341,7 +341,6 @@
         .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
         .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
 
-        /* ADMIN-ONLY CONTROLS ON CARD */
         .admin-card-controls {
             background: #F5F3FF;
             border-top: 1.5px solid #DDD6FE;
@@ -501,7 +500,6 @@
                 font-size: 12px;
             }
 
-            /* Compact Fuel Filter Pills on Mobile */
             .quick-pills-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 7px;
@@ -626,6 +624,8 @@
             {% if card_pics|length == 0 %}
                 {% set card_pics = ['bmw-dark.jpg'] %}
             {% endif %}
+            {% set first_pic = card_pics[0] %}
+            {% set first_pic_src = first_pic if first_pic.startswith('http') else url_for('static', filename='uploads/' ~ first_pic) %}
             {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
 
             <div class="feat-card">
@@ -639,7 +639,7 @@
                         onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')"
                     >
                         <img
-                            src="/static/uploads/{{ card_pics[0] }}"
+                            src="{{ first_pic_src }}"
                             alt="{{ car[4] }} {{ car[5] }}"
                             onerror="this.src='/static/uploads/bmw-dark.jpg';"
                         >
@@ -704,7 +704,6 @@
     </section>
 
     {% if is_admin is sameas true %}
-    <!-- ADMIN EDIT MODAL -->
     <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -730,7 +729,6 @@
         </div>
     </div>
 
-    <!-- ADMIN UPLOAD PHOTOS MODAL -->
     <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
         <div class="admin-modal-card" style="max-width:440px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -753,6 +751,15 @@
         const heroBrowseBtn = document.getElementById('heroBrowseBtn');
         const navAllCarsBtn = document.getElementById('navAllCarsBtn');
         const dynamicLinks = document.querySelectorAll('.dynamic-link');
+        const FALLBACK_PHOTO_URL = "/static/uploads/bmw-dark.jpg";
+
+        function resolvePhotoUrl(photoRef) {
+            const val = String(photoRef || "").trim();
+            if (!val) return FALLBACK_PHOTO_URL;
+            if (val.startsWith("http://") || val.startsWith("https://")) return val;
+            if (val.startsWith("/")) return val;
+            return `/static/uploads/${val}`;
+        }
 
         function trackBuyerInquiry(carTitle, location) {
             const payload = JSON.stringify({ car: carTitle, location: location || "" });
@@ -787,7 +794,9 @@
             if (photos.length <= 1) return;
             let idx = (parseInt(wrap.dataset.idx || '0') + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
-            wrap.querySelector('img').src = `/static/uploads/${photos[idx]}`;
+            const img = wrap.querySelector('img');
+            img.onerror = () => { img.src = FALLBACK_PHOTO_URL; };
+            img.src = resolvePhotoUrl(photos[idx]);
             const badge = wrap.querySelector('.feat-photo-badge');
             if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
         }
@@ -816,7 +825,6 @@
         }
         {% endif %}
 
-        // Always start on "All Cities" ("") when loading the Buy page
         buyCitySelect.value = '';
         syncCityLinks('');
 
