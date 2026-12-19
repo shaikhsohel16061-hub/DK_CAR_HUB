@@ -595,8 +595,15 @@
         .emi-inline-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
+            gap: 8px;
             margin-bottom: 8px;
+            align-items: end;
+        }
+
+        .emi-mini-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
         .emi-mini-field label {
@@ -604,20 +611,27 @@
             font-size: 10px;
             font-weight: 700;
             color: var(--text-muted);
-            margin-bottom: 3px;
         }
 
-        .emi-mini-field input,
+        .emi-mini-field input[type="number"],
         .emi-mini-field select {
             width: 100%;
-            padding: 8px;
-            min-height: 38px;
+            padding: 6px 8px;
+            min-height: 36px;
             border: 1px solid #CBD5E1;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
             color: var(--text-main);
             background: #FFFFFF;
+        }
+
+        .emi-range {
+            width: 100%;
+            accent-color: var(--brand-primary);
+            cursor: pointer;
+            height: 18px;
+            margin: 0;
         }
 
         .emi-output-line {
@@ -978,20 +992,26 @@
         .modal-emi-line {
             display: grid;
             grid-template-columns: 1.2fr 0.9fr 1fr;
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 12px;
+            align-items: end;
         }
 
-        .modal-emi-line label {
+        .modal-emi-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .modal-emi-field label {
             display: block;
             font-size: 11px;
             font-weight: 700;
             color: var(--brand-dark);
-            margin-bottom: 4px;
         }
 
-        .modal-emi-line input,
-        .modal-emi-line select {
+        .modal-emi-field input[type="number"],
+        .modal-emi-field select {
             width: 100%;
             padding: 8px 10px;
             min-height: 40px;
@@ -1299,6 +1319,9 @@
             .card-body {
                 padding: 14px;
             }
+            .emi-inline-row {
+                grid-template-columns: 1fr;
+            }
             .modal-details {
                 padding: 16px 14px;
             }
@@ -1315,7 +1338,7 @@
             .filter-select {
                 font-size: 12.5px !important;
             }
-            .modal-card input,
+            .modal-card input[type="number"],
             .modal-card select,
             .admin-modal-card input,
             .admin-modal-card select,
@@ -1573,11 +1596,13 @@
                     <div class="emi-inline-row">
                         <div class="emi-mini-field">
                             <label>Loan (₹)</label>
-                            <input type="number" class="card-loan" value="0" step="10000" oninput="updateCardEMI(this)">
+                            <input type="range" class="card-loan-slider" min="50000" max="5000000" step="10000" oninput="syncCardEMI(this, 'loan-slider')">
+                            <input type="number" class="card-loan" value="0" min="0" step="10000" oninput="syncCardEMI(this, 'loan-num')">
                         </div>
                         <div class="emi-mini-field">
                             <label>Rate (%)</label>
-                            <input type="number" class="card-rate" value="9.5" step="0.5" oninput="updateCardEMI(this)">
+                            <input type="range" class="card-rate-slider" min="7" max="18" step="0.25" value="9.5" oninput="syncCardEMI(this, 'rate-slider')">
+                            <input type="number" class="card-rate" value="9.5" min="0" max="30" step="0.25" oninput="syncCardEMI(this, 'rate-num')">
                         </div>
                         <div class="emi-mini-field">
                             <label>Tenure</label>
@@ -1717,15 +1742,17 @@
                     <div class="modal-emi-box">
                         <div class="modal-emi-title">Instant EMI Calculator</div>
                         <div class="modal-emi-line">
-                            <div>
+                            <div class="modal-emi-field">
                                 <label for="modalLoan">Loan Amount (₹)</label>
-                                <input type="number" id="modalLoan" step="10000" oninput="calculateModalEMI()">
+                                <input type="range" id="modalLoanSlider" class="emi-range" min="50000" max="5000000" step="10000" oninput="syncModalEMI('loan-slider')">
+                                <input type="number" id="modalLoan" min="0" step="10000" oninput="syncModalEMI('loan-num')">
                             </div>
-                            <div>
+                            <div class="modal-emi-field">
                                 <label for="modalRate">Interest (%)</label>
-                                <input type="number" id="modalRate" value="9.5" step="0.5" oninput="calculateModalEMI()">
+                                <input type="range" id="modalRateSlider" class="emi-range" min="7" max="18" step="0.25" value="9.5" oninput="syncModalEMI('rate-slider')">
+                                <input type="number" id="modalRate" value="9.5" min="0" max="30" step="0.25" oninput="syncModalEMI('rate-num')">
                             </div>
-                            <div>
+                            <div class="modal-emi-field">
                                 <label for="modalTenure">Tenure</label>
                                 <select id="modalTenure" onchange="calculateModalEMI()">
                                     <option value="12">12 Months</option>
@@ -1980,16 +2007,51 @@
 
         document.querySelectorAll('.car-card').forEach(card => {
             const price = parseNumericPrice(card.dataset.price);
+            const maxLoan = price > 0 ? price : 3000000;
+            const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
+
+            const loanSlider = card.querySelector('.card-loan-slider');
             const loanInput = card.querySelector('.card-loan');
-            loanInput.value = price > 0 ? Math.round(price * 0.85) : 300000;
+            const rateSlider = card.querySelector('.card-rate-slider');
+            const rateInput = card.querySelector('.card-rate');
+
+            loanSlider.max = maxLoan;
+            loanSlider.min = Math.min(50000, maxLoan);
+            loanSlider.value = Math.min(defaultLoan, maxLoan);
+
+            loanInput.max = maxLoan;
+            loanInput.value = defaultLoan;
+
+            rateSlider.value = rateInput.value || '9.5';
             updateCardEMI(loanInput);
         });
+
+        function syncCardEMI(el, source) {
+            const strip = el.closest('.card-emi-strip');
+            const loanSlider = strip.querySelector('.card-loan-slider');
+            const loanNum = strip.querySelector('.card-loan');
+            const rateSlider = strip.querySelector('.card-rate-slider');
+            const rateNum = strip.querySelector('.card-rate');
+
+            if (source === 'loan-slider') loanNum.value = loanSlider.value;
+            if (source === 'loan-num') {
+                const v = parseFloat(loanNum.value) || 0;
+                loanSlider.value = Math.min(Math.max(v, parseFloat(loanSlider.min)), parseFloat(loanSlider.max));
+            }
+            if (source === 'rate-slider') rateNum.value = rateSlider.value;
+            if (source === 'rate-num') {
+                const r = parseFloat(rateNum.value) || 0;
+                rateSlider.value = Math.min(Math.max(r, parseFloat(rateSlider.min)), parseFloat(rateSlider.max));
+            }
+
+            updateCardEMI(el);
+        }
 
         function updateCardEMI(el) {
             const strip = el.closest('.card-emi-strip');
             const loan = parseFloat(strip.querySelector('.card-loan').value) || 0;
             const rate = parseFloat(strip.querySelector('.card-rate').value) || 0;
-            const tenure = parseInt(strip.querySelector('.card-tenure').value) || 60;
+            const tenure = parseInt(strip.querySelector('.card-tenure').value, 10) || 60;
             const emi = computeMonthlyEMI(loan, rate, tenure);
             strip.querySelector('.card-emi-val').textContent = `₹${emi.toLocaleString('en-IN')}/mo`;
         }
@@ -2188,7 +2250,22 @@
             document.getElementById('modalDesc').textContent = carData.description;
 
             const numericPrice = parseNumericPrice(carData.price);
-            document.getElementById('modalLoan').value = numericPrice > 0 ? Math.round(numericPrice * 0.85) : 300000;
+            const maxLoan = numericPrice > 0 ? numericPrice : 3000000;
+            const defaultLoan = numericPrice > 0 ? Math.round(numericPrice * 0.85) : 300000;
+
+            const modalLoanSlider = document.getElementById('modalLoanSlider');
+            const modalLoan = document.getElementById('modalLoan');
+            const modalRateSlider = document.getElementById('modalRateSlider');
+            const modalRate = document.getElementById('modalRate');
+
+            modalLoanSlider.max = maxLoan;
+            modalLoanSlider.min = Math.min(50000, maxLoan);
+            modalLoanSlider.value = Math.min(defaultLoan, maxLoan);
+
+            modalLoan.max = maxLoan;
+            modalLoan.value = defaultLoan;
+
+            modalRateSlider.value = modalRate.value || '9.5';
             calculateModalEMI();
 
             const modalActions = document.getElementById('modalContactActions');
@@ -2216,6 +2293,26 @@
         function closeCarModal() {
             document.getElementById('carModal').classList.remove('open');
             document.body.style.overflow = '';
+        }
+
+        function syncModalEMI(source) {
+            const loanSlider = document.getElementById('modalLoanSlider');
+            const loanNum = document.getElementById('modalLoan');
+            const rateSlider = document.getElementById('modalRateSlider');
+            const rateNum = document.getElementById('modalRate');
+
+            if (source === 'loan-slider') loanNum.value = loanSlider.value;
+            if (source === 'loan-num') {
+                const v = parseFloat(loanNum.value) || 0;
+                loanSlider.value = Math.min(Math.max(v, parseFloat(loanSlider.min)), parseFloat(loanSlider.max));
+            }
+            if (source === 'rate-slider') rateNum.value = rateSlider.value;
+            if (source === 'rate-num') {
+                const r = parseFloat(rateNum.value) || 0;
+                rateSlider.value = Math.min(Math.max(r, parseFloat(rateSlider.min)), parseFloat(rateSlider.max));
+            }
+
+            calculateModalEMI();
         }
 
         function calculateModalEMI() {
