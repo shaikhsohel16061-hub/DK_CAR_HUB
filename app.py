@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify, Response
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify, Response, send_from_directory
 from werkzeug.utils import secure_filename
 import sqlite3
 import os
@@ -450,8 +450,13 @@ def get_all_photos_map(conn, vehicles):
 
 
 # ==================================
-# PWA MANIFEST & SERVICE WORKER
+# PWA MANIFEST, SERVICE WORKER & ASSETLINKS
 # ==================================
+
+@app.route("/.well-known/assetlinks.json")
+def assetlinks():
+    return send_from_directory("static", "assetlinks.json", mimetype="application/json")
+
 
 @app.route("/manifest.json")
 def manifest():
