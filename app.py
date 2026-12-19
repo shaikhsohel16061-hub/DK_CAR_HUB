@@ -340,6 +340,13 @@ def pick_form_value(form, *keys, default=""):
     return default
 
 
+def clean_description(raw_value):
+    text = ("" if raw_value is None else str(raw_value)).strip()
+    if text.lower() in ("none", "null"):
+        return ""
+    return text
+
+
 def record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location):
     buyer_name = (buyer_name or "").strip() or "Registered Buyer"
     buyer_mobile = (buyer_mobile or "").strip()
@@ -652,6 +659,8 @@ def admin_edit_inventory(vehicle_id):
         return redirect(url_for("login", admin=1))
 
     next_page = request.form.get("next_page", "/cars")
+    description = clean_description(request.form.get("description", ""))
+
     conn = get_db()
     try:
         conn.execute(
@@ -671,16 +680,16 @@ def admin_edit_inventory(vehicle_id):
             WHERE id=?
             """,
             (
-                request.form.get("brand", ""),
-                request.form.get("model", ""),
-                request.form.get("reg_year", ""),
-                request.form.get("fuel_type", ""),
-                request.form.get("transmission", ""),
-                request.form.get("km_driven", ""),
-                request.form.get("owner_type", "1st Owner"),
-                request.form.get("location", ""),
-                request.form.get("selling_price", ""),
-                request.form.get("description", ""),
+                request.form.get("brand", "").strip(),
+                request.form.get("model", "").strip(),
+                request.form.get("reg_year", "").strip(),
+                request.form.get("fuel_type", "").strip(),
+                request.form.get("transmission", "").strip(),
+                request.form.get("km_driven", "").strip(),
+                request.form.get("owner_type", "1st Owner").strip(),
+                request.form.get("location", "").strip(),
+                request.form.get("selling_price", "").strip(),
+                description,
                 vehicle_id
             )
         )
@@ -839,7 +848,7 @@ def sell():
         km_driven = pick_form_value(request.form, "km_driven", "kms", "km")
         owner_type = pick_form_value(request.form, "owner_type", "owners", "owner", default="1st Owner")
         location = pick_form_value(request.form, "location", "city")
-        description = pick_form_value(request.form, "description", "notes", "remarks")
+        description = clean_description(pick_form_value(request.form, "description", "notes", "remarks"))
         asking_price = pick_form_value(request.form, "asking_price", "price", "expected_price")
         final_price = pick_form_value(request.form, "final_price", default=asking_price)
 
@@ -1053,6 +1062,8 @@ def admin_edit(req_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
+    description = clean_description(request.form.get("description", ""))
+
     conn = get_db()
     try:
         conn.execute(
@@ -1071,15 +1082,15 @@ def admin_edit(req_id):
             WHERE id=?
             """,
             (
-                request.form.get("brand", ""),
-                request.form.get("model", ""),
-                request.form.get("reg_year", ""),
-                request.form.get("fuel_type", ""),
-                request.form.get("transmission", ""),
-                request.form.get("km_driven", ""),
-                request.form.get("location", ""),
-                request.form.get("final_price", ""),
-                request.form.get("description", ""),
+                request.form.get("brand", "").strip(),
+                request.form.get("model", "").strip(),
+                request.form.get("reg_year", "").strip(),
+                request.form.get("fuel_type", "").strip(),
+                request.form.get("transmission", "").strip(),
+                request.form.get("km_driven", "").strip(),
+                request.form.get("location", "").strip(),
+                request.form.get("final_price", "").strip(),
+                description,
                 req_id
             )
         )
@@ -1163,7 +1174,7 @@ def admin_publish(req_id):
                         vehicle[8],
                         vehicle[9],
                         vehicle[10],
-                        vehicle[11],
+                        clean_description(vehicle[11]),
                         final_selling_price,
                         vehicle[14],
                         req_id
