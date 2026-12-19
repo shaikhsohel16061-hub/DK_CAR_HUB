@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#4F1D7A">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/static/manifest.json">
     <title>Available Cars Catalog | DK CAR HUB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -605,7 +605,6 @@
             overflow: hidden;
         }
 
-        /* Hidden until EMI button is pressed */
         .card-emi-strip {
             display: none;
             background: #F8FAFC;
@@ -674,7 +673,6 @@
             font-weight: 800;
         }
 
-        /* Compact Call & WhatsApp buttons */
         .contact-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1869,7 +1867,9 @@
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js').catch(() => {});
+            });
         }
 
         const WHATSAPP_NUMBER = "917013953342";
