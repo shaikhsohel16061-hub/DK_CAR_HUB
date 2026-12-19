@@ -364,15 +364,25 @@
             margin-bottom: 4px;
         }
 
-        .edit-field input {
+        .edit-field input,
+        .edit-field textarea {
             width: 100%;
             padding: 10px 12px;
-            min-height: 44px;
             border: 1.5px solid #D8B4FE;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             background: #FFFFFF;
+        }
+
+        .edit-field input {
+            min-height: 44px;
+        }
+
+        .edit-field textarea {
+            min-height: 82px;
+            resize: vertical;
+            line-height: 1.45;
         }
 
         .photo-manager {
@@ -561,7 +571,7 @@
             .drilldown-box {
                 padding: 16px;
             }
-            input, select, button {
+            input, textarea, select, button {
                 font-size: 16px;
             }
         }
@@ -621,7 +631,7 @@
         <div class="page-title-bar">
             <div>
                 <h1>Car Sell Requests &amp; Listing Studio</h1>
-                <p>Review incoming seller submissions, approve or reject, edit details, view photos, and publish to Buy Cars.</p>
+                <p>Review incoming seller submissions, approve or reject, edit details &amp; description, view photos, and publish to Buy Cars.</p>
             </div>
         </div>
 
@@ -636,6 +646,7 @@
         {% set req_photos = photos_by_req.get(req[0], []) %}
         {% set combined_raw = ([req[14]] if req[14] else []) + req_photos %}
         {% set all_req_pics = combined_raw[:6] %}
+        {% set safe_desc = req[11] if req[11] and (req[11]|string|trim|lower not in ['none', 'null']) else '' %}
 
         <div class="req-card" id="req-{{ req[0] }}">
             <div class="req-top">
@@ -705,7 +716,7 @@
                         </div>
                     </div>
 
-                    <p class="req-desc"><strong>Description:</strong> {{ req[11] or 'No description provided.' }}</p>
+                    <p class="req-desc"><strong>Description:</strong> {{ safe_desc or 'No description provided.' }}</p>
 
                     <div class="action-row">
                         {% if req[15] != 'Approved' %}
@@ -736,9 +747,9 @@
             <div class="studio-panel" id="studio-{{ req[0] }}" style="display: {{ 'block' if req[15] == 'Approved' else 'none' }};">
                 <div class="studio-title">
                     {% if req[15] == 'Approved' %}
-                    Approved! Edit Final Details &amp; Upload Additional Photos Before Listing in Buy Cars:
+                    Approved! Edit Final Details, Description &amp; Photos Before Listing in Buy Cars:
                     {% else %}
-                    Edit Vehicle Details &amp; Upload Multiple Photos (Up to 6 Total):
+                    Edit Vehicle Details, Description &amp; Photos (Up to 6 Total):
                     {% endif %}
                 </div>
 
@@ -777,8 +788,8 @@
                             <input type="text" name="final_price" value="{{ req[13] or req[12] }}">
                         </div>
                         <div class="edit-field" style="grid-column: 1 / -1;">
-                            <label>Description</label>
-                            <input type="text" name="description" value="{{ req[11] }}">
+                            <label>Description (Shown below Selling Price on Catalog)</label>
+                            <textarea name="description" placeholder="Enter condition, service history, insurance, tyre life, etc.">{{ safe_desc }}</textarea>
                         </div>
                     </div>
 
