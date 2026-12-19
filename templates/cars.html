@@ -171,12 +171,124 @@
             z-index: 10;
         }
 
-        .filter-bar {
+        .search-filter-card {
             background: #FFFFFF;
             border-radius: 20px;
-            padding: 20px 24px;
-            box-shadow: 0 15px 35px -10px rgba(15, 23, 42, 0.12);
+            padding: 14px 16px;
+            box-shadow: 0 15px 35px -10px rgba(15, 23, 42, 0.14);
             border: 1px solid var(--border-color);
+        }
+
+        .search-top-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input-box {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-muted);
+            pointer-events: none;
+            display: inline-flex;
+        }
+
+        .search-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 40px 12px 44px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #F8FAFC;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--brand-accent);
+            background: #FFFFFF;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #334155;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-clear-btn.visible {
+            display: inline-flex;
+        }
+
+        .filter-toggle-btn {
+            min-height: 48px;
+            padding: 0 18px;
+            border-radius: 14px;
+            border: 1.5px solid var(--brand-primary);
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .filter-toggle-btn:hover,
+        .filter-toggle-btn.active {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        .filter-count-badge {
+            background: var(--brand-accent);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            display: none;
+        }
+
+        .filter-count-badge.visible {
+            display: inline-flex;
+        }
+
+        .filter-panel {
+            display: none;
+            margin-top: 14px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .filter-panel.open {
+            display: block;
+        }
+
+        .filter-bar {
             display: grid;
             grid-template-columns: repeat(5, 1fr) auto;
             gap: 14px;
@@ -1080,8 +1192,6 @@
             .filter-bar {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
-                padding: 12px;
-                border-radius: 14px;
             }
             .filter-group label {
                 font-size: 10px;
@@ -1151,13 +1261,28 @@
                 margin: -24px auto 14px;
                 padding: 0 12px;
             }
+            .search-filter-card {
+                padding: 10px;
+                border-radius: 14px;
+            }
+            .search-input {
+                min-height: 42px;
+                font-size: 13.5px;
+                padding: 8px 34px 8px 38px;
+                border-radius: 11px;
+            }
+            .filter-toggle-btn {
+                min-height: 42px;
+                padding: 0 12px;
+                font-size: 12.5px;
+                border-radius: 11px;
+            }
             .results-meta, .cars-grid {
                 padding: 0 12px;
             }
             .filter-bar {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 7px;
-                padding: 10px;
             }
             .admin-form-grid {
                 grid-template-columns: 1fr;
@@ -1260,73 +1385,105 @@
 
     <header class="page-header">
         <h1>Available Cars Catalog</h1>
-        <p>Filter by brand, transmission, fuel type, city, or budget — click any car photo to zoom</p>
+        <p>Search any car or tap Filters to narrow by brand, transmission, fuel, city, or budget</p>
     </header>
 
     <div class="filter-wrapper">
-        <div class="filter-bar">
-            <div class="filter-group">
-                <label for="filterBrand">Brand</label>
-                <select id="filterBrand" class="filter-select">
-                    <option value="">All Brands</option>
-                    <option value="Maruti Suzuki">Maruti Suzuki</option>
-                    <option value="Suzuki">Suzuki</option>
-                    <option value="Hyundai">Hyundai</option>
-                    <option value="Honda">Honda</option>
-                    <option value="Tata">Tata</option>
-                    <option value="Mahindra">Mahindra</option>
-                    <option value="Toyota">Toyota</option>
-                    <option value="BMW">BMW</option>
-                    <option value="Audi">Audi</option>
-                </select>
+        <div class="search-filter-card">
+            <div class="search-top-row">
+                <div class="search-input-box">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search car model, brand, year, fuel, or city..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">&times;</button>
+                </div>
+
+                <button
+                    type="button"
+                    id="filterToggleBtn"
+                    class="filter-toggle-btn"
+                    aria-expanded="false"
+                    aria-controls="filterPanel"
+                >
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    <span>Filters</span>
+                    <span id="filterCountBadge" class="filter-count-badge">0</span>
+                </button>
             </div>
 
-            <div class="filter-group">
-                <label for="filterTransmission">Transmission</label>
-                <select id="filterTransmission" class="filter-select">
-                    <option value="">All Types</option>
-                    <option value="Manual">Manual</option>
-                    <option value="Automatic">Automatic</option>
-                </select>
-            </div>
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="filterBrand">Brand</label>
+                        <select id="filterBrand" class="filter-select">
+                            <option value="">All Brands</option>
+                            <option value="Maruti Suzuki">Maruti Suzuki</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Tata">Tata</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Audi">Audi</option>
+                        </select>
+                    </div>
 
-            <div class="filter-group">
-                <label for="filterFuel">Fuel Type</label>
-                <select id="filterFuel" class="filter-select">
-                    <option value="">All Fuel Types</option>
-                    <option value="Petrol">Petrol</option>
-                    <option value="Diesel">Diesel</option>
-                    <option value="CNG">CNG</option>
-                    <option value="Petrol+CNG">Petrol+CNG</option>
-                    <option value="Diesel+CNG">Diesel+CNG</option>
-                    <option value="Electric">Electric</option>
-                </select>
-            </div>
+                    <div class="filter-group">
+                        <label for="filterTransmission">Transmission</label>
+                        <select id="filterTransmission" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Automatic">Automatic</option>
+                        </select>
+                    </div>
 
-            <div class="filter-group">
-                <label for="filterLocation">Location</label>
-                <select id="filterLocation" class="filter-select">
-                    <option value="" selected>All Cities</option>
-                    <option value="Hyderabad">Hyderabad</option>
-                    <option value="Nizamabad">Nizamabad</option>
-                    <option value="Latur">Latur</option>
-                    <option value="Nanded">Nanded</option>
-                </select>
-            </div>
+                    <div class="filter-group">
+                        <label for="filterFuel">Fuel Type</label>
+                        <select id="filterFuel" class="filter-select">
+                            <option value="">All Fuel Types</option>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="CNG">CNG</option>
+                            <option value="Petrol+CNG">Petrol+CNG</option>
+                            <option value="Diesel+CNG">Diesel+CNG</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
 
-            <div class="filter-group">
-                <label for="filterPrice">Max Budget</label>
-                <select id="filterPrice" class="filter-select">
-                    <option value="">Any Budget</option>
-                    <option value="300000">Under ₹3 Lakhs</option>
-                    <option value="500000">Under ₹5 Lakhs</option>
-                    <option value="1000000">Under ₹10 Lakhs</option>
-                    <option value="2500000">Under ₹25 Lakhs</option>
-                    <option value="5000000">Under ₹50 Lakhs</option>
-                </select>
-            </div>
+                    <div class="filter-group">
+                        <label for="filterLocation">Location</label>
+                        <select id="filterLocation" class="filter-select">
+                            <option value="" selected>All Cities</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Nizamabad">Nizamabad</option>
+                            <option value="Latur">Latur</option>
+                            <option value="Nanded">Nanded</option>
+                        </select>
+                    </div>
 
-            <button type="button" id="resetFiltersBtn" class="reset-btn">Reset</button>
+                    <div class="filter-group">
+                        <label for="filterPrice">Max Budget</label>
+                        <select id="filterPrice" class="filter-select">
+                            <option value="">Any Budget</option>
+                            <option value="300000">Under ₹3 Lakhs</option>
+                            <option value="500000">Under ₹5 Lakhs</option>
+                            <option value="1000000">Under ₹10 Lakhs</option>
+                            <option value="2500000">Under ₹25 Lakhs</option>
+                            <option value="5000000">Under ₹50 Lakhs</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="resetFiltersBtn" class="reset-btn">Reset</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1498,8 +1655,8 @@
         {% endfor %}
 
         <div class="empty-state" id="emptyState" style="display: {% if vehicles|length == 0 %}block{% else %}none{% endif %};">
-            <h3>No cars match your filters</h3>
-            <p>Try clearing one or more filters to see all available vehicles.</p>
+            <h3>No cars match your search or filters</h3>
+            <p>Try clearing your search or one or more filters to see all available vehicles.</p>
             <button type="button" class="reset-btn" onclick="resetAllFilters()">Clear All Filters</button>
         </div>
     </div>
@@ -1836,6 +1993,12 @@
             strip.querySelector('.card-emi-val').textContent = `₹${emi.toLocaleString('en-IN')}/mo`;
         }
 
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const filterToggleBtn = document.getElementById('filterToggleBtn');
+        const filterPanel = document.getElementById('filterPanel');
+        const filterCountBadge = document.getElementById('filterCountBadge');
+
         const filterBrand = document.getElementById('filterBrand');
         const filterTransmission = document.getElementById('filterTransmission');
         const filterFuel = document.getElementById('filterFuel');
@@ -1845,6 +2008,17 @@
         const cards = Array.from(document.querySelectorAll('.car-card'));
         const visibleCountEl = document.getElementById('visibleCount');
         const emptyStateEl = document.getElementById('emptyState');
+
+        function setFilterPanelOpen(isOpen) {
+            filterPanel.classList.toggle('open', isOpen);
+            filterToggleBtn.classList.toggle('active', isOpen);
+            filterToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        filterToggleBtn.addEventListener('click', () => {
+            const willOpen = !filterPanel.classList.contains('open');
+            setFilterPanelOpen(willOpen);
+        });
 
         cards.forEach(card => {
             const b = (card.dataset.brand || "").trim();
@@ -1864,20 +2038,28 @@
         });
 
         const urlParams = new URLSearchParams(window.location.search);
+        let hasPresetFilter = false;
+
+        if (urlParams.get('q')) {
+            searchInput.value = urlParams.get('q');
+        }
         if (urlParams.get('brand')) {
             const b = urlParams.get('brand').toLowerCase();
             for (const opt of filterBrand.options) {
                 if (opt.value && (opt.value.toLowerCase().includes(b) || b.includes(opt.value.toLowerCase()))) {
                     filterBrand.value = opt.value;
+                    hasPresetFilter = true;
                     break;
                 }
             }
         }
         if (urlParams.get('transmission')) {
             filterTransmission.value = urlParams.get('transmission');
+            hasPresetFilter = true;
         }
         if (urlParams.get('fuel')) {
             filterFuel.value = urlParams.get('fuel');
+            hasPresetFilter = true;
         }
         if (urlParams.get('price')) {
             const pLakhs = parseInt(urlParams.get('price'), 10);
@@ -1886,6 +2068,7 @@
             } else if (pLakhs) {
                 filterPrice.value = String(pLakhs);
             }
+            hasPresetFilter = true;
         }
         filterLocation.value = "";
         const initialCity = (urlParams.get('city') || urlParams.get('location') || "").trim();
@@ -1893,34 +2076,63 @@
             for (const opt of filterLocation.options) {
                 if (opt.value.toLowerCase() === initialCity.toLowerCase()) {
                     filterLocation.value = opt.value;
+                    hasPresetFilter = true;
                     break;
                 }
             }
         }
 
+        if (hasPresetFilter) {
+            setFilterPanelOpen(true);
+        }
+
+        function updateFilterBadge() {
+            const activeCount = [
+                filterBrand.value,
+                filterTransmission.value,
+                filterFuel.value,
+                filterLocation.value,
+                filterPrice.value
+            ].filter(Boolean).length;
+
+            filterCountBadge.textContent = activeCount;
+            filterCountBadge.classList.toggle('visible', activeCount > 0);
+        }
+
         function applyFilters() {
+            const queryVal = searchInput.value.toLowerCase().trim();
+            clearSearchBtn.classList.toggle('visible', queryVal.length > 0);
+
             const brandVal = filterBrand.value.toLowerCase().trim();
             const transVal = filterTransmission.value.toLowerCase().trim();
             const fuelVal = filterFuel.value.toLowerCase().trim();
             const locVal = filterLocation.value.toLowerCase().trim();
             const maxPriceVal = parseFloat(filterPrice.value) || Infinity;
 
+            updateFilterBadge();
+
             let count = 0;
 
             cards.forEach(card => {
                 const cBrand = (card.dataset.brand || "").toLowerCase();
+                const cModel = (card.dataset.model || "").toLowerCase();
+                const cYear = (card.dataset.year || "").toLowerCase();
                 const cTrans = (card.dataset.transmission || "").toLowerCase();
                 const cFuel = (card.dataset.fuel || "").toLowerCase();
+                const cOwner = (card.dataset.owner || "").toLowerCase();
+                const cDesc = (card.dataset.description || "").toLowerCase();
                 const cLoc = (card.dataset.location || "").toLowerCase();
                 const cPrice = parseNumericPrice(card.dataset.price);
 
+                const searchableText = `${cBrand} ${cModel} ${cYear} ${cTrans} ${cFuel} ${cOwner} ${cDesc} ${cLoc} ${card.dataset.price || ''}`;
+                const matchSearch = !queryVal || searchableText.includes(queryVal);
                 const matchBrand = !brandVal || cBrand.includes(brandVal) || brandVal.includes(cBrand);
                 const matchTrans = !transVal || cTrans === transVal;
                 const matchFuel = !fuelVal || cFuel === fuelVal;
                 const matchLoc = !locVal || cLoc === locVal;
                 const matchPrice = maxPriceVal === Infinity || (cPrice > 0 && cPrice <= maxPriceVal);
 
-                if (matchBrand && matchTrans && matchFuel && matchLoc && matchPrice) {
+                if (matchSearch && matchBrand && matchTrans && matchFuel && matchLoc && matchPrice) {
                     card.style.display = 'flex';
                     count++;
                 } else {
@@ -1933,6 +2145,7 @@
         }
 
         function resetAllFilters() {
+            searchInput.value = "";
             filterBrand.value = "";
             filterTransmission.value = "";
             filterFuel.value = "";
@@ -1941,6 +2154,12 @@
             applyFilters();
         }
 
+        searchInput.addEventListener('input', applyFilters);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = "";
+            searchInput.focus();
+            applyFilters();
+        });
         [filterBrand, filterTransmission, filterFuel, filterLocation, filterPrice].forEach(sel => {
             sel.addEventListener('change', applyFilters);
         });
