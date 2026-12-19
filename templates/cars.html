@@ -547,9 +547,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             padding-top: 14px;
             border-top: 1px solid var(--border-color);
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
 
         .price-label {
@@ -566,34 +567,58 @@
             letter-spacing: -0.02em;
         }
 
-        .view-photos-btn {
-            background: #F8FAFC;
-            border: 1.5px solid var(--border-color);
+        .price-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .emi-toggle-btn {
+            background: var(--brand-soft);
+            border: 1.5px solid rgba(79, 29, 122, 0.25);
             color: var(--brand-primary);
             font-size: 12px;
-            font-weight: 700;
-            padding: 10px 14px;
-            min-height: 40px;
+            font-weight: 800;
+            padding: 8px 11px;
+            min-height: 36px;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
 
-        .view-photos-btn:hover {
-            background: var(--brand-soft);
-            border-color: var(--brand-accent);
+        .emi-toggle-btn:hover,
+        .emi-toggle-btn.active {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
         }
 
-        /* Slider-only EMI strip (no number boxes below) */
+        .card-description {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Hidden until EMI button is pressed */
         .card-emi-strip {
+            display: none;
             background: #F8FAFC;
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 10px 12px;
             margin-bottom: 12px;
-            display: flex;
             flex-direction: column;
             gap: 8px;
+        }
+
+        .card-emi-strip.open {
+            display: flex;
         }
 
         .emi-slider-row {
@@ -619,31 +644,11 @@
 
         .emi-bottom-row {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
             align-items: center;
             gap: 8px;
             padding-top: 6px;
             border-top: 1px dashed #CBD5E1;
-        }
-
-        .emi-tenure-wrap {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .emi-tenure-wrap select {
-            padding: 4px 8px;
-            border: 1px solid #CBD5E1;
-            border-radius: 7px;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            background: #FFFFFF;
-            cursor: pointer;
         }
 
         .emi-range {
@@ -1315,6 +1320,13 @@
             .card-body {
                 padding: 14px;
             }
+            .price-value {
+                font-size: 22px;
+            }
+            .emi-toggle-btn {
+                padding: 7px 9px;
+                font-size: 11.5px;
+            }
             .card-emi-strip {
                 padding: 9px 10px;
             }
@@ -1580,10 +1592,14 @@
                         <div class="price-label">Selling Price</div>
                         <div class="price-value">₹{{ car[13] }}</div>
                     </div>
-                    <button type="button" class="view-photos-btn" onclick="openPhotoZoom(this.closest('.car-card').querySelector('.card-img-wrap'))">
-                        View Photos &rarr;
-                    </button>
+                    <div class="price-actions">
+                        <button type="button" class="emi-toggle-btn" aria-expanded="false" onclick="toggleCardEMI(this)">
+                            EMI
+                        </button>
+                    </div>
                 </div>
+
+                <div class="card-description">{{ car[12] or 'Verified vehicle inspected by DK Car Hub.' }}</div>
 
                 <div class="card-emi-strip">
                     <div class="emi-slider-row">
@@ -1602,18 +1618,15 @@
                         <input type="range" class="card-rate-slider emi-range" min="7" max="18" step="0.25" value="9.5" oninput="updateCardEMI(this)">
                     </div>
 
-                    <div class="emi-bottom-row">
-                        <label class="emi-tenure-wrap">
+                    <div class="emi-slider-row">
+                        <div class="emi-slider-head">
                             <span>Tenure</span>
-                            <select class="card-tenure" onchange="updateCardEMI(this)">
-                                <option value="12">12 Mo</option>
-                                <option value="24">24 Mo</option>
-                                <option value="36">36 Mo</option>
-                                <option value="48">48 Mo</option>
-                                <option value="60" selected>60 Mo</option>
-                                <option value="84">84 Mo</option>
-                            </select>
-                        </label>
+                            <strong class="card-tenure-label">60 Mo (5 Yr)</strong>
+                        </div>
+                        <input type="range" class="card-tenure-slider emi-range" min="12" max="84" step="12" value="60" oninput="updateCardEMI(this)">
+                    </div>
+
+                    <div class="emi-bottom-row">
                         <div class="emi-output-line">
                             <span>EMI:</span>
                             <strong class="card-emi-val">₹0/mo</strong>
@@ -1757,22 +1770,17 @@
                             <input type="range" id="modalRateSlider" class="emi-range" min="7" max="18" step="0.25" value="9.5" oninput="calculateModalEMI()">
                         </div>
 
-                        <div class="emi-bottom-row">
-                            <label class="emi-tenure-wrap">
+                        <div class="emi-slider-row">
+                            <div class="emi-slider-head">
                                 <span>Tenure</span>
-                                <select id="modalTenure" onchange="calculateModalEMI()">
-                                    <option value="12">12 Months</option>
-                                    <option value="24">24 Months</option>
-                                    <option value="36">36 Months</option>
-                                    <option value="48">48 Months</option>
-                                    <option value="60" selected>60 Months</option>
-                                    <option value="84">84 Months</option>
-                                </select>
-                            </label>
-                            <div class="modal-emi-result">
-                                <span>Monthly EMI</span>
-                                <span id="modalEmiOutput">₹0 / mo</span>
+                                <strong id="modalTenureLabel">60 Months (5 Yr)</strong>
                             </div>
+                            <input type="range" id="modalTenureSlider" class="emi-range" min="12" max="84" step="12" value="60" oninput="calculateModalEMI()">
+                        </div>
+
+                        <div class="modal-emi-result">
+                            <span>Monthly EMI</span>
+                            <span id="modalEmiOutput">₹0 / mo</span>
                         </div>
                     </div>
 
@@ -2011,6 +2019,23 @@
             return isNaN(num) ? 0 : num;
         }
 
+        function formatTenureLabel(months, longLabel = false) {
+            const yrs = months / 12;
+            const yrText = Number.isInteger(yrs) ? `${yrs} Yr` : `${yrs.toFixed(1)} Yr`;
+            return longLabel ? `${months} Months (${yrText})` : `${months} Mo (${yrText})`;
+        }
+
+        function toggleCardEMI(btn) {
+            const cardBody = btn.closest('.card-body');
+            const strip = cardBody.querySelector('.card-emi-strip');
+            const isOpen = strip.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            if (isOpen) {
+                updateCardEMI(strip.querySelector('.card-loan-slider'));
+            }
+        }
+
         document.querySelectorAll('.car-card').forEach(card => {
             const price = parseNumericPrice(card.dataset.price);
             const maxLoan = price > 0 ? price : 3000000;
@@ -2027,10 +2052,11 @@
             const strip = el.closest('.card-emi-strip');
             const loan = parseFloat(strip.querySelector('.card-loan-slider').value) || 0;
             const rate = parseFloat(strip.querySelector('.card-rate-slider').value) || 0;
-            const tenure = parseInt(strip.querySelector('.card-tenure').value, 10) || 60;
+            const tenure = parseInt(strip.querySelector('.card-tenure-slider').value, 10) || 60;
 
             strip.querySelector('.card-loan-label').textContent = `₹${loan.toLocaleString('en-IN')}`;
             strip.querySelector('.card-rate-label').textContent = `${rate}%`;
+            strip.querySelector('.card-tenure-label').textContent = formatTenureLabel(tenure, false);
 
             const emi = computeMonthlyEMI(loan, rate, tenure);
             strip.querySelector('.card-emi-val').textContent = `₹${emi.toLocaleString('en-IN')}/mo`;
@@ -2238,6 +2264,11 @@
             modalLoanSlider.min = Math.min(50000, maxLoan);
             modalLoanSlider.value = Math.min(defaultLoan, maxLoan);
 
+            const cardTenure = card.querySelector('.card-tenure-slider');
+            if (cardTenure) {
+                document.getElementById('modalTenureSlider').value = cardTenure.value;
+            }
+
             calculateModalEMI();
 
             const modalActions = document.getElementById('modalContactActions');
@@ -2270,10 +2301,11 @@
         function calculateModalEMI() {
             const loan = parseFloat(document.getElementById('modalLoanSlider').value) || 0;
             const rate = parseFloat(document.getElementById('modalRateSlider').value) || 0;
-            const tenure = parseInt(document.getElementById('modalTenure').value, 10) || 60;
+            const tenure = parseInt(document.getElementById('modalTenureSlider').value, 10) || 60;
 
             document.getElementById('modalLoanLabel').textContent = `₹${loan.toLocaleString('en-IN')}`;
             document.getElementById('modalRateLabel').textContent = `${rate}%`;
+            document.getElementById('modalTenureLabel').textContent = formatTenureLabel(tenure, true);
 
             const emi = computeMonthlyEMI(loan, rate, tenure);
             document.getElementById('modalEmiOutput').textContent = `₹${emi.toLocaleString('en-IN')} / mo`;
