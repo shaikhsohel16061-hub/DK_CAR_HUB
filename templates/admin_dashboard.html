@@ -599,6 +599,22 @@
         {%- endif -%}
     {%- endmacro %}
 
+    {# Deduplicate buyers on (normalized_name, normalized_phone) pair so badge count and table match #}
+    {% set buyers_ns = namespace(seen_pairs=[], unique_buyers=[]) %}
+    {% for b in buyers %}
+        {% set raw_name = (b[1] or '')|string|trim|lower %}
+        {% set norm_name = ' '.join(raw_name.split()) %}
+        {% set digits = (b[2] or '')|string|replace(' ', '')|replace('-', '')|replace('+', '')|replace('(', '')|replace(')', '') %}
+        {% set norm_phone = digits[-10:] if digits|length >= 10 else digits %}
+        {% set pair_key = norm_name ~ '|' ~ norm_phone %}
+        {% if pair_key == '|' or pair_key not in buyers_ns.seen_pairs %}
+            {% if pair_key != '|' %}
+                {% set _ = buyers_ns.seen_pairs.append(pair_key) %}
+            {% endif %}
+            {% set _ = buyers_ns.unique_buyers.append(b) %}
+        {% endif %}
+    {% endfor %}
+
     <nav class="navbar">
         <div class="nav-brand">
             <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
@@ -615,7 +631,7 @@
             </a>
             <a href="/admin/buyers" class="tab-link {{ 'active' if active_tab == 'buyers' else '' }}">
                 3. Contact Details
-                <span class="tab-count">{{ buyers|length }}</span>
+                <span class="tab-count">{{ buyers_ns.unique_buyers|length }}</span>
             </a>
         </div>
 
@@ -892,7 +908,7 @@
         <div class="page-title-bar">
             <div>
                 <h1>Contact Details</h1>
-                <p>Customer &amp; buyer contact records with Name, Contact, Location, and Date.</p>
+                <p>Unique customer &amp; buyer contact records (duplicate name + phone pairs collapsed to latest).</p>
             </div>
         </div>
 
@@ -907,7 +923,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for b in buyers %}
+                    {% for b in buyers_ns.unique_buyers %}
                     <tr>
                         <td>
                             <strong>{{ b[1] or 'Buyer' }}</strong>
