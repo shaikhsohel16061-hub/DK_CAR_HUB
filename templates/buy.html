@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Verified Used Cars | DK CAR HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #4F1D7A;
+            --brand-accent: #7C3AED;
+            --brand-dark: #2E054E;
+            --brand-soft: #F3E8FF;
+            --whatsapp-green: #16A34A;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --bg-page: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .admin-mode-bar {
+            background: #1E1B4B;
+            color: #FFFFFF;
+            padding: 10px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-mode-bar a {
+            background: #7C3AED;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 8px 14px;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .navbar {
+            background: #FFFFFF;
+            padding: 14px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .city-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F8FAFC;
+            border: 1.5px solid var(--border-color);
+            padding: 6px 14px;
+            min-height: 42px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .city-pill select {
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--brand-primary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 18px;
+            min-height: 42px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
+        .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
+
+        .buy-hero {
+            background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
+            color: #FFFFFF;
+            padding: 58px 24px 66px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .buy-hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .buy-hero p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 620px;
+            margin: 0 auto 24px;
+            line-height: 1.6;
+        }
+
+        .btn-primary-large {
+            background: #FFFFFF;
+            color: var(--brand-primary);
+            text-decoration: none;
+            padding: 14px 26px;
+            min-height: 46px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* SINGLE SEARCH + COLLAPSIBLE FILTER DRAWER */
+        .search-wrapper {
+            max-width: 1120px;
+            margin: -28px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 15;
+        }
+
+        .search-toolbar {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 8px 10px 8px 16px;
+            box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.16);
+            border: 1.5px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent;
+            padding: 6px 0;
+        }
+
+        .search-btn {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 11px;
+            padding: 10px 18px;
+            min-height: 40px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover { background: var(--brand-dark); }
+
+        .filter-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            border: 1px solid rgba(79, 29, 122, 0.2);
+            border-radius: 11px;
+            padding: 10px 13px;
+            min-height: 40px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter-toggle-btn[aria-expanded="true"] {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        .filters-drawer {
+            display: none;
+            margin-top: 10px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.12);
+            border: 1.5px solid var(--border-color);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .filters-drawer.open { display: grid; }
+
+        .filter-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .filter-select,
+        .filter-text-input {
+            width: 100%;
+            padding: 9px 12px;
+            min-height: 40px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #F8FAFC;
+            outline: none;
+        }
+
+        .filter-select:focus,
+        .filter-text-input:focus {
+            border-color: var(--brand-accent);
+            background: #FFFFFF;
+        }
+
+        .drawer-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .reset-btn {
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-color);
+            background: #FFFFFF;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 44px 24px 12px;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-top h2 { font-size: 25px; font-weight: 800; }
+        .section-top p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+        .view-all-link { color: var(--brand-primary); font-weight: 700; font-size: 14px; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+
+        .quick-pills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+        }
+
+        .type-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 15px;
+            min-height: 46px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .type-card:hover { transform: translateY(-2px); border-color: var(--brand-accent); }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 22px;
+            margin-bottom: 56px;
+        }
+
+        .feat-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .feat-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 205px;
+            background: #0F172A;
+            overflow: hidden;
+            cursor: zoom-in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .feat-img-wrap.is-sold img { opacity: 0.72; }
+
+        .no-photo-label { color: #CBD5E1; font-size: 13px; font-weight: 700; padding: 16px; text-align: center; }
+
+        .sold-ribbon {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #DC2626;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            z-index: 6;
+            text-transform: uppercase;
+        }
+
+        .feat-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.94);
+            color: #0F172A;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .feat-arrow.prev { left: 10px; }
+        .feat-arrow.next { right: 10px; }
+
+        .feat-photo-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            z-index: 5;
+        }
+
+        .feat-link-area { text-decoration: none; color: inherit; display: block; }
+        .feat-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+        .feat-title { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
+        .feat-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+
+        .feat-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        .feat-price { font-size: 22px; font-weight: 800; color: var(--brand-primary); }
+        .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
+        .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
+
+        /* PROFESSIONAL SLIDER EMI CALCULATOR */
+        .feat-emi-panel {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .emi-slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .emi-slider-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .emi-slider-head label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+        }
+
+        .emi-val-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .emi-inline-num {
+            width: 82px;
+            border: none;
+            border-bottom: 1.5px solid #CBD5E1;
+            background: transparent;
+            text-align: right;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            padding: 1px 2px;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .emi-inline-num:focus {
+            border-bottom-color: var(--brand-accent);
+        }
+
+        .emi-range {
+            --pct: 50%;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+            background: linear-gradient(
+                to right,
+                var(--brand-accent) 0%,
+                var(--brand-accent) var(--pct),
+                #E2E8F0 var(--pct),
+                #E2E8F0 100%
+            );
+        }
+
+        .emi-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(79, 29, 122, 0.35);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .emi-range::-webkit-slider-thumb:hover {
+            transform: scale(1.14);
+        }
+
+        .emi-range::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(79, 29, 122, 0.35);
+            cursor: pointer;
+        }
+
+        .emi-output-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .emi-output-bar strong {
+            color: #059669;
+            font-size: 15.5px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* COMPACT CALL & WHATSAPP BUTTONS */
+        .feat-contact-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .btn-compact {
+            text-decoration: none;
+            padding: 7px 13px;
+            min-height: 34px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-compact:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-call-pill { background: var(--brand-soft); color: var(--brand-primary); }
+        .btn-wa-pill { background: #DCFCE7; color: #15803D; }
+
+        /* PHOTO-ONLY ZOOM LIGHTBOX */
+        .photo-zoom-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.94);
+            z-index: 1250;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            flex-direction: column;
+        }
+
+        .photo-zoom-backdrop.open { display: flex; }
+
+        .zoom-close-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1260;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 76vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+
+        .zoom-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0F172A;
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zoom-nav-btn.prev { left: 10px; }
+        .zoom-nav-btn.next { right: 10px; }
+
+        .zoom-counter-pill {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .zoom-thumbs { display: flex; gap: 10px; margin-top: 12px; max-width: 100%; overflow-x: auto; padding: 4px; }
+        .zoom-thumb-img { width: 72px; height: 52px; object-fit: cover; border-radius: 8px; opacity: 0.5; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+        .zoom-thumb-img.active, .zoom-thumb-img:hover { opacity: 1; border-color: #A855F7; }
+
+        /* ADMIN CONTROLS */
+        .admin-card-controls {
+            background: #F5F3FF;
+            border-top: 1.5px solid #DDD6FE;
+            padding: 12px 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .adm-btn { padding: 10px; min-height: 40px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .adm-edit { background: #3B82F6; color: #FFFFFF; }
+        .adm-photo { background: #4F1D7A; color: #FFFFFF; }
+        .adm-sold { background: #F59E0B; color: #FFFFFF; }
+        .adm-sold.is-sold { background: #10B981; color: #FFFFFF; }
+        .adm-del { background: #EF4444; color: #FFFFFF; }
+
+        .admin-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); z-index: 1200; align-items: center; justify-content: center; padding: 16px; }
+        .admin-modal-card { background: #FFFFFF; max-width: 600px; width: 100%; border-radius: 20px; padding: 24px; max-height: 92vh; overflow-y: auto; }
+        .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+        .admin-form-grid input, .admin-form-grid textarea { width: 100%; padding: 10px 12px; min-height: 42px; border-radius: 10px; border: 1.5px solid var(--border-color); font-size: 13px; font-weight: 600; }
+        .admin-form-grid label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
+
+        @media (max-width: 768px) {
+            .admin-mode-bar { padding: 8px 12px; font-size: 11px; gap: 6px; }
+            .navbar { padding: 10px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
+            .nav-left { justify-content: space-between; gap: 8px; }
+            .logo { height: 34px; }
+            .nav-actions { width: 100%; gap: 6px; }
+            .nav-btn { flex: 1; min-height: 36px; padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+            .buy-hero { padding: 32px 14px 40px; }
+            .buy-hero h1 { font-size: 24px; }
+            .search-wrapper { margin: -20px auto 0; padding: 0 12px; }
+            .search-toolbar { flex-wrap: wrap; padding: 8px; }
+            .search-input-wrap { width: 100%; }
+            .search-btn, .filter-toggle-btn { flex: 1; justify-content: center; }
+            .filters-drawer.open { grid-template-columns: 1fr; padding: 14px; }
+            .section { padding: 24px 12px 6px; }
+            .featured-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
+            .admin-form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% macro photo_url(p) -%}
+        {%- if p and (p.startswith('http://') or p.startswith('https://') or p.startswith('/')) -%}
+            {{ p }}
+        {%- elif p -%}
+            /static/uploads/{{ p }}
+        {%- else -%}
+            /static/logo.png
+        {%- endif -%}
+    {%- endmacro %}
+
+    {% if is_admin is sameas true %}
+    <div class="admin-mode-bar">
+        <span>&#128274; Admin Mode Active — Edit Details, Upload Photos, Mark Sold, or Delete Any Vehicle</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <a href="/admin">&larr; Admin Dashboard</a>
+            <a href="/logout" style="background:#DC2626;">Admin Logout</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/home" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--brand-primary);font-weight:800;font-size:20px;">
+                <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
+                <span>DK CAR HUB</span>
+            </a>
+
+            <div class="city-pill">
+                <span>&#128205;</span>
+                <select id="buyCitySelect" aria-label="Location">
+                    <option value="">All Cities</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Nizamabad">Nizamabad</option>
+                    <option value="Latur">Latur</option>
+                    <option value="Nanded">Nanded</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/home" class="nav-btn home">Home</a>
+            <a href="/cars" id="navAllCarsBtn" class="nav-btn catalog">Browse All Cars &rarr;</a>
+        </div>
+    </nav>
+
+    <section class="buy-hero">
+        <div class="hero-badge">DK Assured Quality</div>
+        <h1>Buy Verified Used Cars in <span id="buyHeroCity">All Cities</span></h1>
+        <p>Every vehicle is inspected, verified for clean RC history, and available with instant EMI calculation and direct seller support.</p>
+        <div class="hero-cta-group">
+            <a href="/cars" id="heroBrowseBtn" class="btn-primary-large">
+                Explore Full Car Catalog ({{ vehicles|length }} Listed) &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- SINGLE SEARCH + COLLAPSIBLE FILTER DRAWER -->
+    <div class="search-wrapper">
+        <form class="search-toolbar" id="buySearchForm" onsubmit="event.preventDefault(); applyBuyFilters();">
+            <div class="search-input-wrap">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    id="buySearchInput"
+                    class="search-input"
+                    placeholder="Search location, car, brand, fuel type, or price..."
+                    aria-label="Search cars by location, car, brand, fuel type, or price"
+                >
+            </div>
+            <button type="submit" class="search-btn">Search</button>
+            <button
+                type="button"
+                id="buyFilterToggleBtn"
+                class="filter-toggle-btn"
+                aria-expanded="false"
+                aria-controls="buyFiltersDrawer"
+            >
+                <span>⚙️</span>
+                Filters
+            </button>
+        </form>
+
+        <div class="filters-drawer" id="buyFiltersDrawer">
+            <div class="filter-group">
+                <label for="buyFilterLocation">Location</label>
+                <select id="buyFilterLocation" class="filter-select">
+                    <option value="">All Cities</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Nizamabad">Nizamabad</option>
+                    <option value="Latur">Latur</option>
+                    <option value="Nanded">Nanded</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="buyFilterCar">Car / Model</label>
+                <input type="text" id="buyFilterCar" class="filter-text-input" placeholder="e.g. Dezire, Swift, Creta">
+            </div>
+            <div class="filter-group">
+                <label for="buyFilterBrand">Brand</label>
+                <select id="buyFilterBrand" class="filter-select">
+                    <option value="">All Brands</option>
+                    <option value="Maruti Suzuki">Maruti Suzuki</option>
+                    <option value="Suzuki">Suzuki</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Tata">Tata</option>
+                    <option value="Mahindra">Mahindra</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="BMW">BMW</option>
+                    <option value="Audi">Audi</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="buyFilterFuel">Fuel Type</label>
+                <select id="buyFilterFuel" class="filter-select">
+                    <option value="">All Fuel Types</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Electric">Electric</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="buyFilterPrice">Max Price</label>
+                <select id="buyFilterPrice" class="filter-select">
+                    <option value="">Any Budget</option>
+                    <option value="300000">Under ₹3 Lakhs</option>
+                    <option value="500000">Under ₹5 Lakhs</option>
+                    <option value="1000000">Under ₹10 Lakhs</option>
+                    <option value="2500000">Under ₹25 Lakhs</option>
+                    <option value="5000000">Under ₹50 Lakhs</option>
+                </select>
+            </div>
+            <div class="drawer-actions">
+                <button type="button" id="buyResetFiltersBtn" class="reset-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Browse by Fuel Type</h2>
+                <p>Jump straight to the fuel type you prefer</p>
+            </div>
+            <a href="/cars" class="view-all-link dynamic-link" data-base="/cars">View All &rarr;</a>
+        </div>
+
+        <div class="quick-pills-grid">
+            <a href="/cars?fuel=Petrol" class="type-card dynamic-link" data-base="/cars?fuel=Petrol">Petrol Cars</a>
+            <a href="/cars?fuel=Diesel" class="type-card dynamic-link" data-base="/cars?fuel=Diesel">Diesel Cars</a>
+            <a href="/cars?fuel=CNG" class="type-card dynamic-link" data-base="/cars?fuel=CNG">CNG Cars</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Latest Verified Arrivals (<span id="buyVisibleCount">{{ vehicles|length }}</span>)</h2>
+                <p>Click any photo to zoom, use arrows to browse photos, or slide EMI controls below</p>
+            </div>
+            <a href="/cars" class="view-all-link">See All {{ vehicles|length }} Cars &rarr;</a>
+        </div>
+
+        <div class="featured-grid" id="buyFeaturedGrid">
+            {% set photos_lookup = all_photos_map | default({}) %}
+            {% for car in vehicles %}
+            {% set card_pics = (photos_lookup.get(car[0]|string, []) or ([car[14]] if car[14] else []))[:6] %}
+            {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
+            {% set wa_msg = "Hi DK Car Hub, I am interested in " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ") in " ~ car[11] ~ " - ₹" ~ car[13] %}
+
+            <div
+                class="feat-card"
+                data-city="{{ car[11] }}"
+                data-brand="{{ car[4] }}"
+                data-model="{{ car[5] }}"
+                data-fuel="{{ car[7] }}"
+                data-price="{{ car[13] }}"
+            >
+                <div
+                    class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
+                    data-photos='{{ card_pics | tojson }}'
+                    data-idx="0"
+                    onclick="openBuyPhotoZoom(this)"
+                >
+                    {% if car[15] == 'Sold' %}
+                    <span class="sold-ribbon">SOLD OUT</span>
+                    {% endif %}
+                    {% if card_pics|length > 0 %}
+                    <img
+                        src="{{ photo_url(card_pics[0]) }}"
+                        alt="{{ car[4] }} {{ car[5] }}"
+                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="no-photo-label" style="display:none;">Photo unavailable</div>
+                    {% if card_pics|length > 1 %}
+                    <button type="button" class="feat-arrow prev" onclick="event.stopPropagation(); stepFeaturedPhoto(this.parentElement, -1)">&#8249;</button>
+                    <button type="button" class="feat-arrow next" onclick="event.stopPropagation(); stepFeaturedPhoto(this.parentElement, 1)">&#8250;</button>
+                    {% endif %}
+                    <span class="feat-photo-badge">1 / {{ card_pics|length }}</span>
+                    {% else %}
+                    <div class="no-photo-label">No photo available</div>
+                    {% endif %}
+                </div>
+
+                <div class="feat-body">
+                    <a
+                        href="/cars"
+                        class="feat-link-area"
+                        onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')"
+                    >
+                        <div class="feat-title">{{ car[4] }} {{ car[5] }} ({{ car[6] }})</div>
+                        <div class="feat-meta">{{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[11] }}</div>
+                        <div class="feat-footer">
+                            <span class="feat-price">₹{{ car[13] }}</span>
+                            {% if car[15] == 'Sold' %}
+                            <span class="feat-cta sold-text">Marked Sold</span>
+                            {% else %}
+                            <span class="feat-cta">View Specs &rarr;</span>
+                            {% endif %}
+                        </div>
+                    </a>
+
+                    <!-- PROFESSIONAL SLIDER EMI CALCULATOR -->
+                    <div class="feat-emi-panel">
+                        <div class="emi-slider-row">
+                            <div class="emi-slider-head">
+                                <label>Loan Amount</label>
+                                <span class="emi-val-box">₹<input type="number" class="emi-inline-num feat-loan-num" step="5000" min="0" oninput="syncFromNumber(this, 'loan')"></span>
+                            </div>
+                            <input type="range" class="emi-range feat-loan" min="0" max="1000000" step="5000" value="0" oninput="updateFeatEMI(this)">
+                        </div>
+
+                        <div class="emi-slider-row">
+                            <div class="emi-slider-head">
+                                <label>Tenure</label>
+                                <span class="emi-val-box"><span class="feat-tenure-label">60 Mo</span></span>
+                            </div>
+                            <input type="range" class="emi-range feat-tenure" min="12" max="84" step="12" value="60" oninput="updateFeatEMI(this)">
+                        </div>
+
+                        <div class="emi-slider-row">
+                            <div class="emi-slider-head">
+                                <label>Rate of Interest</label>
+                                <span class="emi-val-box"><input type="number" class="emi-inline-num feat-rate-num" step="0.1" min="1" max="25" value="9.5" oninput="syncFromNumber(this, 'rate')">%</span>
+                            </div>
+                            <input type="range" class="emi-range feat-rate" min="5" max="20" step="0.1" value="9.5" oninput="updateFeatEMI(this)">
+                        </div>
+
+                        <div class="emi-output-bar">
+                            <span>Estimated EMI</span>
+                            <strong class="feat-emi-val">₹0 / mo</strong>
+                        </div>
+                    </div>
+
+                    {% if car[15] != 'Sold' %}
+                    <div class="feat-contact-row">
+                        <a href="tel:7989957721" class="btn-compact btn-call-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')">📞 Call</a>
+                        <a href="https://wa.me/917013953342?text={{ wa_msg | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}')">💬 WhatsApp</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if is_admin is sameas true %}
+                <div class="admin-card-controls">
+                    <button type="button" class="adm-btn adm-edit" onclick='openAdminEditModal({{ car | tojson }})'>Edit Details</button>
+                    <button type="button" class="adm-btn adm-photo" onclick="openAdminPhotoModal({{ car[0] }}, '{{ car[4] }} {{ car[5] }}', {{ card_pics|length }})">+ Photos ({{ card_pics|length }}/6)</button>
+                    <a href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/buy" class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}">{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</a>
+                    <a href="/admin/inventory/delete/{{ car[0] }}?next=/buy" class="adm-btn adm-del" onclick="return confirm('Permanently delete {{ car[4] }} {{ car[5] }}?');">Delete Car</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- PHOTO-ONLY ZOOM LIGHTBOX -->
+    <div class="photo-zoom-backdrop" id="buyPhotoZoomModal" onclick="if(event.target === this) closeBuyPhotoZoom()">
+        <button type="button" class="zoom-close-btn" onclick="closeBuyPhotoZoom()" aria-label="Close Zoom">&times;</button>
+        <div class="zoom-stage">
+            <button type="button" class="zoom-nav-btn prev" id="buyZoomPrevBtn" onclick="stepBuyZoomPhoto(-1)">&#8249;</button>
+            <img id="buyZoomMainImg" src="" alt="Zoomed Vehicle Photo">
+            <button type="button" class="zoom-nav-btn next" id="buyZoomNextBtn" onclick="stepBuyZoomPhoto(1)">&#8250;</button>
+        </div>
+        <div class="zoom-counter-pill" id="buyZoomCounter">1 / 1</div>
+        <div class="zoom-thumbs" id="buyZoomThumbs"></div>
+    </div>
+
+    {% if is_admin is sameas true %}
+    <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
+        <div class="admin-modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:20px;font-weight:800;">Edit Vehicle Details</h3>
+                <button type="button" onclick="document.getElementById('adminEditModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+            </div>
+            <form id="adminEditForm" method="POST">
+                <input type="hidden" name="next_page" value="/buy">
+                <div class="admin-form-grid">
+                    <div><label>Brand</label><input type="text" name="brand" id="edBrand" required></div>
+                    <div><label>Model</label><input type="text" name="model" id="edModel" required></div>
+                    <div><label>Reg Year</label><input type="text" name="reg_year" id="edYear" required></div>
+                    <div><label>Fuel Type</label><input type="text" name="fuel_type" id="edFuel" required></div>
+                    <div><label>Transmission</label><input type="text" name="transmission" id="edTrans" required></div>
+                    <div><label>KM Driven</label><input type="text" name="km_driven" id="edKm" required></div>
+                    <div><label>Owner</label><input type="text" name="owner_type" id="edOwner"></div>
+                    <div><label>Location</label><input type="text" name="location" id="edLoc" required></div>
+                    <div style="grid-column:1/-1;"><label>Selling Price (₹)</label><input type="text" name="selling_price" id="edPrice" required></div>
+                    <div style="grid-column:1/-1;"><label>Description</label><textarea name="description" id="edDesc" rows="3"></textarea></div>
+                </div>
+                <button type="submit" style="margin-top:16px;width:100%;padding:13px;min-height:48px;background:var(--brand-primary);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
+        <div class="admin-modal-card" style="max-width:440px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:18px;font-weight:800;" id="photoModalTitle">Upload Vehicle Photos</h3>
+                <button type="button" onclick="document.getElementById('adminPhotoModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+            </div>
+            <p id="photoModalInfo" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+            <form id="adminPhotoForm" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="next_page" value="/buy">
+                <input type="file" name="extra_photos" accept="image/*" multiple required style="width:100%;padding:12px;border:1.5px dashed #C084FC;border-radius:12px;margin-bottom:14px;">
+                <button type="submit" style="width:100%;padding:13px;min-height:48px;background:var(--brand-primary);color:#fff;border:none;border-radius:12px;font-weight:800;cursor:pointer;">Upload Photos</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        const buyCitySelect = document.getElementById('buyCitySelect');
+        const buyHeroCity = document.getElementById('buyHeroCity');
+        const heroBrowseBtn = document.getElementById('heroBrowseBtn');
+        const navAllCarsBtn = document.getElementById('navAllCarsBtn');
+        const dynamicLinks = document.querySelectorAll('.dynamic-link');
+
+        const buyFilterToggleBtn = document.getElementById('buyFilterToggleBtn');
+        const buyFiltersDrawer = document.getElementById('buyFiltersDrawer');
+        const buySearchInput = document.getElementById('buySearchInput');
+        const buyFilterLocation = document.getElementById('buyFilterLocation');
+        const buyFilterCar = document.getElementById('buyFilterCar');
+        const buyFilterBrand = document.getElementById('buyFilterBrand');
+        const buyFilterFuel = document.getElementById('buyFilterFuel');
+        const buyFilterPrice = document.getElementById('buyFilterPrice');
+        const buyResetFiltersBtn = document.getElementById('buyResetFiltersBtn');
+        const featCards = Array.from(document.querySelectorAll('.feat-card'));
+        const buyVisibleCountEl = document.getElementById('buyVisibleCount');
+
+        function resolvePhotoUrl(entry) {
+            if (!entry) return '';
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) return entry;
+            return `/static/uploads/${entry}`;
+        }
+
+        function parseNumericPrice(raw) {
+            const num = parseFloat(String(raw || '0').replace(/[^0-9.]/g, ''));
+            return isNaN(num) ? 0 : num;
+        }
+
+        function computeMonthlyEMI(principal, annualRate, months) {
+            if (!principal || principal <= 0 || !months || months <= 0) return 0;
+            if (!annualRate || annualRate <= 0) return Math.round(principal / months);
+            const r = annualRate / 12 / 100;
+            const factor = Math.pow(1 + r, months);
+            return Math.round((principal * r * factor) / (factor - 1));
+        }
+
+        function paintSliderTrack(slider) {
+            const min = parseFloat(slider.min) || 0;
+            const max = parseFloat(slider.max) || 100;
+            const val = parseFloat(slider.value) || 0;
+            const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
+            slider.style.setProperty('--pct', `${pct}%`);
+        }
+
+        function updateFeatEMI(el) {
+            const box = el.closest('.feat-emi-panel');
+            const loanSlider = box.querySelector('.feat-loan');
+            const tenureSlider = box.querySelector('.feat-tenure');
+            const rateSlider = box.querySelector('.feat-rate');
+
+            const loan = parseFloat(loanSlider.value) || 0;
+            const tenure = parseInt(tenureSlider.value, 10) || 60;
+            const rate = parseFloat(rateSlider.value) || 0;
+
+            box.querySelector('.feat-loan-num').value = Math.round(loan);
+            box.querySelector('.feat-tenure-label').textContent = `${tenure} Mo`;
+            box.querySelector('.feat-rate-num').value = rate.toFixed(1);
+
+            paintSliderTrack(loanSlider);
+            paintSliderTrack(tenureSlider);
+            paintSliderTrack(rateSlider);
+
+            const emi = computeMonthlyEMI(loan, rate, tenure);
+            box.querySelector('.feat-emi-val').textContent = `₹${emi.toLocaleString('en-IN')} / mo`;
+        }
+
+        function syncFromNumber(input, kind) {
+            const box = input.closest('.feat-emi-panel');
+            const val = parseFloat(input.value) || 0;
+            if (kind === 'loan') {
+                const slider = box.querySelector('.feat-loan');
+                if (val > parseFloat(slider.max)) slider.max = Math.ceil(val / 50000) * 50000;
+                slider.value = val;
+                updateFeatEMI(slider);
+            } else if (kind === 'rate') {
+                const slider = box.querySelector('.feat-rate');
+                slider.value = Math.min(Math.max(val, parseFloat(slider.min)), parseFloat(slider.max));
+                updateFeatEMI(slider);
+            }
+        }
+
+        featCards.forEach(card => {
+            const price = parseNumericPrice(card.dataset.price);
+            const box = card.querySelector('.feat-emi-panel');
+            const loanSlider = box?.querySelector('.feat-loan');
+            if (loanSlider) {
+                const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
+                const sliderMax = Math.max(defaultLoan * 1.25, 500000);
+                loanSlider.max = Math.round(sliderMax / 10000) * 10000;
+                loanSlider.step = price > 0 && price < 50000 ? 500 : 5000;
+                loanSlider.value = defaultLoan;
+                updateFeatEMI(loanSlider);
+            }
+        });
+
+        function trackBuyerInquiry(carTitle, location) {
+            const payload = JSON.stringify({ car: carTitle, location: location || "" });
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon('/track-buyer', new Blob([payload], { type: 'application/json' }));
+            }
+            fetch('/track-buyer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: payload
+            }).catch(() => {});
+        }
+
+        function syncCityLinks(city) {
+            buyHeroCity.textContent = city ? city : 'All Cities';
+            const cityParam = city ? `?city=${encodeURIComponent(city)}` : '';
+            heroBrowseBtn.href = `/cars${cityParam}`;
+            navAllCarsBtn.href = `/cars${cityParam}`;
+
+            dynamicLinks.forEach(link => {
+                const base = link.getAttribute('data-base');
+                if (!base) return;
+                const sep = base.includes('?') ? '&' : '?';
+                link.href = city ? `${base}${sep}city=${encodeURIComponent(city)}` : base;
+            });
+        }
+
+        function syncBuySearchSummary() {
+            const parts = [
+                buyFilterLocation.value,
+                buyFilterBrand.value,
+                buyFilterCar.value.trim(),
+                buyFilterFuel.value,
+                buyFilterPrice.value ? `under ₹${Number(buyFilterPrice.value).toLocaleString('en-IN')}` : ''
+            ].filter(Boolean);
+            if (parts.length) buySearchInput.value = parts.join(' · ');
+        }
+
+        function applyBuyFilters() {
+            const q = buySearchInput.value.toLowerCase().trim();
+            const loc = buyFilterLocation.value.toLowerCase().trim();
+            const car = buyFilterCar.value.toLowerCase().trim();
+            const brand = buyFilterBrand.value.toLowerCase().trim();
+            const fuel = buyFilterFuel.value.toLowerCase().trim();
+            const maxPrice = parseFloat(buyFilterPrice.value) || Infinity;
+
+            let visible = 0;
+            featCards.forEach(card => {
+                const cCity = (card.dataset.city || '').toLowerCase();
+                const cBrand = (card.dataset.brand || '').toLowerCase();
+                const cModel = (card.dataset.model || '').toLowerCase();
+                const cFuel = (card.dataset.fuel || '').toLowerCase();
+                const cPrice = parseNumericPrice(card.dataset.price);
+
+                const blob = `${cCity} ${cBrand} ${cModel} ${cFuel} ${cPrice}`;
+                const ok =
+                    (!q || blob.includes(q)) &&
+                    (!loc || cCity === loc) &&
+                    (!car || cModel.includes(car) || `${cBrand} ${cModel}`.includes(car)) &&
+                    (!brand || cBrand.includes(brand) || brand.includes(cBrand)) &&
+                    (!fuel || cFuel === fuel) &&
+                    (maxPrice === Infinity || (cPrice > 0 && cPrice <= maxPrice));
+
+                card.style.display = ok ? 'flex' : 'none';
+                if (ok) visible++;
+            });
+            if (buyVisibleCountEl) buyVisibleCountEl.textContent = visible;
+        }
+
+        buyFilterToggleBtn.addEventListener('click', () => {
+            const isOpen = buyFiltersDrawer.classList.toggle('open');
+            buyFilterToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        [buyFilterLocation, buyFilterBrand, buyFilterFuel, buyFilterPrice].forEach(el => {
+            el.addEventListener('change', () => {
+                if (el === buyFilterLocation) {
+                    buyCitySelect.value = el.value;
+                    syncCityLinks(el.value);
+                }
+                syncBuySearchSummary();
+                applyBuyFilters();
+            });
+        });
+
+        buyFilterCar.addEventListener('input', () => { syncBuySearchSummary(); applyBuyFilters(); });
+        buySearchInput.addEventListener('input', applyBuyFilters);
+
+        buyResetFiltersBtn.addEventListener('click', () => {
+            buySearchInput.value = '';
+            buyFilterLocation.value = '';
+            buyFilterCar.value = '';
+            buyFilterBrand.value = '';
+            buyFilterFuel.value = '';
+            buyFilterPrice.value = '';
+            buyCitySelect.value = '';
+            syncCityLinks('');
+            applyBuyFilters();
+        });
+
+        function stepFeaturedPhoto(wrap, delta) {
+            const photos = JSON.parse(wrap.dataset.photos || '[]');
+            if (photos.length <= 1) return;
+            let idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
+            wrap.dataset.idx = idx;
+            const img = wrap.querySelector('img');
+            if (img) { img.style.display = 'block'; img.src = resolvePhotoUrl(photos[idx]); }
+            const badge = wrap.querySelector('.feat-photo-badge');
+            if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        let buyZoomPhotos = [];
+        let buyZoomIdx = 0;
+
+        function openBuyPhotoZoom(wrap) {
+            if (!wrap) return;
+            try { buyZoomPhotos = JSON.parse(wrap.dataset.photos || '[]'); } catch (e) { buyZoomPhotos = []; }
+            if (!buyZoomPhotos.length) return;
+            buyZoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
+            renderBuyPhotoZoom();
+            document.getElementById('buyPhotoZoomModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBuyPhotoZoom() {
+            document.getElementById('buyPhotoZoomModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderBuyPhotoZoom() {
+            const mainImg = document.getElementById('buyZoomMainImg');
+            const counter = document.getElementById('buyZoomCounter');
+            const thumbs = document.getElementById('buyZoomThumbs');
+            const prevBtn = document.getElementById('buyZoomPrevBtn');
+            const nextBtn = document.getElementById('buyZoomNextBtn');
+            mainImg.src = resolvePhotoUrl(buyZoomPhotos[buyZoomIdx]);
+            counter.textContent = `${buyZoomIdx + 1} / ${buyZoomPhotos.length}`;
+            const showArrows = buyZoomPhotos.length > 1;
+            prevBtn.style.display = showArrows ? 'flex' : 'none';
+            nextBtn.style.display = showArrows ? 'flex' : 'none';
+            thumbs.innerHTML = '';
+            buyZoomPhotos.forEach((p, idx) => {
+                const t = document.createElement('img');
+                t.src = resolvePhotoUrl(p);
+                t.className = `zoom-thumb-img ${idx === buyZoomIdx ? 'active' : ''}`;
+                t.onclick = () => { buyZoomIdx = idx; renderBuyPhotoZoom(); };
+                thumbs.appendChild(t);
+            });
+        }
+
+        function stepBuyZoomPhoto(delta) {
+            if (buyZoomPhotos.length <= 1) return;
+            buyZoomIdx = (buyZoomIdx + delta + buyZoomPhotos.length) % buyZoomPhotos.length;
+            renderBuyPhotoZoom();
+        }
+
+        {% if is_admin is sameas true %}
+        function openAdminEditModal(car) {
+            document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
+            document.getElementById('edBrand').value = car[4] || '';
+            document.getElementById('edModel').value = car[5] || '';
+            document.getElementById('edYear').value = car[6] || '';
+            document.getElementById('edFuel').value = car[7] || '';
+            document.getElementById('edTrans').value = car[8] || '';
+            document.getElementById('edKm').value = car[9] || '';
+            document.getElementById('edOwner').value = car[10] || '';
+            document.getElementById('edLoc').value = car[11] || '';
+            document.getElementById('edDesc').value = car[12] || '';
+            document.getElementById('edPrice').value = car[13] || '';
+            document.getElementById('adminEditModal').style.display = 'flex';
+        }
+
+        function openAdminPhotoModal(id, title, count) {
+            document.getElementById('adminPhotoForm').action = `/admin/inventory/upload-photos/${id}`;
+            document.getElementById('photoModalTitle').textContent = `Add Photos: ${title}`;
+            document.getElementById('photoModalInfo').textContent = `Currently ${count}/6 photos uploaded. You can add up to ${Math.max(0, 6 - count)} more.`;
+            document.getElementById('adminPhotoModal').style.display = 'flex';
+        }
+        {% endif %}
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBuyPhotoZoom();
+                const edM = document.getElementById('adminEditModal');
+                const phM = document.getElementById('adminPhotoModal');
+                if (edM) edM.style.display = 'none';
+                if (phM) phM.style.display = 'none';
+            } else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
+                if (e.key === 'ArrowLeft') stepBuyZoomPhoto(-1);
+                if (e.key === 'ArrowRight') stepBuyZoomPhoto(1);
+            }
+        });
+
+        buyCitySelect.value = '';
+        syncCityLinks('');
+
+        buyCitySelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            buyFilterLocation.value = val;
+            syncCityLinks(val);
+            syncBuySearchSummary();
+            applyBuyFilters();
+        });
+    </script>
+
+</body>
+
+</html>
