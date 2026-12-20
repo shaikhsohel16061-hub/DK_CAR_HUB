@@ -1,20 +1,25 @@
 {
   "name": "DK CAR HUB",
   "short_name": "DK Car Hub",
+  "description": "Buy & Sell Verified Used Cars — Your Trusted Car Partner",
   "start_url": "/home",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#4F1D7A",
   "theme_color": "#581c87",
   "icons": [
     {
       "src": "/static/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/static/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
