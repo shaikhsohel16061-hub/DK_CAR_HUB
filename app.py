@@ -460,36 +460,14 @@ def assetlinks():
 
 @app.route("/manifest.json")
 def manifest():
-    manifest_data = {
-        "name": "DK CAR HUB",
-        "short_name": "DK Car Hub",
-        "start_url": "/",
-        "display": "standalone",
-        "background_color": "#2E054E",
-        "theme_color": "#4F1D7A",
-        "description": "Buy and Sell Verified Pre-Owned Cars at DK Car Hub",
-        "icons": [
-            {"src": "/static/logo.png", "sizes": "192x192", "type": "image/png"},
-            {"src": "/static/logo.png", "sizes": "512x512", "type": "image/png"}
-        ]
-    }
-    return Response(json.dumps(manifest_data), mimetype="application/manifest+json")
+    return send_from_directory("static", "manifest.json", mimetype="application/manifest+json")
 
 
-@app.route("/service-worker.js")
+@app.route("/sw.js")
 def service_worker():
-    sw_code = """
-    self.addEventListener('install', (event) => {
-        self.skipWaiting();
-    });
-    self.addEventListener('activate', (event) => {
-        event.waitUntil(clients.claim());
-    });
-    self.addEventListener('fetch', (event) => {
-        event.respondWith(fetch(event.request).catch(() => new Response('Offline')));
-    });
-    """
-    return Response(sw_code, mimetype="application/javascript")
+    response = send_from_directory("static", "sw.js", mimetype="application/javascript")
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
 
 
 # ==================================
