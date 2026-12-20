@@ -658,7 +658,7 @@
         </div>
 
         <div class="nav-right">
-            <a href="/logout" class="logout-btn">
+            <a href="/logout" id="logoutBtn" class="logout-btn">
                 Logout
             </a>
         </div>
@@ -668,12 +668,12 @@
     <section class="hero">
         <div class="hero-pill">Your Trusted Car Partner</div>
 
-        <h1>Find Your Perfect Car in <span id="heroCityText">Hyderabad</span></h1>
+        <h1>Find Your Perfect Car in <span id="heroCityText">All Cities</span></h1>
         <p>Browse quality-checked pre-owned vehicles or sell your car for the best market value with instant support.</p>
 
         <!-- 2 PRIMARY OPTIONS: BUY & SELL -->
         <div class="actions">
-            <a href="/cars?city=Hyderabad" id="buyActionLink" class="action-card buy">
+            <a href="/cars" id="buyActionLink" class="action-card buy">
                 <div class="action-left">
                     <div class="action-icon">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
@@ -897,16 +897,18 @@
             "Latur",
             "Nanded"
         ];
+        const DEFAULT_CITY = "All Locations";
 
         const citySelector = document.getElementById('citySelector');
         const heroCityText = document.getElementById('heroCityText');
         const buyActionLink = document.getElementById('buyActionLink');
         const brandCards = document.querySelectorAll('.brand-card');
+        const logoutBtn = document.getElementById('logoutBtn');
 
         // Populate dropdown dynamically
         function populateCityDropdown() {
             const allOption = document.createElement('option');
-            allOption.value = 'All Locations';
+            allOption.value = DEFAULT_CITY;
             allOption.textContent = 'All Cities';
             citySelector.appendChild(allOption);
 
@@ -922,10 +924,10 @@
             localStorage.setItem('dk_selected_city', city);
 
             // Update hero headline text
-            heroCityText.textContent = city === 'All Locations' ? 'Your City' : city;
+            heroCityText.textContent = city === DEFAULT_CITY ? 'All Cities' : city;
 
             // Update Buy Cars link with city query param
-            if (city === 'All Locations') {
+            if (city === DEFAULT_CITY) {
                 buyActionLink.href = '/cars';
             } else {
                 buyActionLink.href = `/cars?city=${encodeURIComponent(city)}`;
@@ -934,7 +936,7 @@
             // Update Brand links to include selected city
             brandCards.forEach(card => {
                 const brand = card.getAttribute('data-brand');
-                if (city === 'All Locations') {
+                if (city === DEFAULT_CITY) {
                     card.href = `/cars?brand=${encodeURIComponent(brand)}`;
                 } else {
                     card.href = `/cars?brand=${encodeURIComponent(brand)}&city=${encodeURIComponent(city)}`;
@@ -942,20 +944,23 @@
             });
         }
 
-        // Initialize dropdown and restore saved city if valid
+        // Always start on "All Cities" on login / page load; user can switch anytime
         populateCityDropdown();
-        const savedCity = localStorage.getItem('dk_selected_city');
-        if (savedCity && (savedCity === 'All Locations' || AVAILABLE_CITIES.includes(savedCity))) {
-            citySelector.value = savedCity;
-        } else {
-            citySelector.value = AVAILABLE_CITIES[0]; // Defaults to Hyderabad
-        }
-        updateLocation(citySelector.value);
+        localStorage.setItem('dk_selected_city', DEFAULT_CITY);
+        citySelector.value = DEFAULT_CITY;
+        updateLocation(DEFAULT_CITY);
 
         // Listen for city change
         citySelector.addEventListener('change', (e) => {
             updateLocation(e.target.value);
         });
+
+        // Reset saved location on logout as well
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                localStorage.removeItem('dk_selected_city');
+            });
+        }
     </script>
 
     <!-- PWA SERVICE WORKER REGISTRATION -->
