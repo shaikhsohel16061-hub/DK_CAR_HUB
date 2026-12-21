@@ -6,6 +6,8 @@ import time
 import json
 import hashlib
 import hmac
+import urllib.request
+import urllib.error
 import cloudinary
 import cloudinary.uploader
 
@@ -181,6 +183,46 @@ def save_car_photo(file_storage, prefix="", folder="dk-car-hub/cars"):
     if os.path.exists(save_path) and os.path.getsize(save_path) > 0:
         return saved_name
     return ""
+
+
+# ==================================
+# TELEGRAM ADMIN NOTIFICATION HELPER
+# ==================================
+
+def send_telegram_sell_alert(req_id, seller_name, seller_mobile, brand, model, reg_year,
+                             fuel_type, transmission, km_driven, owner_type, location,
+                             asking_price, photo_count, photo_url=""):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return
+
+    text = (
+        "🚗 New Sell Request - DK CAR HUB\n"
+        f"Request ID: #{req_id}\n"
+        f"City: {location or 'N/A'}\n"
+        f"Car: {reg_year} {brand} {model}\n"
+        f"Fuel / Trans: {fuel_type or 'N/A'} / {transmission or 'N/A'}\n"
+        f"KM Driven: {km_driven or 'N/A'} | {owner_type or '1st Owner'}\n"
+        f"Expected Price: ₹{asking_price or 'N/A'}\n"
+        f"Seller: {seller_name} ({seller_mobile})\n"
+        f"Photos: {photo_count}"
+    )
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            resp.read()
+    except (urllib.error.URLError, TimeoutError, Exception) as exc:
+        app.logger.warning(f"Telegram notification failed: {exc}")
 
 
 # ==================================
@@ -879,6 +921,23 @@ def sell():
             conn.commit()
         finally:
             conn.close()
+
+        send_telegram_sell_alert(
+            req_id=new_req_id,
+            seller_name=seller_name,
+            seller_mobile=seller_mobile,
+            brand=brand,
+            model=model,
+            reg_year=reg_year,
+            fuel_type=fuel_type,
+            transmission=transmission,
+            km_driven=km_driven,
+            owner_type=owner_type,
+            location=location,
+            asking_price=asking_price,
+            photo_count=len(saved_names),
+            photo_url=photo_name,
+        )
 
         return render_template("sell.html", success=True, photo_count=len(saved_names))
 
