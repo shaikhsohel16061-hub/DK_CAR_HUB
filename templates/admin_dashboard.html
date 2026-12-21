@@ -307,6 +307,11 @@
             align-items: center;
         }
 
+        .inline-delete-form {
+            display: inline-flex;
+            margin: 0;
+        }
+
         .btn {
             padding: 10px 18px;
             min-height: 44px;
@@ -331,6 +336,7 @@
         .btn-approve { background: #10B981; color: #FFFFFF; }
         .btn-reject { background: #EF4444; color: #FFFFFF; }
         .btn-delete { background: #7F1D1D; color: #FFFFFF; }
+        .btn-delete-sm { background: #7F1D1D; color: #FFFFFF; padding: 6px 12px; min-height: 34px; font-size: 12px; border-radius: 8px; }
         .btn-edit { background: #F59E0B; color: #FFFFFF; }
         .btn-publish { background: var(--brand-primary); color: #FFFFFF; font-size: 14px; padding: 12px 22px; }
         .btn-secondary { background: #E2E8F0; color: var(--text-main); }
@@ -747,9 +753,10 @@
                             &#10005; Reject
                         </a>
                         {% else %}
-                        <a href="/admin/delete/{{ req[0] }}" class="btn btn-delete" onclick="return confirm('Permanently delete this rejected sell request and its photo records?');">
-                            &#128465; Delete Request
-                        </a>
+                        <form method="POST" action="/admin/delete/{{ req[0] }}" class="inline-delete-form" onsubmit="return confirm('Permanently delete this rejected sell request and its photo records?');">
+                            <input type="hidden" name="next_tab" value="requests">
+                            <button type="submit" class="btn btn-delete">&#128465; Delete Request</button>
+                        </form>
                         {% endif %}
 
                         <button type="button" class="btn btn-edit" onclick="toggleStudio('studio-{{ req[0] }}')">
@@ -888,6 +895,7 @@
                         <th>Year</th>
                         <th>Price</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -899,10 +907,20 @@
                         <td>{{ r[5] }}</td>
                         <td style="font-weight:800;color:var(--brand-primary);">₹{{ r[13] or r[12] }}</td>
                         <td><span class="status-pill status-{{ r[15] }}">{{ r[15] }}</span></td>
+                        <td>
+                            {% if r[15] == 'Rejected' %}
+                            <form method="POST" action="/admin/delete/{{ r[0] }}" class="inline-delete-form" onsubmit="return confirm('Permanently delete this rejected sell request?');">
+                                <input type="hidden" name="next_tab" value="dashboard">
+                                <button type="submit" class="btn btn-delete-sm">Delete</button>
+                            </form>
+                            {% else %}
+                            <span style="color:var(--text-muted);font-size:12px;">—</span>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No sell requests submitted yet.</td>
+                        <td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">No sell requests submitted yet.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
