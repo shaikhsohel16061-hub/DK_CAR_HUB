@@ -6,6 +6,7 @@ import time
 import json
 import hashlib
 import hmac
+import threading
 import urllib.request
 import urllib.error
 import cloudinary
@@ -249,9 +250,29 @@ def is_strict_admin():
     return bool(token) and hmac.compare_digest(str(token), expected)
 
 
+_TABLES_READY = False
+_TABLES_LOCK = threading.Lock()
+
+
+def ensure_tables():
+    global _TABLES_READY
+    if _TABLES_READY:
+        return
+    with _TABLES_LOCK:
+        if _TABLES_READY:
+            return
+        create_tables()
+        _TABLES_READY = True
+
+
 @app.before_request
 def enforce_admin_route_guard():
     session.permanent = False
+    try:
+        ensure_tables()
+    except Exception as exc:
+        app.logger.warning(f"ensure_tables deferred: {exc}")
+
     path = request.path or ""
     if path.startswith("/admin") and path != "/admin-login":
         if not is_strict_admin():
@@ -281,7 +302,13 @@ def create_tables():
         CREATE TABLE IF NOT EXISTS users (
             id {pk},
             name TEXT,
-            mobile TEXT
+            mobile TEXT,
+            email TEXT DEFAULT '',
+            city TEXT DEFAULT '',
+            address TEXT DEFAULT '',
+            preferred_budget TEXT DEFAULT '',
+            notes TEXT DEFAULT '',
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         """)
 
@@ -350,11 +377,32 @@ def create_tables():
 
         conn.commit()
 
-        for stmt in [
-            "ALTER TABLE inventory ADD COLUMN request_id INTEGER",
-            "ALTER TABLE vehicle_photos ADD COLUMN inventory_id INTEGER",
-            "ALTER TABLE buyer_inquiries ADD COLUMN buyer_location TEXT DEFAULT ''"
-        ]:
+        if USE_POSTGRES:
+            alter_stmts = [
+                "ALTER TABLE inventory ADD COLUMN IF NOT EXISTS request_id INTEGER",
+                "ALTER TABLE vehicle_photos ADD COLUMN IF NOT EXISTS inventory_id INTEGER",
+                "ALTER TABLE buyer_inquiries ADD COLUMN IF NOT EXISTS buyer_location TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS city TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS address TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_budget TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS notes TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+            ]
+        else:
+            alter_stmts = [
+                "ALTER TABLE inventory ADD COLUMN request_id INTEGER",
+                "ALTER TABLE vehicle_photos ADD COLUMN inventory_id INTEGER",
+                "ALTER TABLE buyer_inquiries ADD COLUMN buyer_location TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN email TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN city TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN address TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN preferred_budget TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN notes TEXT DEFAULT ''",
+                "ALTER TABLE users ADD COLUMN updated_at TIMESTAMP",
+            ]
+
+        for stmt in alter_stmts:
             try:
                 cursor.execute(stmt)
                 conn.commit()
@@ -365,7 +413,7 @@ def create_tables():
 
 
 try:
-    create_tables()
+    ensure_tables()
 except Exception as exc:
     app.logger.warning(f"Initial table setup deferred: {exc}")
 
@@ -549,10 +597,21 @@ def login():
             try:
                 existing = conn.execute("SELECT id FROM users WHERE mobile=?", (mobile,)).fetchone()
                 if existing:
-                    conn.execute("UPDATE users SET name=? WHERE id=?", (name, existing[0]))
+                    try:
+                        conn.execute(
+                            "UPDATE users SET name=?, updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                            (name, existing[0])
+                        )
+                    except Exception:
+                        conn.rollback()
+                        conn.execute("UPDATE users SET name=? WHERE id=?", (name, existing[0]))
                 else:
                     conn.execute("INSERT INTO users (name, mobile) VALUES (?, ?)", (name, mobile))
                 conn.commit()
+            except Exception as exc:
+                conn.rollback()
+                app.logger.error(f"Login user upsert failed: {exc}")
+                return render_template("login.html", admin_error="Service temporarily unavailable. Please try again.", show_admin=False), 500
             finally:
                 conn.close()
 
@@ -578,6 +637,123 @@ def home():
         user_mobile=session.get("mobile", ""),
         is_admin=is_strict_admin()
     )
+
+
+@app.route("/api/profile", methods=["GET", "POST"])
+def user_profile_api():
+    mobile = (session.get("mobile") or "").strip()
+    if not mobile:
+        return jsonify({"error": "Not logged in as a user"}), 401
+
+    conn = get_db()
+    try:
+        if request.method == "POST":
+            data = request.get_json(silent=True) or {}
+            name = (data.get("name") or session.get("name") or "").strip()
+            email = (data.get("email") or "").strip()
+            city = (data.get("city") or "").strip()
+            address = (data.get("address") or "").strip()
+            preferred_budget = (data.get("preferred_budget") or "").strip()
+            notes = (data.get("notes") or "").strip()
+
+            existing = conn.execute("SELECT id FROM users WHERE mobile=?", (mobile,)).fetchone()
+            if existing:
+                conn.execute(
+                    """
+                    UPDATE users
+                    SET name=?, email=?, city=?, address=?, preferred_budget=?, notes=?, updated_at=CURRENT_TIMESTAMP
+                    WHERE mobile=?
+                    """,
+                    (name, email, city, address, preferred_budget, notes, mobile)
+                )
+            else:
+                conn.execute(
+                    """
+                    INSERT INTO users (name, mobile, email, city, address, preferred_budget, notes)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (name, mobile, email, city, address, preferred_budget, notes)
+                )
+            conn.commit()
+            session["name"] = name
+            return jsonify({"status": "ok"})
+
+        row = conn.execute(
+            """
+            SELECT id, name, mobile, email, city, address, preferred_budget, notes, updated_at
+            FROM users
+            WHERE mobile=?
+            ORDER BY id DESC LIMIT 1
+            """,
+            (mobile,)
+        ).fetchone()
+
+        profile = {
+            "id": row[0] if row else None,
+            "name": (row[1] if row and row[1] else session.get("name", "")),
+            "mobile": mobile,
+            "email": row[3] if row and row[3] else "",
+            "city": row[4] if row and row[4] else "",
+            "address": row[5] if row and row[5] else "",
+            "preferred_budget": row[6] if row and row[6] else "",
+            "notes": row[7] if row and row[7] else "",
+            "updated_at": str(row[8]) if row and row[8] else "",
+        }
+        return jsonify({"profile": profile})
+    finally:
+        conn.close()
+
+
+@app.route("/admin/user-profile")
+def admin_user_profile():
+    if not is_strict_admin():
+        return jsonify({"error": "Unauthorized"}), 403
+
+    mobile = (request.args.get("mobile") or "").strip()
+    digits = "".join(ch for ch in mobile if ch.isdigit())
+    tail10 = digits[-10:] if len(digits) >= 10 else digits
+
+    conn = get_db()
+    try:
+        row = conn.execute(
+            """
+            SELECT id, name, mobile, email, city, address, preferred_budget, notes, updated_at
+            FROM users
+            WHERE mobile=? OR mobile LIKE ?
+            ORDER BY id DESC LIMIT 1
+            """,
+            (mobile, f"%{tail10}" if tail10 else mobile)
+        ).fetchone()
+
+        if not row:
+            return jsonify({
+                "profile": {
+                    "name": (request.args.get("name") or "User"),
+                    "mobile": mobile,
+                    "email": "",
+                    "city": "",
+                    "address": "",
+                    "preferred_budget": "",
+                    "notes": "",
+                    "updated_at": "",
+                }
+            })
+
+        return jsonify({
+            "profile": {
+                "id": row[0],
+                "name": row[1] or "",
+                "mobile": row[2] or mobile,
+                "email": row[3] or "",
+                "city": row[4] or "",
+                "address": row[5] or "",
+                "preferred_budget": row[6] or "",
+                "notes": row[7] or "",
+                "updated_at": str(row[8]) if row[8] else "",
+            }
+        })
+    finally:
+        conn.close()
 
 
 # ==================================
