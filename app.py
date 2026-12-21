@@ -1095,6 +1095,44 @@ def admin_reject(req_id):
         conn.commit()
     finally:
         conn.close()
+    return redirect(url_for("admin") + f"#req-{req_id}")
+
+
+@app.route("/admin/delete/<int:req_id>", methods=["POST"])
+def admin_delete(req_id):
+    if not is_strict_admin():
+        session.clear()
+        return redirect(url_for("login", admin=1))
+
+    next_tab = (request.form.get("next_tab") or "requests").strip()
+
+    conn = get_db()
+    try:
+        row = conn.execute("SELECT status, photo_name FROM sell_requests WHERE id=?", (req_id,)).fetchone()
+        if row and row[0] == "Rejected":
+            extra_photos = conn.execute(
+                "SELECT file_name FROM vehicle_photos WHERE request_id=?",
+                (req_id,)
+            ).fetchall()
+
+            conn.execute("DELETE FROM vehicle_photos WHERE request_id=?", (req_id,))
+            conn.execute("DELETE FROM sell_requests WHERE id=?", (req_id,))
+            conn.commit()
+
+            candidates = ([row[1]] if row[1] else []) + [p[0] for p in extra_photos if p and p[0]]
+            for fname in candidates:
+                if not fname.startswith(("http://", "https://", "/")):
+                    local_path = os.path.join(app.config["UPLOAD_FOLDER"], os.path.basename(fname))
+                    if os.path.exists(local_path):
+                        try:
+                            os.remove(local_path)
+                        except OSError:
+                            pass
+    finally:
+        conn.close()
+
+    if next_tab == "dashboard":
+        return redirect(url_for("admin_overview") + "#sellRequestsDrilldown")
     return redirect(url_for("admin"))
 
 
