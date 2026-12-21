@@ -143,7 +143,70 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* PROFILE PILL (Initial circle + Name only) */
+        .profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 16px 6px 8px;
+            min-height: 44px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .profile-pill:hover {
+            border-color: var(--brand-accent);
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+        }
+
+        .profile-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .admin-btn {
+            text-decoration: none;
+            color: #FFFFFF;
+            background: var(--brand-primary);
+            padding: 10px 16px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .admin-btn:hover {
+            background: var(--brand-dark);
         }
 
         .logout-btn {
@@ -246,13 +309,8 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
         }
 
-        .action-card.buy:hover {
-            border-color: var(--brand-accent);
-        }
-
-        .action-card.sell:hover {
-            border-color: var(--sell-accent);
-        }
+        .action-card.buy:hover { border-color: var(--brand-accent); }
+        .action-card.sell:hover { border-color: var(--sell-accent); }
 
         .action-left {
             display: flex;
@@ -270,28 +328,11 @@
             flex-shrink: 0;
         }
 
-        .buy .action-icon {
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-        }
+        .buy .action-icon { background: var(--brand-soft); color: var(--brand-primary); }
+        .sell .action-icon { background: var(--sell-soft); color: var(--sell-accent); }
 
-        .sell .action-icon {
-            background: var(--sell-soft);
-            color: var(--sell-accent);
-        }
-
-        .action-title {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-
-        .action-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
+        .action-title { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+        .action-desc { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
         .action-arrow {
             width: 40px;
@@ -304,19 +345,9 @@
             transition: transform 0.2s ease;
         }
 
-        .buy .action-arrow {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
-
-        .sell .action-arrow {
-            background: var(--sell-accent);
-            color: #FFFFFF;
-        }
-
-        .action-card:hover .action-arrow {
-            transform: translateX(4px);
-        }
+        .buy .action-arrow { background: var(--brand-primary); color: #FFFFFF; }
+        .sell .action-arrow { background: var(--sell-accent); color: #FFFFFF; }
+        .action-card:hover .action-arrow { transform: translateX(4px); }
 
         /* BRANDS SECTION */
         .brands {
@@ -325,23 +356,9 @@
             margin: 0 auto;
         }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 36px;
-        }
-
-        .section-header h2 {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
+        .section-header { text-align: center; margin-bottom: 36px; }
+        .section-header h2 { font-size: 32px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin-bottom: 8px; }
+        .section-header p { color: var(--text-muted); font-size: 15px; }
 
         .brand-grid {
             display: grid;
@@ -387,18 +404,8 @@
             transition: transform 0.2s ease;
         }
 
-        .brand-card:hover .brand-logo-wrap {
-            transform: scale(1.06);
-        }
-
-        .brand-logo-img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            display: block;
-        }
+        .brand-card:hover .brand-logo-wrap { transform: scale(1.06); }
+        .brand-logo-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
 
         .brand-logo-fallback {
             display: none;
@@ -413,26 +420,11 @@
             justify-content: center;
         }
 
-        .brand-tag {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
+        .brand-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
         /* BENEFITS SECTION */
-        .benefits {
-            background: #FFFFFF;
-            padding: 72px 24px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .benefit-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
-        }
+        .benefits { background: #FFFFFF; padding: 72px 24px; border-top: 1px solid var(--border-color); }
+        .benefit-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
 
         .benefit {
             background: #F8FAFC;
@@ -443,9 +435,7 @@
             transition: transform 0.2s ease;
         }
 
-        .benefit:hover {
-            transform: translateY(-3px);
-        }
+        .benefit:hover { transform: translateY(-3px); }
 
         .benefit-icon {
             width: 44px;
@@ -459,168 +449,147 @@
             margin-bottom: 16px;
         }
 
-        .benefit h3 {
-            color: var(--text-main);
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .benefit p {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.6;
-        }
+        .benefit h3 { color: var(--text-main); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .benefit p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
         /* FOOTER */
-        .footer {
-            background: #1A0530;
-            color: #FFFFFF;
-            text-align: center;
-            padding: 48px 24px;
-        }
+        .footer { background: #1A0530; color: #FFFFFF; text-align: center; padding: 48px 24px; }
+        .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+        .footer-tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+        .footer-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+        .footer-meta a { color: #E9D5FF; text-decoration: none; font-weight: 600; }
 
-        .footer-brand {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            margin-bottom: 6px;
-        }
-
-        .footer-tagline {
-            font-size: 13px;
-            color: rgba(255, 255, 255, 0.65);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .footer-meta {
-            display: flex;
+        /* PROFILE MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 24px;
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.85);
+            padding: 16px;
+            z-index: 300;
         }
 
-        .footer-meta a {
-            color: #E9D5FF;
-            text-decoration: none;
-            font-weight: 600;
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 540px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-head h3 { font-size: 20px; font-weight: 800; }
+        .modal-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+        .modal-close {
+            border: none;
+            background: #F1F5F9;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+        .field input,
+        .field textarea {
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .field input[readonly] { background: #F8FAFC; color: var(--text-muted); }
+        .field input:focus, .field textarea:focus { border-color: var(--brand-primary); }
+        .field textarea { min-height: 76px; resize: vertical; }
+
+        .modal-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
+
+        .btn-cancel {
+            border: 1.5px solid var(--border-color);
+            background: #FFFFFF;
+            color: var(--text-main);
+            padding: 10px 16px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            border: none;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+            display: none;
+            z-index: 400;
         }
 
         /* MOBILE-FIRST OPTIMIZATION FOR PHONE USERS */
         @media (max-width: 768px) {
-            .navbar {
-                padding: 10px 14px;
-                flex-wrap: wrap;
-                gap: 8px;
-            }
-
-            .nav-left {
-                width: 100%;
-                justify-content: space-between;
-                gap: 8px;
-            }
-
-            .logo {
-                height: 38px;
-            }
-
-            .location-picker {
-                padding: 6px 12px;
-                min-height: 44px;
-            }
-
-            .location-select {
-                font-size: 16px;
-            }
-
-            .nav-right {
-                width: 100%;
-                justify-content: flex-end;
-                border-top: 1px solid var(--border-color);
-                padding-top: 8px;
-                gap: 8px;
-            }
-
-            .logout-btn {
-                font-size: 16px;
-                padding: 8px 16px;
-                min-height: 44px;
-            }
-
-            .hero {
-                padding: 44px 16px 52px;
-            }
-
-            .hero h1 {
-                font-size: 28px;
-                line-height: 1.2;
-            }
-
-            .hero p {
-                font-size: 14px;
-                margin-bottom: 26px;
-            }
-
-            .actions {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .action-card {
-                padding: 20px 18px;
-                min-height: 82px;
-                border-radius: 18px;
-            }
-
-            .action-title {
-                font-size: 19px;
-            }
-
-            .brands {
-                padding: 44px 16px;
-            }
-
-            .section-header h2 {
-                font-size: 24px;
-            }
-
-            .brand-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .brand-card {
-                padding: 16px 12px;
-                min-height: 120px;
-                font-size: 14px;
-                gap: 8px;
-            }
-
-            .brand-logo-wrap {
-                width: 64px;
-                height: 48px;
-            }
-
-            .benefits {
-                padding: 44px 16px;
-            }
-
-            .benefit-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .benefit {
-                padding: 20px 18px;
-            }
-
-            .footer {
-                padding: 36px 16px;
-            }
+            .navbar { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+            .nav-left { width: 100%; justify-content: space-between; gap: 8px; }
+            .logo { height: 38px; }
+            .location-picker { padding: 6px 12px; min-height: 44px; }
+            .location-select { font-size: 16px; }
+            .nav-right { width: 100%; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 8px; gap: 8px; }
+            .logout-btn, .admin-btn { font-size: 14px; padding: 8px 14px; min-height: 44px; }
+            .hero { padding: 44px 16px 52px; }
+            .hero h1 { font-size: 28px; line-height: 1.2; }
+            .hero p { font-size: 14px; margin-bottom: 26px; }
+            .actions { grid-template-columns: 1fr; gap: 14px; }
+            .action-card { padding: 20px 18px; min-height: 82px; border-radius: 18px; }
+            .action-title { font-size: 19px; }
+            .brands { padding: 44px 16px; }
+            .section-header h2 { font-size: 24px; }
+            .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .brand-card { padding: 16px 12px; min-height: 120px; font-size: 14px; gap: 8px; }
+            .brand-logo-wrap { width: 64px; height: 48px; }
+            .benefits { padding: 44px 16px; }
+            .benefit-grid { grid-template-columns: 1fr; gap: 14px; }
+            .benefit { padding: 20px 18px; }
+            .footer { padding: 36px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -658,9 +627,18 @@
         </div>
 
         <div class="nav-right">
-            <a href="/logout" id="logoutBtn" class="logout-btn">
-                Logout
-            </a>
+            {% if user_mobile %}
+            <button type="button" class="profile-pill" onclick="openProfileModal()" title="Edit your profile details">
+                <span class="profile-avatar">{{ (user_name or 'U')[:1]|upper }}</span>
+                <span class="profile-name">{{ user_name or 'User' }}</span>
+            </button>
+            {% endif %}
+
+            {% if is_admin %}
+            <a href="/admin" class="admin-btn">Admin Panel</a>
+            {% endif %}
+
+            <a href="/logout" class="logout-btn">Logout</a>
         </div>
     </nav>
 
@@ -715,13 +693,7 @@
         <div class="brand-grid">
             <a href="/cars?brand=Maruti+Suzuki" class="brand-card" data-brand="Maruti Suzuki">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://1000logos.net/wp-content/uploads/2022/08/Maruti-Suzuki-Logo-2011.png"
-                        alt="Maruti Suzuki logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://1000logos.net/wp-content/uploads/2022/08/Maruti-Suzuki-Logo-2011.png" alt="Maruti Suzuki logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">MS</span>
                 </span>
                 <span>Maruti Suzuki</span>
@@ -730,13 +702,7 @@
 
             <a href="/cars?brand=Hyundai" class="brand-card" data-brand="Hyundai">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://static.vecteezy.com/system/resources/previews/020/500/331/non_2x/hyundai-logo-brand-symbol-with-name-blue-design-south-korean-car-automobile-illustration-free-vector.jpg"
-                        alt="Hyundai logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://static.vecteezy.com/system/resources/previews/020/500/331/non_2x/hyundai-logo-brand-symbol-with-name-blue-design-south-korean-car-automobile-illustration-free-vector.jpg" alt="Hyundai logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">H</span>
                 </span>
                 <span>Hyundai</span>
@@ -745,13 +711,7 @@
 
             <a href="/cars?brand=Honda" class="brand-card" data-brand="Honda">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
-                        alt="Honda logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg" alt="Honda logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">H</span>
                 </span>
                 <span>Honda</span>
@@ -760,13 +720,7 @@
 
             <a href="/cars?brand=Tata" class="brand-card" data-brand="Tata">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/1280px-Tata_logo.svg.png"
-                        alt="Tata logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/1280px-Tata_logo.svg.png" alt="Tata logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">T</span>
                 </span>
                 <span>Tata</span>
@@ -775,13 +729,7 @@
 
             <a href="/cars?brand=Mahindra" class="brand-card" data-brand="Mahindra">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mahindra_Auto.png"
-                        alt="Mahindra logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mahindra_Auto.png" alt="Mahindra logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">M</span>
                 </span>
                 <span>Mahindra</span>
@@ -790,13 +738,7 @@
 
             <a href="/cars?brand=Toyota" class="brand-card" data-brand="Toyota">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg"
-                        alt="Toyota logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg" alt="Toyota logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">T</span>
                 </span>
                 <span>Toyota</span>
@@ -805,13 +747,7 @@
 
             <a href="/cars?brand=BMW" class="brand-card" data-brand="BMW">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png"
-                        alt="BMW logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png" alt="BMW logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">BMW</span>
                 </span>
                 <span>BMW</span>
@@ -820,13 +756,7 @@
 
             <a href="/cars?brand=Audi" class="brand-card" data-brand="Audi">
                 <span class="brand-logo-wrap">
-                    <img
-                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Audi_logo_detail.svg/3840px-Audi_logo_detail.svg.png"
-                        alt="Audi logo"
-                        class="brand-logo-img"
-                        loading="lazy"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Audi_logo_detail.svg/3840px-Audi_logo_detail.svg.png" alt="Audi logo" class="brand-logo-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">AUDI</span>
                 </span>
                 <span>Audi</span>
@@ -888,27 +818,76 @@
         </div>
     </footer>
 
+    <!-- USER PROFILE MODAL (Personal details optional) -->
+    <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <h3>My Profile</h3>
+                    <p>Login Name &amp; Mobile are linked to your account. All additional personal details below are optional.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="pfName">Full Name</label>
+                        <input type="text" id="pfName" name="name" value="{{ user_name or '' }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="pfMobile">Mobile Number</label>
+                        <input type="text" id="pfMobile" name="mobile" value="{{ user_mobile or '' }}" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="pfEmail">Email (Optional)</label>
+                        <input type="email" id="pfEmail" name="email" placeholder="name@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="pfCity">City (Optional)</label>
+                        <input type="text" id="pfCity" name="city" placeholder="e.g. Hyderabad, Nanded">
+                    </div>
+                    <div class="field">
+                        <label for="pfBudget">Preferred Budget (Optional)</label>
+                        <input type="text" id="pfBudget" name="preferred_budget" placeholder="e.g. ₹5L - ₹8L">
+                    </div>
+                    <div class="field">
+                        <label for="pfAddress">Address (Optional)</label>
+                        <input type="text" id="pfAddress" name="address" placeholder="Street / Area / Landmark">
+                    </div>
+                    <div class="field full">
+                        <label for="pfNotes">Personal Notes / Car Preferences (Optional)</label>
+                        <textarea id="pfNotes" name="notes" placeholder="Any preferences, ownership expectations, etc."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProfileModal()">Cancel</button>
+                    <button type="submit" class="btn-save" id="saveProfileBtn">Save Details</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toastBox"></div>
+
     <!-- SCALABLE LOCATION SYNC SCRIPT -->
     <script>
-        // Add or remove cities from this single array anytime in the future
         const AVAILABLE_CITIES = [
             "Hyderabad",
             "Nizamabad",
             "Latur",
             "Nanded"
         ];
-        const DEFAULT_CITY = "All Locations";
 
         const citySelector = document.getElementById('citySelector');
         const heroCityText = document.getElementById('heroCityText');
         const buyActionLink = document.getElementById('buyActionLink');
         const brandCards = document.querySelectorAll('.brand-card');
-        const logoutBtn = document.getElementById('logoutBtn');
 
-        // Populate dropdown dynamically
         function populateCityDropdown() {
             const allOption = document.createElement('option');
-            allOption.value = DEFAULT_CITY;
+            allOption.value = 'All Locations';
             allOption.textContent = 'All Cities';
             citySelector.appendChild(allOption);
 
@@ -921,22 +900,17 @@
         }
 
         function updateLocation(city) {
-            localStorage.setItem('dk_selected_city', city);
+            heroCityText.textContent = city === 'All Locations' ? 'All Cities' : city;
 
-            // Update hero headline text
-            heroCityText.textContent = city === DEFAULT_CITY ? 'All Cities' : city;
-
-            // Update Buy Cars link with city query param
-            if (city === DEFAULT_CITY) {
+            if (city === 'All Locations') {
                 buyActionLink.href = '/cars';
             } else {
                 buyActionLink.href = `/cars?city=${encodeURIComponent(city)}`;
             }
 
-            // Update Brand links to include selected city
             brandCards.forEach(card => {
                 const brand = card.getAttribute('data-brand');
-                if (city === DEFAULT_CITY) {
+                if (city === 'All Locations') {
                     card.href = `/cars?brand=${encodeURIComponent(brand)}`;
                 } else {
                     card.href = `/cars?brand=${encodeURIComponent(brand)}&city=${encodeURIComponent(city)}`;
@@ -944,22 +918,80 @@
             });
         }
 
-        // Always start on "All Cities" on login / page load; user can switch anytime
         populateCityDropdown();
-        localStorage.setItem('dk_selected_city', DEFAULT_CITY);
-        citySelector.value = DEFAULT_CITY;
-        updateLocation(DEFAULT_CITY);
+        citySelector.value = 'All Locations';
+        updateLocation('All Locations');
 
-        // Listen for city change
         citySelector.addEventListener('change', (e) => {
             updateLocation(e.target.value);
         });
 
-        // Reset saved location on logout as well
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', () => {
-                localStorage.removeItem('dk_selected_city');
-            });
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2800);
+        }
+
+        async function openProfileModal() {
+            document.getElementById('profileModal').classList.add('open');
+            try {
+                const res = await fetch('/api/profile');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.profile) {
+                        document.getElementById('pfName').value = data.profile.name || '';
+                        document.getElementById('pfMobile').value = data.profile.mobile || '';
+                        document.getElementById('pfEmail').value = data.profile.email || '';
+                        document.getElementById('pfCity').value = data.profile.city || '';
+                        document.getElementById('pfBudget').value = data.profile.preferred_budget || '';
+                        document.getElementById('pfAddress').value = data.profile.address || '';
+                        document.getElementById('pfNotes').value = data.profile.notes || '';
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('open');
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveProfileBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            const payload = {
+                name: document.getElementById('pfName').value.trim(),
+                email: document.getElementById('pfEmail').value.trim(),
+                city: document.getElementById('pfCity').value.trim(),
+                preferred_budget: document.getElementById('pfBudget').value.trim(),
+                address: document.getElementById('pfAddress').value.trim(),
+                notes: document.getElementById('pfNotes').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'ok') {
+                    closeProfileModal();
+                    showToast('Details saved');
+                    setTimeout(() => window.location.reload(), 450);
+                } else {
+                    showToast(data.error || 'Could not save details');
+                }
+            } catch (_) {
+                showToast('Network error while saving details');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Details';
+            }
         }
     </script>
 
