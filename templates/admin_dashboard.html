@@ -95,9 +95,7 @@
             gap: 7px;
         }
 
-        .tab-link:hover {
-            color: var(--brand-primary);
-        }
+        .tab-link:hover { color: var(--brand-primary); }
 
         .tab-link.active {
             background: var(--brand-primary);
@@ -157,17 +155,8 @@
             gap: 12px;
         }
 
-        .page-title-bar h1 {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .page-title-bar p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
+        .page-title-bar h1 { font-size: 28px; font-weight: 800; color: var(--text-main); }
+        .page-title-bar p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
 
         .req-card {
             background: #FFFFFF;
@@ -195,11 +184,7 @@
             justify-content: center;
         }
 
-        .req-photo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .req-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
         .no-photo-placeholder {
             color: #CBD5E1;
@@ -265,10 +250,7 @@
             margin-bottom: 12px;
         }
 
-        .req-header h3 {
-            font-size: 22px;
-            font-weight: 800;
-        }
+        .req-header h3 { font-size: 22px; font-weight: 800; }
 
         .specs-grid {
             display: grid;
@@ -281,17 +263,8 @@
             margin-bottom: 12px;
         }
 
-        .spec-cell span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .spec-cell strong {
-            font-size: 13px;
-            font-weight: 700;
-        }
+        .spec-cell span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .spec-cell strong { font-size: 13px; font-weight: 700; }
 
         .req-desc {
             font-size: 13px;
@@ -307,10 +280,7 @@
             align-items: center;
         }
 
-        .inline-delete-form {
-            display: inline-flex;
-            margin: 0;
-        }
+        .inline-delete-form { display: inline-flex; margin: 0; }
 
         .btn {
             padding: 10px 18px;
@@ -328,10 +298,7 @@
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
 
-        .btn:hover {
-            opacity: 0.92;
-            transform: translateY(-1px);
-        }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
 
         .btn-approve { background: #10B981; color: #FFFFFF; }
         .btn-reject { background: #EF4444; color: #FFFFFF; }
@@ -382,15 +349,8 @@
             background: #FFFFFF;
         }
 
-        .edit-field input {
-            min-height: 44px;
-        }
-
-        .edit-field textarea {
-            min-height: 82px;
-            resize: vertical;
-            line-height: 1.45;
-        }
+        .edit-field input { min-height: 44px; }
+        .edit-field textarea { min-height: 82px; resize: vertical; line-height: 1.45; }
 
         .photo-manager {
             margin-top: 16px;
@@ -403,12 +363,7 @@
             gap: 14px;
         }
 
-        .extra-thumbs {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
+        .extra-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
         .extra-thumbs img {
             width: 78px;
@@ -419,11 +374,22 @@
             cursor: pointer;
         }
 
-        .phone-link {
-            color: #059669;
-            font-weight: 700;
-            text-decoration: none;
+        .phone-link { color: #059669; font-weight: 700; text-decoration: none; }
+
+        .name-link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            text-align: left;
         }
+
+        .name-link-btn:hover { color: var(--brand-accent); }
 
         .kpi-grid {
             display: grid;
@@ -465,18 +431,8 @@
             margin-bottom: 8px;
         }
 
-        .kpi-number {
-            font-size: 46px;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .kpi-hint {
-            font-size: 12px;
-            margin-top: 10px;
-            font-weight: 600;
-            opacity: 0.85;
-        }
+        .kpi-number { font-size: 46px; font-weight: 800; line-height: 1; }
+        .kpi-hint { font-size: 12px; margin-top: 10px; font-weight: 600; opacity: 0.85; }
 
         .drilldown-box {
             background: #FFFFFF;
@@ -512,84 +468,74 @@
             border-bottom: 1px solid #F1F5F9;
         }
 
+        /* USER PROFILE MODAL */
+        .admin-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.56);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 400;
+        }
+
+        .admin-modal-backdrop.open { display: flex; }
+
+        .admin-modal-card {
+            width: 100%;
+            max-width: 540px;
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .detail-item {
+            background: #F8FAFC;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .detail-item.full { grid-column: 1 / -1; }
+        .detail-item span { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .detail-item strong { font-size: 14px; color: var(--text-main); margin-top: 4px; display: block; word-break: break-word; }
+
         @media (max-width: 980px) {
-            .navbar {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 12px 16px;
-                gap: 10px;
-            }
-            .nav-brand {
-                justify-content: space-between;
-            }
-            .page-tabs {
-                width: 100%;
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 6px;
-                padding: 6px;
-            }
-            .tab-link {
-                justify-content: center;
-                padding: 10px 8px;
-                font-size: 12px;
-                text-align: center;
-            }
-            .nav-right {
-                width: 100%;
-            }
-            .nav-right .btn-outline {
-                flex: 1;
-            }
-            .container {
-                margin: 20px auto 48px;
-                padding: 0 14px;
-            }
-            .page-title-bar h1 {
-                font-size: 22px;
-            }
-            .req-card {
-                padding: 16px;
-                border-radius: 16px;
-            }
-            .req-top {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            .req-photo-box {
-                height: 200px;
-            }
-            .req-header {
-                flex-direction: column;
-            }
-            .specs-grid, .edit-form-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .kpi-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-            .kpi-card {
-                padding: 20px;
-            }
-            .kpi-number {
-                font-size: 36px;
-            }
-            .drilldown-box {
-                padding: 16px;
-            }
-            input, textarea, select, button {
-                font-size: 16px;
-            }
+            .navbar { flex-direction: column; align-items: stretch; padding: 12px 16px; gap: 10px; }
+            .nav-brand { justify-content: space-between; }
+            .page-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; }
+            .tab-link { justify-content: center; padding: 10px 8px; font-size: 12px; text-align: center; }
+            .nav-right { width: 100%; }
+            .nav-right .btn-outline { flex: 1; }
+            .container { margin: 20px auto 48px; padding: 0 14px; }
+            .page-title-bar h1 { font-size: 22px; }
+            .req-card { padding: 16px; border-radius: 16px; }
+            .req-top { grid-template-columns: 1fr; gap: 16px; }
+            .req-photo-box { height: 200px; }
+            .req-header { flex-direction: column; }
+            .specs-grid, .edit-form-grid { grid-template-columns: 1fr 1fr; }
+            .kpi-grid { grid-template-columns: 1fr; gap: 14px; }
+            .kpi-card { padding: 20px; }
+            .kpi-number { font-size: 36px; }
+            .drilldown-box { padding: 16px; }
+            input, textarea, select, button { font-size: 16px; }
+            .detail-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 480px) {
-            .page-tabs {
-                grid-template-columns: 1fr;
-            }
-            .specs-grid, .edit-form-grid {
-                grid-template-columns: 1fr;
-            }
+            .page-tabs { grid-template-columns: 1fr; }
+            .specs-grid, .edit-form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -675,11 +621,7 @@
             <div class="req-top">
                 <div class="req-photo-box" data-photos='{{ all_req_pics | tojson }}' data-idx="0">
                     {% if all_req_pics|length > 0 %}
-                    <img
-                        src="{{ photo_url(all_req_pics[0]) }}"
-                        alt="{{ req[3] }} {{ req[4] }}"
-                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="{{ photo_url(all_req_pics[0]) }}" alt="{{ req[3] }} {{ req[4] }}" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';">
                     <div class="no-photo-placeholder" style="display:none;">Photo unavailable</div>
                     {% if all_req_pics|length > 1 %}
                     <button type="button" class="photo-arrow prev" onclick="stepAdminPhoto(this.parentElement, -1)">&#8249;</button>
@@ -696,7 +638,10 @@
                         <div>
                             <h3>{{ req[3] }} {{ req[4] }} ({{ req[5] }})</h3>
                             <div style="font-size:13px;color:var(--text-muted);margin-top:3px;">
-                                Seller: <strong>{{ req[1] or 'Seller' }}</strong> &bull;
+                                Seller:
+                                <button type="button" class="name-link-btn" onclick="openAdminUserModal('{{ (req[1] or 'Seller')|e }}', '{{ (req[2] or '')|e }}', '{{ (req[10] or '')|e }}')">
+                                    {{ req[1] or 'Seller' }}
+                                </button> &bull;
                                 Phone: <a href="tel:{{ req[2] }}" class="phone-link">{{ req[2] }}</a> &bull;
                                 Location: <strong>{{ req[10] }}</strong>
                             </div>
@@ -705,47 +650,21 @@
                     </div>
 
                     <div class="specs-grid">
-                        <div class="spec-cell">
-                            <span>Fuel Type</span>
-                            <strong>{{ req[6] }}</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Transmission</span>
-                            <strong>{{ req[7] }}</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>KM Driven</span>
-                            <strong>{{ req[8] or '0' }} km</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Ownership</span>
-                            <strong>{{ req[9] }}</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Asking Price</span>
-                            <strong>₹{{ req[12] }}</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Final Selling Price</span>
-                            <strong style="color:var(--brand-primary);">₹{{ req[13] or req[12] }}</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Total Photos</span>
-                            <strong>{{ all_req_pics|length }} / 6</strong>
-                        </div>
-                        <div class="spec-cell">
-                            <span>Request ID</span>
-                            <strong>#{{ req[0] }}</strong>
-                        </div>
+                        <div class="spec-cell"><span>Fuel Type</span><strong>{{ req[6] }}</strong></div>
+                        <div class="spec-cell"><span>Transmission</span><strong>{{ req[7] }}</strong></div>
+                        <div class="spec-cell"><span>KM Driven</span><strong>{{ req[8] or '0' }} km</strong></div>
+                        <div class="spec-cell"><span>Ownership</span><strong>{{ req[9] }}</strong></div>
+                        <div class="spec-cell"><span>Asking Price</span><strong>₹{{ req[12] }}</strong></div>
+                        <div class="spec-cell"><span>Final Selling Price</span><strong style="color:var(--brand-primary);">₹{{ req[13] or req[12] }}</strong></div>
+                        <div class="spec-cell"><span>Total Photos</span><strong>{{ all_req_pics|length }} / 6</strong></div>
+                        <div class="spec-cell"><span>Request ID</span><strong>#{{ req[0] }}</strong></div>
                     </div>
 
                     <p class="req-desc"><strong>Description:</strong> {{ safe_desc or 'No description provided.' }}</p>
 
                     <div class="action-row">
                         {% if req[15] != 'Approved' %}
-                        <a href="/admin/approve/{{ req[0] }}" class="btn btn-approve">
-                            &#10003; Approve Request
-                        </a>
+                        <a href="/admin/approve/{{ req[0] }}" class="btn btn-approve">&#10003; Approve Request</a>
                         {% endif %}
 
                         {% if req[15] != 'Rejected' %}
@@ -764,9 +683,7 @@
                         </button>
 
                         {% if req[15] == 'Approved' %}
-                        <a href="/admin/publish/{{ req[0] }}" class="btn btn-publish">
-                            &#128663; List in Car Buy List &rarr;
-                        </a>
+                        <a href="/admin/publish/{{ req[0] }}" class="btn btn-publish">&#128663; List in Car Buy List &rarr;</a>
                         {% endif %}
                     </div>
                 </div>
@@ -783,38 +700,14 @@
 
                 <form method="POST" action="/admin/edit/{{ req[0] }}">
                     <div class="edit-form-grid">
-                        <div class="edit-field">
-                            <label>Brand</label>
-                            <input type="text" name="brand" value="{{ req[3] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Model</label>
-                            <input type="text" name="model" value="{{ req[4] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Reg. Year</label>
-                            <input type="text" name="reg_year" value="{{ req[5] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Fuel Type</label>
-                            <input type="text" name="fuel_type" value="{{ req[6] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Transmission</label>
-                            <input type="text" name="transmission" value="{{ req[7] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>KM Driven</label>
-                            <input type="text" name="km_driven" value="{{ req[8] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Location</label>
-                            <input type="text" name="location" value="{{ req[10] }}">
-                        </div>
-                        <div class="edit-field">
-                            <label>Final Buy Price (₹)</label>
-                            <input type="text" name="final_price" value="{{ req[13] or req[12] }}">
-                        </div>
+                        <div class="edit-field"><label>Brand</label><input type="text" name="brand" value="{{ req[3] }}"></div>
+                        <div class="edit-field"><label>Model</label><input type="text" name="model" value="{{ req[4] }}"></div>
+                        <div class="edit-field"><label>Reg. Year</label><input type="text" name="reg_year" value="{{ req[5] }}"></div>
+                        <div class="edit-field"><label>Fuel Type</label><input type="text" name="fuel_type" value="{{ req[6] }}"></div>
+                        <div class="edit-field"><label>Transmission</label><input type="text" name="transmission" value="{{ req[7] }}"></div>
+                        <div class="edit-field"><label>KM Driven</label><input type="text" name="km_driven" value="{{ req[8] }}"></div>
+                        <div class="edit-field"><label>Location</label><input type="text" name="location" value="{{ req[10] }}"></div>
+                        <div class="edit-field"><label>Final Buy Price (₹)</label><input type="text" name="final_price" value="{{ req[13] or req[12] }}"></div>
                         <div class="edit-field" style="grid-column: 1 / -1;">
                             <label>Description (Shown below Selling Price on Catalog)</label>
                             <textarea name="description" placeholder="Enter condition, service history, insurance, tyre life, etc.">{{ safe_desc }}</textarea>
@@ -831,9 +724,7 @@
                     </form>
 
                     {% if req[15] == 'Approved' %}
-                    <a href="/admin/publish/{{ req[0] }}" class="btn btn-publish">
-                        &#128663; List in Car Buy List &rarr;
-                    </a>
+                    <a href="/admin/publish/{{ req[0] }}" class="btn btn-publish">&#128663; List in Car Buy List &rarr;</a>
                     {% endif %}
                 </div>
 
@@ -863,9 +754,7 @@
                     <div class="kpi-number" style="color:var(--brand-primary);">{{ inventory_count }}</div>
                     <div class="kpi-hint" style="color:var(--text-muted);">Click to open live published vehicles &rarr;</div>
                 </div>
-                <div style="width:60px;height:60px;border-radius:16px;background:var(--brand-soft);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">
-                    &#128663;
-                </div>
+                <div style="width:60px;height:60px;border-radius:16px;background:var(--brand-soft);color:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">&#128663;</div>
             </div>
 
             <div class="kpi-card highlight" onclick="toggleSellTable()">
@@ -874,9 +763,7 @@
                     <div class="kpi-number">{{ all_sell_requests|length }}</div>
                     <div class="kpi-hint">Click to view all requests with name, number, car &amp; price &darr;</div>
                 </div>
-                <div style="width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">
-                    &#128203;
-                </div>
+                <div style="width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;">&#128203;</div>
             </div>
         </div>
 
@@ -901,7 +788,11 @@
                 <tbody>
                     {% for r in all_sell_requests %}
                     <tr>
-                        <td><strong>{{ r[1] or 'Seller' }}</strong></td>
+                        <td>
+                            <button type="button" class="name-link-btn" onclick="openAdminUserModal('{{ (r[1] or 'Seller')|e }}', '{{ (r[2] or '')|e }}', '{{ (r[10] or '')|e }}')">
+                                {{ r[1] or 'Seller' }}
+                            </button>
+                        </td>
                         <td><a href="tel:{{ r[2] }}" class="phone-link">{{ r[2] }}</a></td>
                         <td><strong>{{ r[3] }} {{ r[4] }}</strong></td>
                         <td>{{ r[5] }}</td>
@@ -919,9 +810,7 @@
                         </td>
                     </tr>
                     {% else %}
-                    <tr>
-                        <td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">No sell requests submitted yet.</td>
-                    </tr>
+                    <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">No sell requests submitted yet.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
@@ -931,7 +820,7 @@
         <div class="page-title-bar">
             <div>
                 <h1>Contact Details</h1>
-                <p>Unique customer &amp; buyer contact records (duplicate name + phone pairs collapsed to latest).</p>
+                <p>Click any name to inspect full profile details (optional fields show "Not provided" if blank).</p>
             </div>
         </div>
 
@@ -949,7 +838,9 @@
                     {% for b in buyers_ns.unique_buyers %}
                     <tr>
                         <td>
-                            <strong>{{ b[1] or 'Buyer' }}</strong>
+                            <button type="button" class="name-link-btn" onclick="openAdminUserModal('{{ (b[1] or 'Buyer')|e }}', '{{ (b[2] or '')|e }}', '{{ (b[4] or '')|e }}')">
+                                {{ b[1] or 'Buyer' }}
+                            </button>
                             {% if b[3] %}
                             <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">{{ b[3] }}</div>
                             {% endif %}
@@ -959,17 +850,27 @@
                         <td>{{ b[5] or '-' }}</td>
                     </tr>
                     {% else %}
-                    <tr>
-                        <td colspan="4" style="text-align:center;color:var(--text-muted);padding:28px;">
-                            No contact records captured yet.
-                        </td>
-                    </tr>
+                    <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:28px;">No contact records captured yet.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
         {% endif %}
 
+    </div>
+
+    <!-- USER PROFILE MODAL -->
+    <div class="admin-modal-backdrop" id="adminUserModal" onclick="if (event.target === this) closeAdminUserModal()">
+        <div class="admin-modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                <div>
+                    <h3 id="admModalTitle" style="font-size:20px;font-weight:800;">User Profile</h3>
+                    <p id="admModalSub" style="font-size:12px;color:var(--text-muted);margin-top:3px;"></p>
+                </div>
+                <button type="button" onclick="closeAdminUserModal()" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:10px;font-size:18px;font-weight:800;cursor:pointer;">&times;</button>
+            </div>
+            <div class="detail-grid" id="admModalGrid"></div>
+        </div>
     </div>
 
     <script>
@@ -983,16 +884,12 @@
 
         function toggleStudio(id) {
             const el = document.getElementById(id);
-            if (el) {
-                el.style.display = el.style.display === 'none' ? 'block' : 'none';
-            }
+            if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
         }
 
         function toggleSellTable() {
             const box = document.getElementById('sellRequestsDrilldown');
-            if (box) {
-                box.scrollIntoView({ behavior: 'smooth' });
-            }
+            if (box) box.scrollIntoView({ behavior: 'smooth' });
         }
 
         function stepAdminPhoto(box, delta) {
@@ -1014,6 +911,46 @@
             }
             const counter = box.querySelector('.photo-counter');
             if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        function closeAdminUserModal() {
+            document.getElementById('adminUserModal').classList.remove('open');
+        }
+
+        function escHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function openAdminUserModal(name, mobile, fallbackCity) {
+            const modal = document.getElementById('adminUserModal');
+            const grid = document.getElementById('admModalGrid');
+            document.getElementById('admModalTitle').textContent = name || 'User Profile';
+            document.getElementById('admModalSub').textContent = mobile ? `Contact: ${mobile}` : '';
+            grid.innerHTML = '<div class="detail-item full"><strong>Loading profile...</strong></div>';
+            modal.classList.add('open');
+
+            try {
+                const res = await fetch(`/admin/user-profile?mobile=${encodeURIComponent(mobile)}&name=${encodeURIComponent(name)}`);
+                const data = await res.json();
+                const p = (data && data.profile) || {};
+                const dash = (v) => (v && String(v).trim()) ? escHtml(v) : 'Not provided';
+                grid.innerHTML = `
+                    <div class="detail-item"><span>Name</span><strong>${dash(p.name || name)}</strong></div>
+                    <div class="detail-item"><span>Contact Number</span><strong>${dash(p.mobile || mobile)}</strong></div>
+                    <div class="detail-item"><span>Email</span><strong>${dash(p.email)}</strong></div>
+                    <div class="detail-item"><span>City</span><strong>${dash(p.city || fallbackCity)}</strong></div>
+                    <div class="detail-item"><span>Preferred Budget</span><strong>${dash(p.preferred_budget)}</strong></div>
+                    <div class="detail-item"><span>Last Updated</span><strong>${dash(p.updated_at)}</strong></div>
+                    <div class="detail-item full"><span>Address</span><strong>${dash(p.address)}</strong></div>
+                    <div class="detail-item full"><span>Notes / Preferences</span><strong>${dash(p.notes)}</strong></div>
+                `;
+            } catch (_) {
+                grid.innerHTML = '<div class="detail-item full"><strong>Could not load user profile.</strong></div>';
+            }
         }
     </script>
 
