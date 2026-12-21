@@ -330,6 +330,7 @@
 
         .btn-approve { background: #10B981; color: #FFFFFF; }
         .btn-reject { background: #EF4444; color: #FFFFFF; }
+        .btn-delete { background: #7F1D1D; color: #FFFFFF; }
         .btn-edit { background: #F59E0B; color: #FFFFFF; }
         .btn-publish { background: var(--brand-primary); color: #FFFFFF; font-size: 14px; padding: 12px 22px; }
         .btn-secondary { background: #E2E8F0; color: var(--text-main); }
@@ -744,6 +745,10 @@
                         {% if req[15] != 'Rejected' %}
                         <a href="/admin/reject/{{ req[0] }}" class="btn btn-reject" onclick="return confirm('Reject this car sell request?');">
                             &#10005; Reject
+                        </a>
+                        {% else %}
+                        <a href="/admin/delete/{{ req[0] }}" class="btn btn-delete" onclick="return confirm('Permanently delete this rejected sell request and its photo records?');">
+                            &#128465; Delete Request
                         </a>
                         {% endif %}
 
