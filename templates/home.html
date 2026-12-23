@@ -125,6 +125,11 @@
             align-items: center;
         }
 
+        .location-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
         .location-label {
             font-size: 11px;
             font-weight: 700;
@@ -582,10 +587,10 @@
             .navbar {
                 padding: 12px 14px;
                 display: grid;
-                grid-template-columns: auto 1fr;
+                grid-template-columns: 1fr auto;
                 grid-template-areas:
-                    "profile logo"
-                    "logout  location";
+                    "logo     profile"
+                    "location logout";
                 align-items: center;
                 gap: 10px 12px;
             }
@@ -595,13 +600,23 @@
                 display: contents;
             }
 
-            /* Top-left: Profile initial only (S) */
+            /* Top-left: DK CAR HUB Logo */
+            .logo-link {
+                grid-area: logo;
+                justify-self: start;
+            }
+
+            .logo {
+                height: 36px;
+            }
+
+            /* Top-right: Profile initial only (S) */
             .profile-pill {
                 grid-area: profile;
-                justify-self: start;
+                justify-self: end;
                 padding: 4px;
-                min-width: 44px;
-                min-height: 44px;
+                min-width: 40px;
+                min-height: 40px;
                 justify-content: center;
                 gap: 0;
             }
@@ -611,51 +626,47 @@
             }
 
             .profile-avatar {
-                width: 34px;
-                height: 34px;
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+
+            /* Below Logo on left: Location selector */
+            .location-picker {
+                grid-area: location;
+                justify-self: start;
+                padding: 5px 10px;
+                gap: 6px;
+                min-height: 38px;
+                max-width: 100%;
+            }
+
+            .location-icon svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .location-label {
+                font-size: 9px;
+            }
+
+            .location-select {
                 font-size: 13px;
             }
 
-            /* Top-right: DK CAR HUB Logo */
-            .logo-link {
-                grid-area: logo;
-                justify-self: end;
-            }
-
-            .logo {
-                height: 38px;
-            }
-
-            /* Below Profile on left: Logout (+ Admin if logged in as admin) */
+            /* Below Profile on right: Logout (+ Admin if logged in as admin) */
             .auth-actions {
                 grid-area: logout;
-                justify-self: start;
-                gap: 8px;
+                justify-self: end;
+                gap: 6px;
             }
 
             .logout-btn,
             .admin-btn {
-                font-size: 13px;
-                padding: 8px 14px;
-                min-height: 40px;
+                font-size: 12px;
+                padding: 7px 12px;
+                min-height: 38px;
                 border-radius: 10px;
-            }
-
-            /* Below Logo on right: Location selector */
-            .location-picker {
-                grid-area: location;
-                justify-self: end;
-                padding: 6px 12px;
-                min-height: 42px;
-                max-width: 100%;
-            }
-
-            .location-label {
-                font-size: 10px;
-            }
-
-            .location-select {
-                font-size: 14px;
             }
 
             .hero { padding: 44px 16px 52px; }
