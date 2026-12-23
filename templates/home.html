@@ -64,6 +64,12 @@
             gap: 24px;
         }
 
+        .logo-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
         .logo {
             height: 54px;
             width: auto;
@@ -147,7 +153,13 @@
             flex-wrap: wrap;
         }
 
-        /* PROFILE PILL (Initial circle + Name only) */
+        .auth-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* PROFILE PILL (Initial circle + Name on desktop; initial only on mobile) */
         .profile-pill {
             display: inline-flex;
             align-items: center;
@@ -567,13 +579,85 @@
 
         /* MOBILE-FIRST OPTIMIZATION FOR PHONE USERS */
         @media (max-width: 768px) {
-            .navbar { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
-            .nav-left { width: 100%; justify-content: space-between; gap: 8px; }
-            .logo { height: 38px; }
-            .location-picker { padding: 6px 12px; min-height: 44px; }
-            .location-select { font-size: 16px; }
-            .nav-right { width: 100%; justify-content: space-between; border-top: 1px solid var(--border-color); padding-top: 8px; gap: 8px; }
-            .logout-btn, .admin-btn { font-size: 14px; padding: 8px 14px; min-height: 44px; }
+            .navbar {
+                padding: 12px 14px;
+                display: grid;
+                grid-template-columns: auto 1fr;
+                grid-template-areas:
+                    "profile logo"
+                    "logout  location";
+                align-items: center;
+                gap: 10px 12px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: contents;
+            }
+
+            /* Top-left: Profile initial only (S) */
+            .profile-pill {
+                grid-area: profile;
+                justify-self: start;
+                padding: 4px;
+                min-width: 44px;
+                min-height: 44px;
+                justify-content: center;
+                gap: 0;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .profile-avatar {
+                width: 34px;
+                height: 34px;
+                font-size: 13px;
+            }
+
+            /* Top-right: DK CAR HUB Logo */
+            .logo-link {
+                grid-area: logo;
+                justify-self: end;
+            }
+
+            .logo {
+                height: 38px;
+            }
+
+            /* Below Profile on left: Logout (+ Admin if logged in as admin) */
+            .auth-actions {
+                grid-area: logout;
+                justify-self: start;
+                gap: 8px;
+            }
+
+            .logout-btn,
+            .admin-btn {
+                font-size: 13px;
+                padding: 8px 14px;
+                min-height: 40px;
+                border-radius: 10px;
+            }
+
+            /* Below Logo on right: Location selector */
+            .location-picker {
+                grid-area: location;
+                justify-self: end;
+                padding: 6px 12px;
+                min-height: 42px;
+                max-width: 100%;
+            }
+
+            .location-label {
+                font-size: 10px;
+            }
+
+            .location-select {
+                font-size: 14px;
+            }
+
             .hero { padding: 44px 16px 52px; }
             .hero h1 { font-size: 28px; line-height: 1.2; }
             .hero p { font-size: 14px; margin-bottom: 26px; }
@@ -599,7 +683,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-left">
-            <a href="/home" style="text-decoration:none;">
+            <a href="/home" class="logo-link">
                 <img
                     src="/static/logo.png"
                     alt="DK CAR HUB"
@@ -634,11 +718,13 @@
             </button>
             {% endif %}
 
-            {% if is_admin %}
-            <a href="/admin" class="admin-btn">Admin Panel</a>
-            {% endif %}
+            <div class="auth-actions">
+                {% if is_admin %}
+                <a href="/admin" class="admin-btn">Admin Panel</a>
+                {% endif %}
 
-            <a href="/logout" class="logout-btn">Logout</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
         </div>
     </nav>
 
