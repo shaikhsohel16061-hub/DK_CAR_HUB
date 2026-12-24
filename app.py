@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify, Response, send_from_directory
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify, send_from_directory
 from werkzeug.utils import secure_filename
 import sqlite3
 import os
@@ -50,6 +50,7 @@ INSERT_ID_TABLES = (
     "INTO inventory",
     "INTO vehicle_photos",
     "INTO buyer_inquiries",
+    "INTO notifications",
 )
 
 
@@ -375,6 +376,21 @@ def create_tables():
         )
         """)
 
+        cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS notifications (
+            id {pk},
+            recipient_mobile TEXT NOT NULL,
+            category TEXT NOT NULL DEFAULT 'sell_request',
+            sell_request_id INTEGER,
+            car_id INTEGER,
+            title TEXT NOT NULL,
+            message TEXT NOT NULL,
+            target_url TEXT DEFAULT '/notifications',
+            is_read INTEGER NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
+
         conn.commit()
 
         if USE_POSTGRES:
@@ -388,6 +404,12 @@ def create_tables():
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_budget TEXT DEFAULT ''",
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS notes TEXT DEFAULT ''",
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'sell_request'",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS sell_request_id INTEGER",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS car_id INTEGER",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS target_url TEXT DEFAULT '/notifications'",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS is_read INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
             ]
         else:
             alter_stmts = [
@@ -400,6 +422,12 @@ def create_tables():
                 "ALTER TABLE users ADD COLUMN preferred_budget TEXT DEFAULT ''",
                 "ALTER TABLE users ADD COLUMN notes TEXT DEFAULT ''",
                 "ALTER TABLE users ADD COLUMN updated_at TIMESTAMP",
+                "ALTER TABLE notifications ADD COLUMN category TEXT DEFAULT 'sell_request'",
+                "ALTER TABLE notifications ADD COLUMN sell_request_id INTEGER",
+                "ALTER TABLE notifications ADD COLUMN car_id INTEGER",
+                "ALTER TABLE notifications ADD COLUMN target_url TEXT DEFAULT '/notifications'",
+                "ALTER TABLE notifications ADD COLUMN is_read INTEGER DEFAULT 0",
+                "ALTER TABLE notifications ADD COLUMN created_at TIMESTAMP",
             ]
 
         for stmt in alter_stmts:
@@ -419,8 +447,116 @@ except Exception as exc:
 
 
 # ==================================
-# HELPERS: FORM FIELDS & BUYER LEAD RECORDING
+# HELPERS: FORM FIELDS, MOBILE & NOTIFICATIONS
 # ==================================
+
+def normalize_mobile(raw):
+    digits = "".join(ch for ch in (raw or "") if ch.isdigit())
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    return digits
+
+
+def format_inr(price):
+    digits = "".join(ch for ch in str(price or "") if ch.isdigit())
+    if digits:
+        return f"₹{int(digits):,}"
+    return f"₹{price}" if price else "₹0"
+
+
+def push_notification(conn, mobile, title, message, category="sell_request",
+                      sell_request_id=None, car_id=None, target_url="/notifications"):
+    clean = normalize_mobile(mobile)
+    if not clean:
+        return
+    conn.execute(
+        """
+        INSERT INTO notifications (
+            recipient_mobile, category, sell_request_id, car_id, title, message, target_url, is_read
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, 0)
+        """,
+        (clean, category, sell_request_id, car_id, title, message, target_url),
+    )
+
+
+def notify_buyers_new_car(conn, car_id, brand, model, selling_price, seller_mobile):
+    clean_seller = normalize_mobile(seller_mobile)
+    car_label = f"{brand or ''} {model or ''}".strip() or "Car"
+    price_label = format_inr(selling_price)
+    message = f"{car_label} is listed in {price_label}, check out"
+
+    rows = conn.execute(
+        "SELECT DISTINCT mobile FROM users WHERE mobile IS NOT NULL AND mobile != ''"
+    ).fetchall()
+
+    seen = set()
+    for row in rows:
+        buyer_mobile = normalize_mobile(row[0])
+        if not buyer_mobile or buyer_mobile == clean_seller or buyer_mobile in seen:
+            continue
+        seen.add(buyer_mobile)
+        push_notification(
+            conn,
+            mobile=buyer_mobile,
+            category="new_car",
+            car_id=car_id,
+            title="New Car Listed",
+            message=message,
+            target_url="/cars",
+        )
+
+
+def notify_seller_car_interest(conn, car_name, viewer_name):
+    clean_viewer_name = (viewer_name or "A buyer").strip()
+    if not car_name or car_name == "Browsing Buy Cars":
+        return
+
+    inv_row = conn.execute(
+        """
+        SELECT id, seller_mobile
+        FROM inventory
+        WHERE (brand || ' ' || model) = ? OR model = ?
+        ORDER BY id DESC LIMIT 1
+        """,
+        (car_name, car_name),
+    ).fetchone()
+
+    if not inv_row:
+        return
+
+    inv_id, seller_mobile = inv_row[0], normalize_mobile(inv_row[1])
+    viewer_mobile = normalize_mobile(session.get("mobile"))
+    if not seller_mobile or (viewer_mobile and viewer_mobile == seller_mobile):
+        return
+
+    interest_msg = f"{clean_viewer_name} has interest in your car"
+    date_filter = "created_at >= CURRENT_DATE" if USE_POSTGRES else "date(created_at) = date('now')"
+
+    existing = conn.execute(
+        f"""
+        SELECT id FROM notifications
+        WHERE recipient_mobile = ?
+          AND category = 'car_interest'
+          AND car_id = ?
+          AND message = ?
+          AND {date_filter}
+        LIMIT 1
+        """,
+        (seller_mobile, inv_id, interest_msg),
+    ).fetchone()
+
+    if not existing:
+        push_notification(
+            conn,
+            mobile=seller_mobile,
+            category="car_interest",
+            car_id=inv_id,
+            title="Buyer Interest",
+            message=interest_msg,
+            target_url="/cars",
+        )
+
 
 def pick_form_value(form, *keys, default=""):
     for key in keys:
@@ -460,6 +596,7 @@ def record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location):
                 """,
                 (buyer_name, car_name, buyer_location, generic_row[0])
             )
+            notify_seller_car_interest(conn, car_name, buyer_name)
             return
 
     existing = conn.execute(
@@ -484,6 +621,9 @@ def record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location):
             """,
             (buyer_name, buyer_mobile, car_name, buyer_location)
         )
+
+    if car_name != "Browsing Buy Cars":
+        notify_seller_car_interest(conn, car_name, buyer_name)
 
 
 # ==================================
@@ -561,6 +701,195 @@ def service_worker():
 
 
 # ==================================
+# NOTIFICATION INBOX & API
+# ==================================
+
+def _fetch_notifications_rows(mobile, limit=60):
+    try:
+        ensure_tables()
+    except Exception as exc:
+        app.logger.warning(f"ensure_tables in notifications failed: {exc}")
+
+    clean_mobile = normalize_mobile(mobile) if mobile else ""
+    conn = get_db()
+    try:
+        try:
+            if clean_mobile:
+                rows = conn.execute(
+                    """
+                    SELECT id, category, title, message, target_url, is_read, created_at
+                    FROM notifications
+                    WHERE recipient_mobile = ?
+                    ORDER BY id DESC
+                    LIMIT ?
+                    """,
+                    (clean_mobile, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT id, category, title, message, target_url, is_read, created_at
+                    FROM notifications
+                    ORDER BY id DESC
+                    LIMIT ?
+                    """,
+                    (limit,),
+                ).fetchall()
+            return [
+                {
+                    "id": r[0],
+                    "category": (r[1] if len(r) > 1 and r[1] else "sell_request"),
+                    "title": (r[2] if len(r) > 2 and r[2] else "Update"),
+                    "message": (r[3] if len(r) > 3 and r[3] else ""),
+                    "target_url": (r[4] if len(r) > 4 and r[4] else "/notifications"),
+                    "is_read": bool(r[5]) if len(r) > 5 else False,
+                    "created_at": str(r[6]) if len(r) > 6 and r[6] else "",
+                }
+                for r in (rows or [])
+            ]
+        except Exception as schema_exc:
+            conn.rollback()
+            app.logger.warning(f"Notifications extended query fallback: {schema_exc}")
+            if clean_mobile:
+                rows = conn.execute(
+                    """
+                    SELECT id, title, message, is_read, created_at
+                    FROM notifications
+                    WHERE recipient_mobile = ?
+                    ORDER BY id DESC
+                    LIMIT ?
+                    """,
+                    (clean_mobile, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT id, title, message, is_read, created_at
+                    FROM notifications
+                    ORDER BY id DESC
+                    LIMIT ?
+                    """,
+                    (limit,),
+                ).fetchall()
+            return [
+                {
+                    "id": r[0],
+                    "category": "sell_request",
+                    "title": (r[1] if len(r) > 1 and r[1] else "Update"),
+                    "message": (r[2] if len(r) > 2 and r[2] else ""),
+                    "target_url": "/notifications",
+                    "is_read": bool(r[3]) if len(r) > 3 else False,
+                    "created_at": str(r[4]) if len(r) > 4 and r[4] else "",
+                }
+                for r in (rows or [])
+            ]
+    except Exception as exc:
+        app.logger.exception("Failed fetching notifications: %s", exc)
+        return []
+    finally:
+        conn.close()
+
+
+@app.route("/notifications")
+def notifications_inbox():
+    mobile = normalize_mobile(session.get("mobile"))
+    admin_flag = is_strict_admin()
+    if not mobile and not admin_flag:
+        return redirect(url_for("login"))
+
+    items = _fetch_notifications_rows(mobile if mobile else None, limit=60)
+    try:
+        return render_template("notifications.html", notifications=items, is_admin=admin_flag)
+    except Exception as exc:
+        app.logger.exception("Failed rendering notifications.html: %s", exc)
+        return render_template("notifications.html", notifications=[], is_admin=admin_flag), 200
+
+
+@app.route("/api/notifications")
+def api_notifications():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile and not is_strict_admin():
+        return jsonify({"unread_count": 0, "items": []})
+
+    items = _fetch_notifications_rows(mobile if mobile else None, limit=30)
+    unread_count = sum(1 for item in items if not item["is_read"])
+    return jsonify({"unread_count": unread_count, "items": items})
+
+
+@app.route("/api/notifications/unread-count")
+def api_notifications_unread_count():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"unread_count": 0})
+
+    try:
+        ensure_tables()
+        conn = get_db()
+        try:
+            row = conn.execute(
+                "SELECT COUNT(*) FROM notifications WHERE recipient_mobile = ? AND COALESCE(is_read, 0) = 0",
+                (mobile,),
+            ).fetchone()
+        finally:
+            conn.close()
+        return jsonify({"unread_count": int(row[0] if row else 0)})
+    except Exception as exc:
+        app.logger.warning(f"Unread count fallback: {exc}")
+        return jsonify({"unread_count": 0})
+
+
+@app.route("/api/notifications/read", methods=["POST"])
+def api_notifications_read():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "ok"})
+
+    data = request.get_json(silent=True) or {}
+    notif_id = data.get("id")
+
+    try:
+        conn = get_db()
+        try:
+            if notif_id:
+                conn.execute(
+                    "UPDATE notifications SET is_read = 1 WHERE id = ? AND recipient_mobile = ?",
+                    (notif_id, mobile),
+                )
+            else:
+                conn.execute(
+                    "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ?",
+                    (mobile,),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Mark read failed: {exc}")
+    return jsonify({"status": "ok"})
+
+
+@app.route("/api/notifications/read-all", methods=["POST"])
+def api_notifications_read_all():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "ok"})
+
+    try:
+        conn = get_db()
+        try:
+            conn.execute(
+                "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ?",
+                (mobile,),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Mark all read failed: {exc}")
+    return jsonify({"status": "ok"})
+
+
+# ==================================
 # 1. LOGIN & HOME
 # ==================================
 
@@ -591,11 +920,12 @@ def login():
                 admin_error = "Invalid admin credentials"
         else:
             name = request.form.get("name", "").strip()
-            mobile = request.form.get("mobile", "").strip()
+            raw_mobile = request.form.get("mobile", "").strip()
+            clean_mobile = normalize_mobile(raw_mobile) or raw_mobile
 
             conn = get_db()
             try:
-                existing = conn.execute("SELECT id FROM users WHERE mobile=?", (mobile,)).fetchone()
+                existing = conn.execute("SELECT id FROM users WHERE mobile=?", (clean_mobile,)).fetchone()
                 if existing:
                     try:
                         conn.execute(
@@ -606,7 +936,7 @@ def login():
                         conn.rollback()
                         conn.execute("UPDATE users SET name=? WHERE id=?", (name, existing[0]))
                 else:
-                    conn.execute("INSERT INTO users (name, mobile) VALUES (?, ?)", (name, mobile))
+                    conn.execute("INSERT INTO users (name, mobile) VALUES (?, ?)", (name, clean_mobile))
                 conn.commit()
             except Exception as exc:
                 conn.rollback()
@@ -619,7 +949,7 @@ def login():
             session.permanent = False
             session["role"] = "user"
             session["name"] = name
-            session["mobile"] = mobile
+            session["mobile"] = clean_mobile
 
             return redirect(url_for("home"))
 
@@ -641,7 +971,7 @@ def home():
 
 @app.route("/api/profile", methods=["GET", "POST"])
 def user_profile_api():
-    mobile = (session.get("mobile") or "").strip()
+    mobile = normalize_mobile(session.get("mobile")) or (session.get("mobile") or "").strip()
     if not mobile:
         return jsonify({"error": "Not logged in as a user"}), 401
 
@@ -1094,6 +1424,17 @@ def sell():
                     (new_req_id, extra_file)
                 )
 
+            car_label = f"{brand} {model}".strip() or "car"
+            push_notification(
+                conn,
+                mobile=seller_mobile,
+                category="sell_request",
+                sell_request_id=new_req_id,
+                title="Sell Request Submitted",
+                message=f"Your sell request for {car_label} has been submitted.",
+                target_url="/notifications",
+            )
+
             conn.commit()
         finally:
             conn.close()
@@ -1252,7 +1593,22 @@ def admin_approve(req_id):
 
     conn = get_db()
     try:
+        req = conn.execute(
+            "SELECT seller_mobile, brand, model FROM sell_requests WHERE id=?",
+            (req_id,)
+        ).fetchone()
         conn.execute("UPDATE sell_requests SET status='Approved' WHERE id=?", (req_id,))
+        if req and req[0]:
+            car_label = f"{req[1] or ''} {req[2] or ''}".strip() or "car"
+            push_notification(
+                conn,
+                mobile=req[0],
+                category="sell_request",
+                sell_request_id=req_id,
+                title="Request Approved",
+                message=f"Your request for {car_label} is approved.",
+                target_url="/notifications",
+            )
         conn.commit()
     finally:
         conn.close()
@@ -1403,8 +1759,9 @@ def admin_publish(req_id):
 
         if vehicle:
             already_listed = conn.execute("SELECT id FROM inventory WHERE request_id=?", (req_id,)).fetchone()
+            final_selling_price = vehicle[13] if vehicle[13] else vehicle[12]
+
             if not already_listed:
-                final_selling_price = vehicle[13] if vehicle[13] else vehicle[12]
                 cursor = conn.cursor()
                 cursor.execute(
                     """
@@ -1441,6 +1798,30 @@ def admin_publish(req_id):
                     "UPDATE vehicle_photos SET inventory_id=? WHERE request_id=?",
                     (new_inv_id, req_id)
                 )
+            else:
+                new_inv_id = already_listed[0]
+
+            car_label = f"{vehicle[3] or ''} {vehicle[4] or ''}".strip() or "car"
+            if vehicle[2]:
+                push_notification(
+                    conn,
+                    mobile=vehicle[2],
+                    category="car_listing",
+                    sell_request_id=req_id,
+                    car_id=new_inv_id,
+                    title="Car Listed in Buy Section",
+                    message=f"Congratulations! Your car ({car_label}) is listed in buy list.",
+                    target_url="/cars",
+                )
+
+            notify_buyers_new_car(
+                conn,
+                car_id=new_inv_id,
+                brand=vehicle[3],
+                model=vehicle[4],
+                selling_price=final_selling_price,
+                seller_mobile=vehicle[2],
+            )
 
             conn.execute("UPDATE sell_requests SET status='Listed' WHERE id=?", (req_id,))
             conn.commit()
