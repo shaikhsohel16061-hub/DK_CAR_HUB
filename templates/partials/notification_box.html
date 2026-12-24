@@ -1,0 +1,208 @@
+<style>
+  .notif-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.25);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 76px 16px 24px;
+    z-index: 999;
+  }
+  .notif-backdrop.open { display: flex; }
+
+  .notif-box {
+    width: 100%;
+    max-width: 540px;
+    max-height: 75vh;
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .notif-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .notif-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: #0F172A; }
+  .notif-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+
+  .notif-actions { display: flex; gap: 8px; align-items: center; }
+  .notif-btn {
+    border: 1.5px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #4F1D7A;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .notif-btn:hover { border-color: #7C3AED; background: #F3E8FF; }
+
+  .notif-close {
+    border: none;
+    background: transparent;
+    color: #64748B;
+    font-size: 22px;
+    line-height: 1;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .notif-close:hover { color: #0F172A; }
+
+  .notif-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .notif-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .notif-item:last-child { border-bottom: none; }
+  .notif-item.unread { border-left: 4px solid #7C3AED; background: #FAF5FF; }
+
+  .notif-title { font-weight: 800; font-size: 14px; color: #0F172A; }
+  .notif-msg { color: #334155; font-size: 13px; margin-top: 3px; line-height: 1.45; overflow-wrap: anywhere; }
+  .notif-time { color: #94A3B8; font-size: 11px; margin-top: 6px; }
+
+  .notif-link {
+    align-self: center;
+    color: #4F1D7A;
+    background: #F3E8FF;
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .notif-link:hover { background: #4F1D7A; color: #FFFFFF; }
+
+  .notif-empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: #64748B;
+    font-size: 14px;
+  }
+</style>
+
+<div id="notifBackdrop" class="notif-backdrop" role="dialog" aria-modal="true" aria-label="Notifications" onclick="if (event.target === this) closeNotifBox()">
+  <div class="notif-box">
+    <div class="notif-head">
+      <div>
+        <h2>Notifications</h2>
+        <div id="notifSub" class="notif-sub">All notifications</div>
+      </div>
+      <div class="notif-actions">
+        <button type="button" class="notif-btn" onclick="markAllNotifsRead()">Mark all read</button>
+        <button type="button" class="notif-close" aria-label="Close" onclick="closeNotifBox()">&times;</button>
+      </div>
+    </div>
+
+    {% set items = notifications | default([]) %}
+    {% if items %}
+      <ul class="notif-list" id="notifList">
+        {% for n in items if n %}
+          {% set raw_url = (n.target_url | default('')) or '' %}
+          {% set safe_url = raw_url if raw_url.startswith('/') and not raw_url.startswith('//') else '' %}
+          <li
+            class="notif-item {{ 'unread' if not (n.is_read | default(false)) else '' }}"
+            data-id="{{ n.id | default('') }}"
+            onclick="markOneNotifRead('{{ n.id | default('') }}', this)"
+          >
+            <div>
+              <div class="notif-title">{{ n.title | default('Notification') }}</div>
+              <div class="notif-msg">{{ n.message | default('') }}</div>
+              <div class="notif-time">{{ n.created_at | default('') }}</div>
+            </div>
+            {% if safe_url %}
+              <a class="notif-link" href="{{ safe_url }}" onclick="openNotifTarget(event, '{{ n.id | default('') }}', this)">Open &rarr;</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="notif-empty" id="notifList">No notifications yet.</div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function updateNotifSub() {
+    const unread = document.querySelectorAll('#notifList .notif-item.unread').length;
+    const sub = document.getElementById('notifSub');
+    if (sub) sub.textContent = unread > 0 ? `${unread} unread` : 'All caught up';
+  }
+
+  function openNotifBox(event) {
+    if (event) event.preventDefault();
+    document.getElementById('notifBackdrop').classList.add('open');
+    updateNotifSub();
+  }
+
+  function closeNotifBox() {
+    document.getElementById('notifBackdrop').classList.remove('open');
+  }
+
+  async function sendNotifRead(id) {
+    try {
+      await fetch('/api/notifications/read', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+        keepalive: true
+      });
+    } catch (_) {}
+  }
+
+  async function markOneNotifRead(id, el) {
+    if (!el || !el.classList.contains('unread')) return;
+    el.classList.remove('unread');
+    updateNotifSub();
+    await sendNotifRead(id);
+  }
+
+  async function openNotifTarget(event, id, linkEl) {
+    event.preventDefault();
+    event.stopPropagation();
+    const item = linkEl.closest('.notif-item');
+    if (item && item.classList.contains('unread')) {
+      item.classList.remove('unread');
+      updateNotifSub();
+      await sendNotifRead(id);
+    }
+    window.location.href = linkEl.href;
+  }
+
+  async function markAllNotifsRead() {
+    document.querySelectorAll('#notifList .notif-item.unread').forEach(el => el.classList.remove('unread'));
+    updateNotifSub();
+    try {
+      await fetch('/api/notifications/read-all', { method: 'POST', keepalive: true });
+    } catch (_) {}
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeNotifBox();
+  });
+
+  document.addEventListener('DOMContentLoaded', updateNotifSub);
+</script>

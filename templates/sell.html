@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Car | DK CAR HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #4F1D7A;
+            --brand-accent: #7C3AED;
+            --brand-dark: #2E054E;
+            --brand-soft: #F3E8FF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --bg-page: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .navbar {
+            background: #FFFFFF;
+            padding: 14px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 12px;
+        }
+
+        .brand-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--brand-primary);
+            font-weight: 800;
+            font-size: 19px;
+            min-height: 44px;
+        }
+
+        .brand-link img {
+            height: 42px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+        }
+
+        .sell-container {
+            max-width: 780px;
+            margin: 28px auto 64px;
+            padding: 0 18px;
+        }
+
+        .sell-card {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .sell-card h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .sell-card p.lead {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .success-banner {
+            background: #ECFDF5;
+            border: 1.5px solid #10B981;
+            color: #065F46;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: #F8FAFC;
+            color: var(--text-main);
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--brand-accent);
+            background: #FFFFFF;
+        }
+
+        .price-hint {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            min-height: 16px;
+        }
+
+        .upload-box {
+            border: 2px dashed #C084FC;
+            background: #FAF5FF;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .upload-box input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            border: 1px solid #E9D5FF;
+            font-size: 14px;
+        }
+
+        .upload-meta {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-primary);
+        }
+
+        .clear-photos-btn {
+            border: 1px solid #D8B4FE;
+            background: #FFFFFF;
+            color: var(--brand-primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        .preview-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+            justify-content: center;
+        }
+
+        .preview-thumb {
+            width: 78px;
+            height: 62px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            width: 100%;
+            padding: 15px 20px;
+            min-height: 50px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+            .brand-link {
+                font-size: 17px;
+            }
+            .sell-container {
+                margin: 16px auto 48px;
+                padding: 0 12px;
+            }
+            .sell-card {
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+            .sell-card h1 {
+                font-size: 24px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .field input,
+            .field select,
+            .field textarea,
+            .submit-btn,
+            .nav-btn {
+                font-size: 16px;
+                min-height: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/home" class="brand-link">
+            <img src="/static/logo.png" alt="DK CAR HUB" onerror="this.style.display='none';">
+            <span>DK CAR HUB</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/home" class="nav-btn">Home</a>
+            <a href="/cars" class="nav-btn">Buy Car</a>
+        </div>
+    </nav>
+
+    <main class="sell-container">
+        <div class="sell-card">
+            <h1>Sell Your Car</h1>
+            <p class="lead">Share your car details and up to 6 photos. Photos from your phone are automatically optimized for fast upload.</p>
+
+            {% if success %}
+            <div class="success-banner">
+                Sell request submitted successfully! ({{ photo_count }} photo(s) attached). Our team will review and list it shortly.
+            </div>
+            {% endif %}
+
+            <form id="sellForm" method="POST" action="/sell" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="sellerName">Your Name</label>
+                        <input type="text" id="sellerName" name="seller_name" value="{{ session.get('name', '') }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="sellerMobile">Mobile Number</label>
+                        <input type="tel" id="sellerMobile" name="seller_mobile" value="{{ session.get('mobile', '') }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="carBrand">Car Brand</label>
+                        <input type="text" id="carBrand" name="brand" placeholder="e.g., Maruti Suzuki, Hyundai" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="carModel">Car Model &amp; Variant</label>
+                        <input type="text" id="carModel" name="model" placeholder="e.g., Swift VXI, Creta SX" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="regYear">Registration Year</label>
+                        <input type="number" id="regYear" name="reg_year" placeholder="e.g., 2021" min="1995" max="2027" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="fuelType">Fuel Type</label>
+                        <select id="fuelType" name="fuel_type" required>
+                            <option value="">Select Fuel Type</option>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="CNG">CNG</option>
+                            <option value="Petrol+CNG">Petrol+CNG</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="transmissionType">Transmission</label>
+                        <select id="transmissionType" name="transmission" required>
+                            <option value="">Select Transmission</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Automatic">Automatic</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="kmDriven">KM Driven</label>
+                        <input type="text" id="kmDriven" name="km_driven" placeholder="e.g., 32000" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="ownerType">Ownership</label>
+                        <select id="ownerType" name="owner_type">
+                            <option value="1st Owner">1st Owner</option>
+                            <option value="2nd Owner">2nd Owner</option>
+                            <option value="3rd Owner">3rd Owner</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="carLocation">City / Location</label>
+                        <select id="carLocation" name="location" required>
+                            <option value="">Select City / Location</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Nizamabad">Nizamabad</option>
+                            <option value="Nanded">Nanded</option>
+                            <option value="Latur">Latur</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="askingPrice">Expected Price (₹)</label>
+                        <input type="text" id="askingPrice" name="asking_price" placeholder="e.g., 550000" required>
+                        <span class="price-hint" id="priceHint"></span>
+                    </div>
+
+                    <div class="field full">
+                        <label for="carDescription">Condition &amp; Notes</label>
+                        <textarea id="carDescription" name="description" rows="3" placeholder="Insurance validity, tyres condition, service history..."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="carPhotos">Car Photos (Up to 6)</label>
+                        <div class="upload-box">
+                            <input type="file" id="carPhotos" name="photos" accept="image/*" multiple>
+                            <div class="upload-meta">
+                                <span id="uploadStatus"></span>
+                                <button type="button" class="clear-photos-btn" id="clearPhotosBtn" onclick="clearPhotos()">Clear Photos</button>
+                            </div>
+                            <div class="preview-strip" id="photoPreviewStrip"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="sellSubmitBtn" class="submit-btn">Submit Sell Request</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const photoInput = document.getElementById('carPhotos');
+        const previewStrip = document.getElementById('photoPreviewStrip');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const clearPhotosBtn = document.getElementById('clearPhotosBtn');
+        const sellForm = document.getElementById('sellForm');
+        const submitBtn = document.getElementById('sellSubmitBtn');
+        const askingPriceInput = document.getElementById('askingPrice');
+        const priceHint = document.getElementById('priceHint');
+        const citySelect = document.getElementById('carLocation');
+
+        let preparedFiles = [];
+        let previewUrls = [];
+
+        // Pre-select city saved on /home if still blank
+        try {
+            const savedCity = localStorage.getItem('dk_selected_city');
+            if (savedCity && !citySelect.value) {
+                const match = Array.from(citySelect.options).find(o => o.value === savedCity);
+                if (match) citySelect.value = savedCity;
+            }
+        } catch (_) {}
+
+        // INR preview for Expected Price
+        askingPriceInput.addEventListener('input', () => {
+            const digits = askingPriceInput.value.replace(/[^\d]/g, '');
+            if (!digits) {
+                priceHint.textContent = '';
+                return;
+            }
+            const num = Number(digits);
+            priceHint.textContent = `Formatted: ₹${num.toLocaleString('en-IN')}`;
+        });
+
+        function revokePreviewUrls() {
+            previewUrls.forEach(url => URL.revokeObjectURL(url));
+            previewUrls = [];
+        }
+
+        function clearPhotos() {
+            revokePreviewUrls();
+            preparedFiles = [];
+            photoInput.value = '';
+            previewStrip.innerHTML = '';
+            uploadStatus.textContent = '';
+            clearPhotosBtn.style.display = 'none';
+        }
+
+        async function compressImageFile(file) {
+            if (!file.type.startsWith('image/')) return file;
+            try {
+                const bitmap = await createImageBitmap(file);
+                const maxWidth = 1600;
+                const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1;
+                const targetW = Math.round(bitmap.width * scale);
+                const targetH = Math.round(bitmap.height * scale);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+
+                const blob = await new Promise(resolve =>
+                    canvas.toBlob(resolve, 'image/jpeg', 0.82)
+                );
+                if (!blob) return file;
+
+                const baseName = file.name.replace(/\.[^/.]+$/, '') || 'car_photo';
+                return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+            } catch (e) {
+                return file;
+            }
+        }
+
+        photoInput.addEventListener('change', async (e) => {
+            const allSelected = Array.from(e.target.files || []);
+            const cappedNote = allSelected.length > 6 ? ` (capped at first 6 of ${allSelected.length})` : '';
+            const rawList = allSelected.slice(0, 6);
+
+            revokePreviewUrls();
+            previewStrip.innerHTML = '';
+            preparedFiles = [];
+
+            if (!rawList.length) {
+                uploadStatus.textContent = '';
+                clearPhotosBtn.style.display = 'none';
+                return;
+            }
+
+            uploadStatus.textContent = `Optimizing ${rawList.length} photo(s) for mobile upload...`;
+            clearPhotosBtn.style.display = 'none';
+            submitBtn.disabled = true;
+
+            for (const f of rawList) {
+                const optimized = await compressImageFile(f);
+                preparedFiles.push(optimized);
+
+                const url = URL.createObjectURL(optimized);
+                previewUrls.push(url);
+
+                const img = document.createElement('img');
+                img.className = 'preview-thumb';
+                img.src = url;
+                previewStrip.appendChild(img);
+            }
+
+            try {
+                const dt = new DataTransfer();
+                preparedFiles.forEach(file => dt.items.add(file));
+                photoInput.files = dt.files;
+            } catch (_) {
+                // Fallback handled on form submit if DataTransfer assignment is restricted
+            }
+
+            uploadStatus.textContent = `${preparedFiles.length} photo(s) ready to upload${cappedNote}.`;
+            clearPhotosBtn.style.display = 'inline-block';
+            submitBtn.disabled = false;
+        });
+
+        sellForm.addEventListener('submit', async (e) => {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading Car Details...';
+
+            if (!preparedFiles.length) return;
+
+            const hasFilesInInput = photoInput.files && photoInput.files.length === preparedFiles.length;
+            if (hasFilesInInput) return;
+
+            e.preventDefault();
+            const formData = new FormData(sellForm);
+            formData.delete('photos');
+            preparedFiles.forEach(file => formData.append('photos', file, file.name));
+
+            try {
+                const res = await fetch(sellForm.action, {
+                    method: 'POST',
+                    body: formData
+                });
+                const html = await res.text();
+                document.open();
+                document.write(html);
+                document.close();
+            } catch (_) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Sell Request';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK CAR HUB — Buy &amp; Sell Verified Used Cars</title>
+
+    <!-- PWA & APP ICONS -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <meta name="theme-color" content="#2E1065">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #4F1D7A;       /* Spinny-inspired deep plum */
+            --brand-accent: #7C3AED;        /* Vibrant purple accent */
+            --brand-dark: #2E054E;
+            --brand-soft: #F3E8FF;
+            --sell-accent: #059669;
+            --sell-soft: #ECFDF5;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --bg-page: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #FFFFFF;
+            padding: 14px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            height: 54px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-fallback {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .logo-fallback-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--brand-primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LOCATION SELECTOR BAR */
+        .location-picker {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #F8FAFC;
+            border: 1.5px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 999px;
+            min-height: 44px;
+            min-width: 0;
+            transition: all 0.2s ease;
+        }
+
+        .location-picker:hover,
+        .location-picker:focus-within {
+            border-color: var(--brand-accent);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .location-icon {
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .location-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .location-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            display: block;
+            line-height: 1;
+        }
+
+        .location-select {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+            padding-right: 4px;
+            max-width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .auth-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .inbox-btn {
+            text-decoration: none;
+            background: #FAF5FF;
+            color: var(--brand-primary);
+            border: 1.5px solid #DDD6FE;
+            padding: 9px 14px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .inbox-btn:hover {
+            background: var(--brand-soft);
+            border-color: var(--brand-accent);
+        }
+
+        .notif-badge {
+            background: #DC2626;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .notif-badge.has-unread { display: inline-flex; }
+
+        /* PROFILE PILL */
+        .profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            padding: 6px 16px 6px 8px;
+            min-height: 44px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .profile-pill:hover {
+            border-color: var(--brand-accent);
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+        }
+
+        .profile-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .admin-btn {
+            text-decoration: none;
+            color: #FFFFFF;
+            background: var(--brand-primary);
+            padding: 10px 16px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .admin-btn:hover {
+            background: var(--brand-dark);
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: var(--brand-primary);
+            background: var(--brand-soft);
+            border: 1px solid rgba(79, 29, 122, 0.15);
+            padding: 10px 18px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(46, 5, 78, 0.92) 0%, rgba(27, 20, 100, 0.90) 100%),
+                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 84px 24px 96px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: #E9D5FF;
+            text-decoration: underline;
+            text-decoration-color: #A855F7;
+            text-underline-offset: 6px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            margin: 0 auto 44px;
+            line-height: 1.6;
+        }
+
+        /* BUY & SELL ACTION CARDS */
+        .actions {
+            max-width: 780px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .action-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 28px;
+            min-height: 92px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        .action-card.buy:hover { border-color: var(--brand-accent); }
+        .action-card.sell:hover { border-color: var(--sell-accent); }
+
+        .action-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .action-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .buy .action-icon { background: var(--brand-soft); color: var(--brand-primary); }
+        .sell .action-icon { background: var(--sell-soft); color: var(--sell-accent); }
+
+        .action-title { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+        .action-desc { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+        .action-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .buy .action-arrow { background: var(--brand-primary); color: #FFFFFF; }
+        .sell .action-arrow { background: var(--sell-accent); color: #FFFFFF; }
+        .action-card:hover .action-arrow { transform: translateX(4px); }
+
+        /* BRANDS SECTION */
+        .brands {
+            padding: 72px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header { text-align: center; margin-bottom: 36px; }
+        .section-header h2 { font-size: 32px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin-bottom: 8px; }
+        .section-header p { color: var(--text-muted); font-size: 15px; }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 16px;
+        }
+
+        .brand-card {
+            background: #FFFFFF;
+            padding: 20px 16px;
+            min-height: 136px;
+            text-align: center;
+            border-radius: 18px;
+            border: 1.5px solid var(--border-color);
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-accent);
+            color: var(--brand-primary);
+            box-shadow: 0 12px 24px -8px rgba(79, 29, 122, 0.14);
+        }
+
+        .brand-logo-wrap {
+            width: 72px;
+            height: 54px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .brand-card:hover .brand-logo-wrap { transform: scale(1.06); }
+        .brand-logo-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+
+        .brand-logo-fallback {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            font-size: 15px;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+
+        /* BENEFITS SECTION */
+        .benefits { background: #FFFFFF; padding: 72px 24px; border-top: 1px solid var(--border-color); }
+        .benefit-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+
+        .benefit {
+            background: #F8FAFC;
+            padding: 28px 24px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .benefit:hover { transform: translateY(-3px); }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .benefit h3 { color: var(--text-main); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .benefit p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+        /* FOOTER */
+        .footer { background: #1A0530; color: #FFFFFF; text-align: center; padding: 48px 24px; }
+        .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+        .footer-tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+        .footer-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+        .footer-meta a { color: #E9D5FF; text-decoration: none; font-weight: 600; }
+
+        /* PROFILE MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 300;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            width: 100%;
+            max-width: 540px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal-head h3 { font-size: 20px; font-weight: 800; }
+        .modal-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+        .modal-close {
+            border: none;
+            background: #F1F5F9;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+        .field input,
+        .field textarea {
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .field input[readonly] { background: #F8FAFC; color: var(--text-muted); }
+        .field input:focus, .field textarea:focus { border-color: var(--brand-primary); }
+        .field textarea { min-height: 76px; resize: vertical; }
+
+        .modal-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
+
+        .btn-cancel {
+            border: 1.5px solid var(--border-color);
+            background: #FFFFFF;
+            color: var(--text-main);
+            padding: 10px 16px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            border: none;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+            display: none;
+            z-index: 400;
+        }
+
+        /* MOBILE-FIRST OPTIMIZATION FOR PHONE USERS */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 14px;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-areas:
+                    "logo     profile"
+                    "location logout";
+                align-items: center;
+                gap: 10px 12px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: contents;
+            }
+
+            .logo-link {
+                grid-area: logo;
+                justify-self: start;
+            }
+
+            .logo {
+                height: 36px;
+            }
+
+            .profile-pill {
+                grid-area: profile;
+                justify-self: end;
+                padding: 4px;
+                min-width: 40px;
+                min-height: 40px;
+                justify-content: center;
+                gap: 0;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .profile-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+
+            .location-picker {
+                grid-area: location;
+                justify-self: start;
+                padding: 5px 10px;
+                gap: 6px;
+                min-height: 38px;
+                max-width: 100%;
+            }
+
+            .location-icon svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .location-label {
+                font-size: 9px;
+            }
+
+            .location-select {
+                font-size: 13px;
+            }
+
+            .auth-actions {
+                grid-area: logout;
+                justify-self: end;
+                gap: 6px;
+            }
+
+            .inbox-btn,
+            .logout-btn,
+            .admin-btn {
+                font-size: 12px;
+                padding: 7px 10px;
+                min-height: 38px;
+                border-radius: 10px;
+            }
+
+            .hero { padding: 44px 16px 52px; }
+            .hero h1 { font-size: 28px; line-height: 1.2; }
+            .hero p { font-size: 14px; margin-bottom: 26px; }
+            .actions { grid-template-columns: 1fr; gap: 14px; }
+            .action-card { padding: 20px 18px; min-height: 82px; border-radius: 18px; }
+            .action-title { font-size: 19px; }
+            .brands { padding: 44px 16px; }
+            .section-header h2 { font-size: 24px; }
+            .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .brand-card { padding: 16px 12px; min-height: 120px; font-size: 14px; gap: 8px; }
+            .brand-logo-wrap { width: 64px; height: 48px; }
+            .benefits { padding: 44px 16px; }
+            .benefit-grid { grid-template-columns: 1fr; gap: 14px; }
+            .benefit { padding: 20px 18px; }
+            .footer { padding: 36px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/home" class="logo-link">
+                <img
+                    src="/static/logo.png"
+                    alt="DK CAR HUB"
+                    class="logo"
+                    onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                >
+                <div id="logoFallback" class="logo-fallback">
+                    <span class="logo-fallback-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    </span>
+                    DK CAR HUB
+                </div>
+            </a>
+
+            <!-- LOCATION BAR (Populated dynamically via AVAILABLE_CITIES) -->
+            <div class="location-picker">
+                <span class="location-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <div>
+                    <span class="location-label">Select City</span>
+                    <select id="citySelector" class="location-select" aria-label="Select Location"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            {% if user_mobile %}
+            <button type="button" class="profile-pill" onclick="openProfileModal()" title="Edit your profile details">
+                <span class="profile-avatar">{{ (user_name or 'U')[:1]|upper }}</span>
+                <span class="profile-name">{{ user_name or 'User' }}</span>
+            </button>
+            {% endif %}
+
+            <div class="auth-actions">
+                <a href="/notifications" class="inbox-btn" aria-label="Notification Inbox">
+                    <span>&#128276;</span>
+                    <span>Inbox</span>
+                    <span class="notif-badge" id="homeNotifBadge">0</span>
+                </a>
+
+                {% if is_admin %}
+                <a href="/admin" class="admin-btn">Admin Panel</a>
+                {% endif %}
+
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-pill">Your Trusted Car Partner</div>
+
+        <h1>Find Your Perfect Car in <span id="heroCityText">All Cities</span></h1>
+        <p>Browse quality-checked pre-owned vehicles or sell your car for the best market value with instant support.</p>
+
+        <!-- 2 PRIMARY OPTIONS: BUY & SELL -->
+        <div class="actions">
+            <a href="/cars" id="buyActionLink" class="action-card buy">
+                <div class="action-left">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    </div>
+                    <div>
+                        <div class="action-title">Buy a Car</div>
+                        <div class="action-desc">Explore verified cars with EMI options</div>
+                    </div>
+                </div>
+                <div class="action-arrow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </a>
+
+            <a href="/sell" class="action-card sell">
+                <div class="action-left">
+                    <div class="action-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div>
+                        <div class="action-title">Sell Your Car</div>
+                        <div class="action-desc">Get best price &amp; quick valuation</div>
+                    </div>
+                </div>
+                <div class="action-arrow">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- POPULAR BRANDS -->
+    <section class="brands">
+        <div class="section-header">
+            <h2>Explore by Popular Brands</h2>
+            <p>Select a brand to view available cars in your chosen city</p>
+        </div>
+
+        <div class="brand-grid">
+            <a href="/cars?brand=Maruti+Suzuki" class="brand-card" data-brand="Maruti Suzuki">
+                <span class="brand-logo-wrap">
+                    <img src="https://1000logos.net/wp-content/uploads/2022/08/Maruti-Suzuki-Logo-2011.png" alt="Maruti Suzuki logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">MS</span>
+                </span>
+                <span>Maruti Suzuki</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Hyundai" class="brand-card" data-brand="Hyundai">
+                <span class="brand-logo-wrap">
+                    <img src="https://static.vecteezy.com/system/resources/previews/020/500/331/non_2x/hyundai-logo-brand-symbol-with-name-blue-design-south-korean-car-automobile-illustration-free-vector.jpg" alt="Hyundai logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">H</span>
+                </span>
+                <span>Hyundai</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Honda" class="brand-card" data-brand="Honda">
+                <span class="brand-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg" alt="Honda logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">H</span>
+                </span>
+                <span>Honda</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Tata" class="brand-card" data-brand="Tata">
+                <span class="brand-logo-wrap">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/1280px-Tata_logo.svg.png" alt="Tata logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">T</span>
+                </span>
+                <span>Tata</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Mahindra" class="brand-card" data-brand="Mahindra">
+                <span class="brand-logo-wrap">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mahindra_Auto.png" alt="Mahindra logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">M</span>
+                </span>
+                <span>Mahindra</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Toyota" class="brand-card" data-brand="Toyota">
+                <span class="brand-logo-wrap">
+                    <img src="https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg" alt="Toyota logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">T</span>
+                </span>
+                <span>Toyota</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=BMW" class="brand-card" data-brand="BMW">
+                <span class="brand-logo-wrap">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png" alt="BMW logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">BMW</span>
+                </span>
+                <span>BMW</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+
+            <a href="/cars?brand=Audi" class="brand-card" data-brand="Audi">
+                <span class="brand-logo-wrap">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Audi_logo_detail.svg/3840px-Audi_logo_detail.svg.png" alt="Audi logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback">AUDI</span>
+                </span>
+                <span>Audi</span>
+                <span class="brand-tag">View Cars &rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+        <div class="section-header">
+            <h2>Why Choose DK CAR HUB?</h2>
+            <p>Transparent process built for peace of mind</p>
+        </div>
+
+        <div class="benefit-grid">
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3>Verified Vehicles</h3>
+                <p>Every vehicle undergoes a thorough review before being listed on our platform.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <h3>Best Market Pricing</h3>
+                <p>Honest, transparent deals with zero hidden surprises for both buyers and sellers.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <h3>Instant Direct Support</h3>
+                <p>Call or WhatsApp the DK CAR HUB team directly for test drives and inquiries.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h3>Trusted Partner</h3>
+                <p>End-to-end assistance with RC transfer, documentation, and easy EMI financing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">DK CAR HUB</div>
+        <div class="footer-tagline">Your Trusted Car Partner</div>
+        <div class="footer-meta">
+            <span>Telangana &amp; Maharashtra, India</span>
+            <span>&bull;</span>
+            <span>Need help Call <a href="tel:7989957721">7989957721</a></span>
+        </div>
+    </footer>
+
+    <!-- USER PROFILE MODAL (Personal details optional) -->
+    <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <h3>My Profile</h3>
+                    <p>Login Name &amp; Mobile are linked to your account. All additional personal details below are optional.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="pfName">Full Name</label>
+                        <input type="text" id="pfName" name="name" value="{{ user_name or '' }}" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="pfMobile">Mobile Number</label>
+                        <input type="text" id="pfMobile" name="mobile" value="{{ user_mobile or '' }}" autocomplete="tel" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="pfEmail">Email (Optional)</label>
+                        <input type="email" id="pfEmail" name="email" autocomplete="email" placeholder="name@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="pfCity">City (Optional)</label>
+                        <input type="text" id="pfCity" name="city" autocomplete="address-level2" placeholder="e.g. Hyderabad, Nanded">
+                    </div>
+                    <div class="field">
+                        <label for="pfBudget">Preferred Budget (Optional)</label>
+                        <input type="text" id="pfBudget" name="preferred_budget" placeholder="e.g. ₹5L - ₹8L">
+                    </div>
+                    <div class="field">
+                        <label for="pfAddress">Address (Optional)</label>
+                        <input type="text" id="pfAddress" name="address" autocomplete="street-address" placeholder="Street / Area / Landmark">
+                    </div>
+                    <div class="field full">
+                        <label for="pfNotes">Personal Notes / Car Preferences (Optional)</label>
+                        <textarea id="pfNotes" name="notes" placeholder="Any preferences, ownership expectations, etc."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProfileModal()">Cancel</button>
+                    <button type="submit" class="btn-save" id="saveProfileBtn">Save Details</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toastBox"></div>
+
+    <!-- SCALABLE LOCATION SYNC SCRIPT -->
+    <script>
+        const AVAILABLE_CITIES = [
+            "Hyderabad",
+            "Nizamabad",
+            "Latur",
+            "Nanded"
+        ];
+        const CITY_STORAGE_KEY = 'dk_selected_city';
+
+        const citySelector = document.getElementById('citySelector');
+        const heroCityText = document.getElementById('heroCityText');
+        const buyActionLink = document.getElementById('buyActionLink');
+        const brandCards = document.querySelectorAll('.brand-card');
+
+        function populateCityDropdown() {
+            const allOption = document.createElement('option');
+            allOption.value = 'All Locations';
+            allOption.textContent = 'All Cities';
+            citySelector.appendChild(allOption);
+
+            AVAILABLE_CITIES.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                citySelector.appendChild(option);
+            });
+        }
+
+        function updateLocation(city) {
+            const validCity = AVAILABLE_CITIES.includes(city) ? city : 'All Locations';
+            heroCityText.textContent = validCity === 'All Locations' ? 'All Cities' : validCity;
+
+            if (validCity === 'All Locations') {
+                buyActionLink.href = '/cars';
+            } else {
+                buyActionLink.href = `/cars?city=${encodeURIComponent(validCity)}`;
+            }
+
+            brandCards.forEach(card => {
+                const brand = card.getAttribute('data-brand');
+                if (validCity === 'All Locations') {
+                    card.href = `/cars?brand=${encodeURIComponent(brand)}`;
+                } else {
+                    card.href = `/cars?brand=${encodeURIComponent(brand)}&city=${encodeURIComponent(validCity)}`;
+                }
+            });
+
+            try {
+                localStorage.setItem(CITY_STORAGE_KEY, validCity);
+            } catch (_) {}
+        }
+
+        populateCityDropdown();
+        let initialCity = 'All Locations';
+        try {
+            const saved = localStorage.getItem(CITY_STORAGE_KEY);
+            if (saved && (saved === 'All Locations' || AVAILABLE_CITIES.includes(saved))) {
+                initialCity = saved;
+            }
+        } catch (_) {}
+        citySelector.value = initialCity;
+        updateLocation(initialCity);
+
+        citySelector.addEventListener('change', (e) => {
+            updateLocation(e.target.value);
+        });
+
+        async function refreshHomeNotifBadge() {
+            const badge = document.getElementById('homeNotifBadge');
+            if (!badge) return;
+            try {
+                const res = await fetch('/api/notifications/unread-count', { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const count = Number(data.unread_count || 0);
+                badge.textContent = count > 99 ? '99+' : String(count);
+                badge.classList.toggle('has-unread', count > 0);
+            } catch (_) {}
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2800);
+        }
+
+        async function openProfileModal() {
+            document.getElementById('profileModal').classList.add('open');
+            try {
+                const res = await fetch('/api/profile');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.profile) {
+                        document.getElementById('pfName').value = data.profile.name || '';
+                        document.getElementById('pfMobile').value = data.profile.mobile || '';
+                        document.getElementById('pfEmail').value = data.profile.email || '';
+                        document.getElementById('pfCity').value = data.profile.city || '';
+                        document.getElementById('pfBudget').value = data.profile.preferred_budget || '';
+                        document.getElementById('pfAddress').value = data.profile.address || '';
+                        document.getElementById('pfNotes').value = data.profile.notes || '';
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('open');
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveProfileBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            const payload = {
+                name: document.getElementById('pfName').value.trim(),
+                email: document.getElementById('pfEmail').value.trim(),
+                city: document.getElementById('pfCity').value.trim(),
+                preferred_budget: document.getElementById('pfBudget').value.trim(),
+                address: document.getElementById('pfAddress').value.trim(),
+                notes: document.getElementById('pfNotes').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'ok') {
+                    closeProfileModal();
+                    showToast('Details saved');
+                    setTimeout(() => window.location.reload(), 450);
+                } else {
+                    showToast(data.error || 'Could not save details');
+                }
+            } catch (_) {
+                showToast('Network error while saving details');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Details';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProfileModal();
+        });
+
+        refreshHomeNotifBadge();
+        setInterval(refreshHomeNotifBadge, 30000);
+    </script>
+
+    <!-- PWA SERVICE WORKER REGISTRATION -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js", { scope: "/" })
+                    .catch((err) => console.error("SW registration failed:", err));
+            });
+        }
+    </script>
+
+</body>
+
+</html>

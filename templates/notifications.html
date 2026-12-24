@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications | DK CAR HUB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #F8FAFC; }
+
+    .bg-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      z-index: 1;
+    }
+
+    .bg-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #F8FAFC;
+      padding: 84px 20px 24px;
+      color: #475569;
+      font-size: 14px;
+    }
+    .bg-fallback a { color: #4F1D7A; font-weight: 700; text-decoration: none; margin-right: 14px; }
+
+    .notif-backdrop {
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-fallback">
+    <a href="/home">Home</a>
+    <a href="/cars">Buy Car</a>
+    <a href="/sell">Sell Car</a>
+  </div>
+
+  <iframe id="bgFrame" class="bg-frame" src="/home" title="DK CAR HUB Home"></iframe>
+
+  {% include "partials/notification_box.html" %}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      openNotifBox();
+      const frame = document.getElementById('bgFrame');
+      if (frame) {
+        frame.addEventListener('error', () => { frame.style.display = 'none'; });
+      }
+    });
+  </script>
+</body>
+</html>
