@@ -77,18 +77,8 @@
             box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         }
 
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
+        .nav-left { display: flex; align-items: center; gap: 20px; }
+        .logo { height: 50px; width: auto; object-fit: contain; display: block; }
 
         .logo-fallback {
             display: none;
@@ -135,11 +125,7 @@
             cursor: pointer;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
 
         .nav-btn {
             text-decoration: none;
@@ -160,11 +146,7 @@
         .nav-btn.home:hover { background: var(--brand-primary); color: #FFFFFF; }
         .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
 
-        .mobile-top-actions {
-            display: none;
-            align-items: center;
-            gap: 8px;
-        }
+        .mobile-top-actions { display: none; align-items: center; gap: 8px; }
 
         .mobile-icon-btn {
             width: 38px;
@@ -182,7 +164,6 @@
         }
 
         .mobile-icon-btn:active { transform: scale(0.92); }
-
         .mobile-bottom-nav { display: none; }
 
         .buy-hero {
@@ -205,12 +186,7 @@
             margin-bottom: 14px;
         }
 
-        .buy-hero h1 {
-            font-size: 40px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 10px;
-        }
+        .buy-hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
 
         .buy-hero p {
             font-size: 15px;
@@ -236,13 +212,7 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .search-wrapper {
-            max-width: 1120px;
-            margin: -28px auto 0;
-            padding: 0 24px;
-            position: relative;
-            z-index: 15;
-        }
+        .search-wrapper { max-width: 1120px; margin: -28px auto 0; padding: 0 24px; position: relative; z-index: 15; }
 
         .search-toolbar {
             background: #FFFFFF;
@@ -255,13 +225,7 @@
             gap: 10px;
         }
 
-        .search-input-wrap {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
+        .search-input-wrap { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
 
         .search-input {
             width: 100%;
@@ -305,10 +269,7 @@
             white-space: nowrap;
         }
 
-        .filter-toggle-btn[aria-expanded="true"] {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
+        .filter-toggle-btn[aria-expanded="true"] { background: var(--brand-primary); color: #FFFFFF; }
 
         .filter-count-badge {
             background: var(--brand-accent);
@@ -347,8 +308,7 @@
             margin-bottom: 5px;
         }
 
-        .filter-select,
-        .filter-text-input {
+        .filter-select, .filter-text-input {
             width: 100%;
             padding: 9px 12px;
             min-height: 40px;
@@ -361,18 +321,8 @@
             outline: none;
         }
 
-        .filter-select:focus,
-        .filter-text-input:focus {
-            border-color: var(--brand-accent);
-            background: #FFFFFF;
-        }
-
-        .drawer-actions {
-            grid-column: 1 / -1;
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-        }
+        .filter-select:focus, .filter-text-input:focus { border-color: var(--brand-accent); background: #FFFFFF; }
+        .drawer-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
 
         .reset-btn {
             padding: 8px 14px;
@@ -385,16 +335,9 @@
             cursor: pointer;
         }
 
-        .reset-btn:hover {
-            border-color: var(--brand-primary);
-            color: var(--brand-primary);
-        }
+        .reset-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
 
-        .section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 44px 24px 12px;
-        }
+        .section { max-width: 1200px; margin: 0 auto; padding: 44px 24px 12px; }
 
         .section-top {
             display: flex;
@@ -409,11 +352,7 @@
         .section-top p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
         .view-all-link { color: var(--brand-primary); font-weight: 700; font-size: 14px; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
 
-        .quick-pills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-            gap: 14px;
-        }
+        .quick-pills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
 
         .type-card {
             background: #FFFFFF;
@@ -548,6 +487,7 @@
         .feat-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
         .feat-title { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
         .feat-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+
         .feat-desc {
             font-size: 12.5px;
             color: var(--text-muted);
@@ -584,20 +524,8 @@
         }
 
         .emi-slider-row { display: flex; flex-direction: column; gap: 5px; }
-
-        .emi-slider-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .emi-slider-head label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-            letter-spacing: 0.01em;
-        }
+        .emi-slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .emi-slider-head label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.01em; }
 
         .emi-val-box {
             display: inline-flex;
@@ -666,25 +594,15 @@
             color: var(--text-muted);
         }
 
-        .emi-output-bar strong {
-            color: #059669;
-            font-size: 15.5px;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-        }
+        .emi-output-bar strong { color: #059669; font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-        .feat-contact-row {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-top: auto;
-        }
+        .feat-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 
         .btn-compact {
             text-decoration: none;
-            padding: 7px 13px;
-            min-height: 34px;
-            border-radius: 999px;
+            padding: 8px 12px;
+            min-height: 36px;
+            border-radius: 10px;
             font-size: 12.5px;
             font-weight: 700;
             display: inline-flex;
@@ -693,8 +611,10 @@
             gap: 5px;
         }
 
-        .btn-call-pill { background: var(--brand-soft); color: var(--brand-primary); }
-        .btn-wa-pill { background: #DCFCE7; color: #15803D; }
+        .btn-call-pill { background: var(--brand-primary); color: #FFFFFF; }
+        .btn-wa-pill { background: var(--whatsapp-green); color: #FFFFFF; }
+        .btn-call-soft { background: var(--brand-soft); color: var(--brand-primary); border-radius: 999px; }
+        .btn-wa-soft { background: #DCFCE7; color: #15803D; border-radius: 999px; }
 
         .empty-state {
             grid-column: 1 / -1;
@@ -741,17 +661,7 @@
         }
 
         .zoom-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
-
-        .zoom-stage {
-            position: relative;
-            width: 100%;
-            max-width: 1100px;
-            height: 76vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
+        .zoom-stage { position: relative; width: 100%; max-width: 1100px; height: 76vh; display: flex; align-items: center; justify-content: center; }
         .zoom-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
 
         .zoom-nav-btn {
@@ -955,12 +865,7 @@
     <nav class="navbar">
         <div class="nav-left">
             <a href="/home" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--brand-primary);font-weight:800;font-size:20px;">
-                <img
-                    src="/static/logo.png"
-                    alt="DK CAR HUB"
-                    class="logo"
-                    onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-                >
+                <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
                 <span id="logoFallback" class="logo-fallback">
                     <span class="logo-fallback-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
@@ -1026,24 +931,12 @@
     <div class="search-wrapper">
         <form class="search-toolbar" id="buySearchForm" onsubmit="event.preventDefault(); applyBuyFilters();">
             <div class="search-input-wrap">
-                <span aria-hidden="true">🔍</span>
-                <input
-                    type="search"
-                    id="buySearchInput"
-                    class="search-input"
-                    placeholder="Search location, car, brand, fuel type, or price..."
-                    aria-label="Search cars by location, car, brand, fuel type, or price"
-                >
+                <span aria-hidden="true">&#128269;</span>
+                <input type="search" id="buySearchInput" class="search-input" placeholder="Search location, car, brand, fuel type, or price..." aria-label="Search cars by location, car, brand, fuel type, or price">
             </div>
             <button type="submit" class="search-btn">Search</button>
-            <button
-                type="button"
-                id="buyFilterToggleBtn"
-                class="filter-toggle-btn"
-                aria-expanded="false"
-                aria-controls="buyFiltersDrawer"
-            >
-                <span aria-hidden="true">⚙️</span>
+            <button type="button" id="buyFilterToggleBtn" class="filter-toggle-btn" aria-expanded="false" aria-controls="buyFiltersDrawer">
+                <span aria-hidden="true">&#9881;</span>
                 <span>Filters</span>
                 <span id="buyFilterCountBadge" class="filter-count-badge">0</span>
             </button>
@@ -1164,22 +1057,11 @@
                 data-price="{{ car[13] }}"
                 data-status="{{ car[15] }}"
             >
-                <div
-                    class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
-                    data-photos="{{ (card_pics | tojson) | forceescape }}"
-                    data-idx="0"
-                    onclick="openBuyPhotoZoom(this)"
-                >
+                <div class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos="{{ (card_pics | tojson) | forceescape }}" data-idx="0" onclick="openBuyPhotoZoom(this)">
                     <span class="verified-badge">DK Assured</span>
-                    {% if car[15] == 'Sold' %}
-                    <span class="sold-ribbon">SOLD OUT</span>
-                    {% endif %}
+                    {% if car[15] == 'Sold' %}<span class="sold-ribbon">SOLD OUT</span>{% endif %}
                     {% if card_pics|length > 0 %}
-                    <img
-                        src="{{ photo_url(card_pics[0]) }}"
-                        alt="{{ car[4] }} {{ car[5] }}"
-                        onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
-                    >
+                    <img src="{{ photo_url(card_pics[0]) }}" alt="{{ car[4] }} {{ car[5] }}" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';">
                     <div class="no-photo-label" style="display:none;">Photo unavailable</div>
                     {% if card_pics|length > 1 %}
                     <button type="button" class="feat-arrow prev" onclick="event.stopPropagation(); stepFeaturedPhoto(this.parentElement, -1)">&#8249;</button>
@@ -1192,11 +1074,7 @@
                 </div>
 
                 <div class="feat-body">
-                    <a
-                        href="/cars"
-                        class="feat-link-area"
-                        onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})"
-                    >
+                    <a href="/cars" class="feat-link-area" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">
                         <div class="feat-title">{{ car[4] }} {{ car[5] }} ({{ car[6] }})</div>
                         <div class="feat-meta">{{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[10] }} &bull; {{ car[11] }}</div>
                         <div class="feat-desc">{{ car[12] or 'Verified vehicle inspected by DK Car Hub.' }}</div>
@@ -1243,8 +1121,8 @@
 
                     {% if car[15] != 'Sold' %}
                     <div class="feat-contact-row">
-                        <a href="tel:7013953342" class="btn-compact btn-call-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">📞 Call</a>
-                        <a href="https://wa.me/917013953342?text={{ wa_msg | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">💬 WhatsApp</a>
+                        <a href="tel:7013953342" class="btn-compact btn-call-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">Call</a>
+                        <a href="https://wa.me/917013953342?text={{ wa_msg | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">WhatsApp</a>
                     </div>
                     {% endif %}
                 </div>
@@ -1279,8 +1157,8 @@
                     <div style="font-size:16px;font-weight:800;">7013953342</div>
                 </div>
                 <div style="display:flex;gap:6px;">
-                    <a href="tel:7013953342" class="btn-compact btn-call-pill">Call</a>
-                    <a href="https://wa.me/917013953342?text={{ 'Hi DK Car Hub, I want to buy a verified car.' | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill">WhatsApp</a>
+                    <a href="tel:7013953342" class="btn-compact btn-call-soft">Call</a>
+                    <a href="https://wa.me/917013953342?text={{ 'Hi DK Car Hub, I want to buy a verified car.' | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-soft">WhatsApp</a>
                 </div>
             </div>
             <div class="contact-desk-card">
@@ -1288,7 +1166,7 @@
                     <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY SUPPORT</div>
                     <div style="font-size:16px;font-weight:800;">7989957721</div>
                 </div>
-                <a href="tel:7989957721" class="btn-compact btn-call-pill">Call</a>
+                <a href="tel:7989957721" class="btn-compact btn-call-soft">Call</a>
             </div>
         </div>
     </div>
@@ -1366,20 +1244,10 @@
             const hideNav = () => bottomNav.classList.add('nav-hidden');
 
             window.addEventListener('scroll', () => {
-                if (window.innerWidth > 768) {
-                    showNav();
-                    return;
-                }
+                if (window.innerWidth > 768) { showNav(); return; }
                 const currentY = window.scrollY;
-                const scrollingDown = currentY > lastScrollY + 2;
-                const scrollingUp = currentY < lastScrollY - 2;
-
-                if (scrollingDown && currentY > 80) {
-                    hideNav();
-                } else if (scrollingUp || currentY <= 40) {
-                    showNav();
-                }
-
+                if (currentY > lastScrollY + 2 && currentY > 80) hideNav();
+                else if (currentY < lastScrollY - 2 || currentY <= 40) showNav();
                 lastScrollY = currentY;
                 clearTimeout(stopTimer);
                 stopTimer = setTimeout(showNav, 250);
@@ -1394,15 +1262,8 @@
             document.body.style.overflow = (zoomOpen || contactOpen || edOpen || phOpen) ? 'hidden' : '';
         }
 
-        function openBuyContactModal() {
-            document.getElementById('buyContactModal').classList.add('open');
-            syncBodyOverflow();
-        }
-
-        function closeBuyContactModal() {
-            document.getElementById('buyContactModal').classList.remove('open');
-            syncBodyOverflow();
-        }
+        function openBuyContactModal() { document.getElementById('buyContactModal').classList.add('open'); syncBodyOverflow(); }
+        function closeBuyContactModal() { document.getElementById('buyContactModal').classList.remove('open'); syncBodyOverflow(); }
 
         const buyCitySelect = document.getElementById('buyCitySelect');
         const buyHeroCity = document.getElementById('buyHeroCity');
@@ -1514,8 +1375,7 @@
 
         featCards.forEach(card => {
             const price = parseNumericPrice(card.dataset.price);
-            const box = card.querySelector('.feat-emi-panel');
-            const loanSlider = box?.querySelector('.feat-loan');
+            const loanSlider = card.querySelector('.feat-emi-panel .feat-loan');
             if (loanSlider) {
                 const maxLoan = price > 0 ? price : 3000000;
                 const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
@@ -1529,15 +1389,8 @@
 
         function trackBuyerInquiry(carTitle, location, carId) {
             const payload = JSON.stringify({ car: carTitle, location: location || "", car_id: carId || null });
-            if (navigator.sendBeacon) {
-                navigator.sendBeacon('/track-buyer', new Blob([payload], { type: 'application/json' }));
-            }
-            fetch('/track-buyer', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                keepalive: true,
-                body: payload
-            }).catch(() => {});
+            if (navigator.sendBeacon) navigator.sendBeacon('/track-buyer', new Blob([payload], { type: 'application/json' }));
+            fetch('/track-buyer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: payload }).catch(() => {});
         }
 
         function syncCityLinks(city) {
@@ -1545,7 +1398,6 @@
             const cityParam = city ? `?city=${encodeURIComponent(city)}` : '';
             heroBrowseBtn.href = `/cars${cityParam}`;
             navAllCarsBtn.href = `/cars${cityParam}`;
-
             dynamicLinks.forEach(link => {
                 const base = link.getAttribute('data-base');
                 if (!base) return;
@@ -1555,14 +1407,7 @@
         }
 
         function updateBuyFilterBadge() {
-            const activeCount = [
-                buyFilterLocation.value,
-                buyFilterCar.value.trim(),
-                buyFilterBrand.value,
-                buyFilterFuel.value,
-                buyFilterPrice.value,
-                buyFilterStatus.value
-            ].filter(Boolean).length;
+            const activeCount = [buyFilterLocation.value, buyFilterCar.value.trim(), buyFilterBrand.value, buyFilterFuel.value, buyFilterPrice.value, buyFilterStatus.value].filter(Boolean).length;
             buyFilterCountBadge.textContent = activeCount;
             buyFilterCountBadge.classList.toggle('visible', activeCount > 0);
         }
@@ -1575,7 +1420,6 @@
             const fuel = buyFilterFuel.value.toLowerCase().trim();
             const maxPrice = parseFloat(buyFilterPrice.value) || Infinity;
             const statusFilter = buyFilterStatus.value;
-
             updateBuyFilterBadge();
 
             let visible = 0;
@@ -1590,21 +1434,9 @@
                 const cFuel = (card.dataset.fuel || '').toLowerCase();
                 const cStatus = card.dataset.status || 'Published';
                 const cPrice = parseNumericPrice(card.dataset.price);
-
                 const blob = `${cCity} ${cBrand} ${cModel} ${cYear} ${cTrans} ${cOwner} ${cDesc} ${cFuel} ${cStatus} ${cPrice}`;
-                const matchStatus =
-                    !statusFilter ||
-                    (statusFilter === 'Sold' ? cStatus === 'Sold' : cStatus !== 'Sold');
-
-                const ok =
-                    matchStatus &&
-                    (!q || blob.includes(q)) &&
-                    (!loc || cCity === loc) &&
-                    (!car || cModel.includes(car) || `${cBrand} ${cModel}`.includes(car)) &&
-                    (!brand || cBrand.includes(brand) || brand.includes(cBrand)) &&
-                    (!fuel || cFuel === fuel) &&
-                    (maxPrice === Infinity || (cPrice > 0 && cPrice <= maxPrice));
-
+                const matchStatus = !statusFilter || (statusFilter === 'Sold' ? cStatus === 'Sold' : cStatus !== 'Sold');
+                const ok = matchStatus && (!q || blob.includes(q)) && (!loc || cCity === loc) && (!car || cModel.includes(car) || `${cBrand} ${cModel}`.includes(car)) && (!brand || cBrand.includes(brand) || brand.includes(cBrand)) && (!fuel || cFuel === fuel) && (maxPrice === Infinity || (cPrice > 0 && cPrice <= maxPrice));
                 card.style.display = ok ? 'flex' : 'none';
                 if (ok) visible++;
             });
@@ -1613,16 +1445,8 @@
         }
 
         function resetAllBuyFilters() {
-            buySearchInput.value = '';
-            buyFilterLocation.value = '';
-            buyFilterCar.value = '';
-            buyFilterBrand.value = '';
-            buyFilterFuel.value = '';
-            buyFilterPrice.value = '';
-            buyFilterStatus.value = '';
-            buyCitySelect.value = '';
-            syncCityLinks('');
-            applyBuyFilters();
+            buySearchInput.value = ''; buyFilterLocation.value = ''; buyFilterCar.value = ''; buyFilterBrand.value = ''; buyFilterFuel.value = ''; buyFilterPrice.value = ''; buyFilterStatus.value = ''; buyCitySelect.value = '';
+            syncCityLinks(''); applyBuyFilters();
         }
 
         buyFilterToggleBtn.addEventListener('click', () => {
@@ -1632,10 +1456,7 @@
 
         [buyFilterLocation, buyFilterBrand, buyFilterFuel, buyFilterPrice, buyFilterStatus].forEach(el => {
             el.addEventListener('change', () => {
-                if (el === buyFilterLocation) {
-                    buyCitySelect.value = el.value;
-                    syncCityLinks(el.value);
-                }
+                if (el === buyFilterLocation) { buyCitySelect.value = el.value; syncCityLinks(el.value); }
                 applyBuyFilters();
             });
         });
@@ -1669,10 +1490,7 @@
             syncBodyOverflow();
         }
 
-        function closeBuyPhotoZoom() {
-            document.getElementById('buyPhotoZoomModal').classList.remove('open');
-            syncBodyOverflow();
-        }
+        function closeBuyPhotoZoom() { document.getElementById('buyPhotoZoomModal').classList.remove('open'); syncBodyOverflow(); }
 
         function renderBuyPhotoZoom() {
             const mainImg = document.getElementById('buyZoomMainImg');
@@ -1712,16 +1530,11 @@
 
         function openAdminEditModal(car) {
             document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
-            document.getElementById('edBrand').value = car[4] || '';
-            document.getElementById('edModel').value = car[5] || '';
-            document.getElementById('edYear').value = car[6] || '';
-            document.getElementById('edFuel').value = car[7] || '';
-            document.getElementById('edTrans').value = car[8] || '';
-            document.getElementById('edKm').value = car[9] || '';
-            document.getElementById('edOwner').value = car[10] || '';
-            document.getElementById('edLoc').value = car[11] || '';
-            document.getElementById('edDesc').value = car[12] || '';
-            document.getElementById('edPrice').value = car[13] || '';
+            document.getElementById('edBrand').value = car[4] || ''; document.getElementById('edModel').value = car[5] || '';
+            document.getElementById('edYear').value = car[6] || ''; document.getElementById('edFuel').value = car[7] || '';
+            document.getElementById('edTrans').value = car[8] || ''; document.getElementById('edKm').value = car[9] || '';
+            document.getElementById('edOwner').value = car[10] || ''; document.getElementById('edLoc').value = car[11] || '';
+            document.getElementById('edDesc').value = car[12] || ''; document.getElementById('edPrice').value = car[13] || '';
             document.getElementById('adminEditModal').style.display = 'flex';
             syncBodyOverflow();
         }
@@ -1736,25 +1549,16 @@
         {% endif %}
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeBuyPhotoZoom();
-                closeBuyContactModal();
-                if (typeof closeAdminModals === 'function') closeAdminModals();
-            } else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
+            if (e.key === 'Escape') { closeBuyPhotoZoom(); closeBuyContactModal(); if (typeof closeAdminModals === 'function') closeAdminModals(); }
+            else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepBuyZoomPhoto(-1);
                 if (e.key === 'ArrowRight') stepBuyZoomPhoto(1);
             }
         });
 
-        buyCitySelect.value = '';
-        syncCityLinks('');
-        applyBuyFilters();
-
+        buyCitySelect.value = ''; syncCityLinks(''); applyBuyFilters();
         buyCitySelect.addEventListener('change', (e) => {
-            const val = e.target.value;
-            buyFilterLocation.value = val;
-            syncCityLinks(val);
-            applyBuyFilters();
+            const val = e.target.value; buyFilterLocation.value = val; syncCityLinks(val); applyBuyFilters();
         });
     </script>
 
