@@ -3,14 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DK CAR HUB — Login</title>
 
     <!-- PWA & APP ICONS -->
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/static/manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <meta name="theme-color" content="#2E1065">
+    <meta name="theme-color" content="#4F1D7A">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,11 +20,13 @@
         :root {
             --brand-primary: #4F1D7A;
             --brand-accent: #7C3AED;
-            --brand-dark: #1E0A3C;
+            --brand-dark: #2E054E;
+            --brand-soft: #F3E8FF;
+            --whatsapp-green: #16A34A;
             --text-main: #0F172A;
             --text-muted: #64748B;
             --border-color: #E2E8F0;
-            --bg-surface: #FFFFFF;
+            --bg-page: #F8FAFC;
         }
 
         * {
@@ -32,138 +34,146 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            min-height: 100vh;
+            min-height: 100dvh;
             background:
-                linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(46, 5, 78, 0.82)),
-                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat fixed;
+                radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.28), transparent 45%),
+                linear-gradient(145deg, #1E0A3C 0%, #2E054E 48%, #0F172A 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px;
+            color: var(--text-main);
         }
 
-        .container {
+        .app-shell {
             width: 100%;
             max-width: 1080px;
-            display: flex;
-            background: var(--bg-surface);
-            border-radius: 24px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: #FFFFFF;
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .left {
-            flex: 1.05;
+        /* White Auth Panel (Left on Desktop, Top on Mobile) */
+        .auth-panel {
             order: 1;
+            padding: 40px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #FFFFFF;
+        }
+
+        /* Purple/Indigo Showcase Panel (Right on Desktop, Bottom on Mobile) */
+        .showcase-panel {
+            order: 2;
             background:
-                linear-gradient(160deg, rgba(46, 5, 78, 0.92) 0%, rgba(27, 20, 100, 0.94) 100%),
+                linear-gradient(165deg, rgba(46, 5, 78, 0.94) 0%, rgba(27, 20, 100, 0.95) 100%),
                 url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
             color: #FFFFFF;
-            padding: 56px 48px;
+            padding: 48px 44px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
         }
 
-        .badge-pill {
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 8px 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 14px;
             border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             width: fit-content;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
-        .badge-dot {
+        .status-dot {
             width: 8px;
             height: 8px;
-            background: #34D399;
             border-radius: 50%;
-            box-shadow: 0 0 8px #34D399;
+            background: #34D399;
+            box-shadow: 0 0 10px #34D399;
         }
 
-        .left h1 {
-            font-size: 44px;
+        .showcase-panel h1 {
+            font-size: 40px;
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
         }
 
-        .left-subtitle {
-            font-size: 16px;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.6;
-            margin-bottom: 36px;
-        }
-
-        .features {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
+        .showcase-subtitle {
             font-size: 15px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 28px;
         }
 
-        .feature-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.14);
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .trust-chip {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 13px 14px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            color: #34D399;
-        }
-
-        .left-footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            gap: 10px;
             font-size: 13px;
-            color: rgba(255, 255, 255, 0.65);
+            font-weight: 700;
         }
 
-        .right {
-            flex: 0.95;
-            order: 2;
-            padding: 46px 52px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: #FFFFFF;
+        .trust-chip svg {
+            color: #34D399;
+            flex-shrink: 0;
         }
 
-        .top-bar-right {
+        .showcase-footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             justify-content: space-between;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .auth-topbar {
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
+        }
+
+        .brand-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
         }
 
         .logo {
-            height: 58px;
+            height: 48px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -173,79 +183,124 @@
             display: none;
             align-items: center;
             gap: 10px;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--brand-primary);
             letter-spacing: -0.02em;
         }
 
         .logo-fallback-icon {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: var(--brand-primary);
-            color: white;
+            color: #FFFFFF;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .admin-login-btn {
+        /* Fancy Admin Login Pill */
+        .admin-pill-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            min-height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(124, 58, 237, 0.35);
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            color: var(--brand-primary);
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px -6px rgba(79, 29, 122, 0.25);
+            transition: all 0.22s ease;
+            overflow: hidden;
+        }
+
+        .admin-pill-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #7C3AED 0%, #4F1D7A 100%);
+            opacity: 0;
+            transition: opacity 0.22s ease;
+            z-index: 0;
+        }
+
+        .admin-pill-btn:hover::before,
+        .admin-pill-btn.active::before {
+            opacity: 1;
+        }
+
+        .admin-pill-btn:hover,
+        .admin-pill-btn.active {
+            color: #FFFFFF;
+            border-color: transparent;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -8px rgba(79, 29, 122, 0.55);
+        }
+
+        .admin-pill-btn > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-header {
+            margin-bottom: 22px;
+        }
+
+        .form-kicker {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 9px 14px;
-            border-radius: 10px;
-            background: #F3E8FF;
-            color: var(--brand-primary);
-            border: 1.5px solid #D8B4FE;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .admin-login-btn:hover {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-            border-color: var(--brand-primary);
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--brand-accent);
+            background: var(--brand-soft);
+            padding: 5px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
         }
 
         .form-title {
             font-size: 28px;
             font-weight: 800;
-            color: var(--text-main);
             letter-spacing: -0.02em;
-            margin-bottom: 6px;
+            color: var(--text-main);
+            margin-bottom: 4px;
         }
 
         .form-subtitle {
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-muted);
-            margin-bottom: 26px;
         }
 
         .error-box {
             background: #FEF2F2;
             border: 1px solid #FECACA;
             color: #B91C1C;
-            padding: 10px 14px;
-            border-radius: 10px;
+            padding: 11px 14px;
+            border-radius: 12px;
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 16px;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .input-label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
         .input-wrapper {
@@ -256,21 +311,23 @@
 
         .country-prefix {
             position: absolute;
-            left: 16px;
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-main);
-            padding-right: 12px;
-            border-right: 1px solid var(--border-color);
+            left: 14px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            padding-right: 11px;
+            border-right: 1.5px solid var(--border-color);
             user-select: none;
         }
 
         input {
             width: 100%;
-            padding: 14px 16px;
+            min-height: 50px;
+            padding: 12px 16px;
             border: 1.5px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 15px;
+            font-weight: 600;
             color: var(--text-main);
             background: #F8FAFC;
             transition: all 0.2s ease;
@@ -282,6 +339,7 @@
 
         input::placeholder {
             color: #94A3B8;
+            font-weight: 500;
         }
 
         input:focus {
@@ -291,133 +349,274 @@
             box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
         }
 
-        button[type="submit"] {
+        .primary-submit-btn {
             width: 100%;
-            margin-top: 8px;
-            padding: 16px 24px;
+            margin-top: 6px;
+            min-height: 52px;
+            padding: 14px 22px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #6D28D9 0%, #4F1D7A 100%);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7C3AED 0%, #4F1D7A 100%);
             color: #FFFFFF;
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 15.5px;
+            font-weight: 800;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 10px 20px -6px rgba(79, 29, 122, 0.45);
+            box-shadow: 0 14px 26px -8px rgba(79, 29, 122, 0.5);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        button[type="submit"]:hover {
+        .primary-submit-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 14px 24px -6px rgba(79, 29, 122, 0.55);
+            box-shadow: 0 18px 30px -8px rgba(79, 29, 122, 0.62);
+        }
+
+        .primary-submit-btn:active {
+            transform: scale(0.99);
         }
 
         .terms-note {
-            margin-top: 14px;
+            margin-top: 12px;
             font-size: 12px;
             color: var(--text-muted);
             text-align: center;
         }
 
-        .contact-footer {
-            margin-top: 28px;
+        /* Support Hub Section */
+        .support-section {
+            margin-top: 24px;
             padding-top: 18px;
             border-top: 1px solid var(--border-color);
+        }
+
+        .support-hub-btn {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px solid #DDD6FE;
+            background: #FAF5FF;
+            color: var(--brand-primary);
+            font-size: 13.5px;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .support-hub-btn:hover,
+        .support-hub-btn[aria-expanded="true"] {
+            background: var(--brand-soft);
+            border-color: var(--brand-accent);
+        }
+
+        .support-hub-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .support-live-tag {
+            font-size: 11px;
+            font-weight: 800;
+            background: #DCFCE7;
+            color: #15803D;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .support-drawer {
+            display: none;
+            margin-top: 10px;
+            background: #F8FAFC;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px;
+            flex-direction: column;
+            gap: 9px;
+            animation: fadeSlide 0.18s ease;
+        }
+
+        .support-drawer.open {
+            display: flex;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .support-number-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .support-meta small {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
             color: var(--text-muted);
         }
 
-        .support-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--brand-primary);
-            font-weight: 700;
-            padding: 6px 12px;
-            background: #F3E8FF;
-            border-radius: 8px;
+        .support-meta strong {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.01em;
         }
 
-        @media (max-width: 900px) {
+        .support-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .support-action-btn {
+            text-decoration: none;
+            border: none;
+            border-radius: 9px;
+            padding: 7px 11px;
+            min-height: 34px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-dial {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-wa {
+            background: var(--whatsapp-green);
+            color: #FFFFFF;
+        }
+
+        .btn-copy {
+            background: #EEF2FF;
+            color: #3730A3;
+        }
+
+        /* Mobile Bottom Dock */
+        .mobile-quick-dock {
+            display: none;
+        }
+
+        @media (max-width: 920px) {
             body {
-                padding: 12px;
+                padding: 0;
+                align-items: stretch;
+                background: #F8FAFC;
+                padding-bottom: calc(74px + env(safe-area-inset-bottom));
             }
 
-            .container {
-                flex-direction: column;
-                border-radius: 20px;
+            .app-shell {
+                grid-template-columns: 1fr;
+                border-radius: 0;
+                box-shadow: none;
+                border: none;
+                min-height: 100dvh;
             }
 
-            /* Show login form first on mobile, then "Find Your Perfect Car" below */
-            .right {
+            /* White panel stays on TOP on mobile */
+            .auth-panel {
                 order: 1;
-                padding: 24px 20px;
+                padding: 18px 18px 26px;
+                justify-content: flex-start;
+                border-radius: 0 0 28px 28px;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+                z-index: 2;
             }
 
-            .left {
-                order: 2;
-                padding: 28px 20px;
-                border-top: 1px solid rgba(255, 255, 255, 0.12);
-            }
-
-            .top-bar-right {
+            .auth-topbar {
                 margin-bottom: 18px;
             }
 
             .logo {
-                height: 48px;
+                height: 38px;
+            }
+
+            .admin-pill-btn {
+                padding: 8px 13px;
+                min-height: 38px;
+                font-size: 12px;
             }
 
             .form-title {
                 font-size: 24px;
             }
 
-            .form-subtitle {
-                font-size: 14px;
-                margin-bottom: 18px;
+            /* Purple/indigo showcase stays BELOW on mobile */
+            .showcase-panel {
+                order: 2;
+                padding: 26px 18px 34px;
+                border-radius: 28px 28px 0 0;
+                margin-top: 14px;
             }
 
-            .input-group {
-                margin-bottom: 14px;
+            .showcase-panel h1 {
+                font-size: 28px;
             }
 
-            button[type="submit"] {
-                padding: 14px 20px;
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 9px;
             }
 
-            .contact-footer {
-                margin-top: 20px;
-                padding-top: 14px;
+            .showcase-footer {
                 flex-direction: column;
-                gap: 10px;
-                text-align: center;
+                gap: 4px;
             }
 
-            .badge-pill {
-                margin-bottom: 16px;
+            .mobile-quick-dock {
+                display: flex;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                min-height: 62px;
+                padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border-color);
+                box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+                z-index: 50;
+                gap: 8px;
             }
 
-            .left h1 {
-                font-size: 30px;
+            .dock-btn {
+                flex: 1;
+                border: none;
+                border-radius: 12px;
+                background: var(--brand-soft);
+                color: var(--brand-primary);
+                font-size: 12px;
+                font-weight: 800;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                cursor: pointer;
             }
 
-            .left-subtitle {
-                font-size: 14px;
-                margin-bottom: 24px;
-            }
-
-            .features {
-                gap: 12px;
-            }
-
-            .left-footer {
-                display: none;
+            .dock-btn.primary {
+                background: var(--brand-primary);
+                color: #FFFFFF;
             }
         }
     </style>
@@ -425,173 +624,267 @@
 
 <body>
 
-    <div class="container">
-        <div class="left">
+    <main class="app-shell">
+        <!-- LEFT ON DESKTOP / TOP ON MOBILE: WHITE AUTH PANEL -->
+        <section class="auth-panel" aria-label="Login Panel">
             <div>
-                <div class="badge-pill">
-                    <span class="badge-dot"></span>
+                <div class="auth-topbar">
+                    <a href="/" class="brand-link" aria-label="DK CAR HUB">
+                        <img
+                            src="/static/logo.png"
+                            alt="DK CAR HUB"
+                            class="logo"
+                            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                        >
+                        <div id="logoFallback" class="logo-fallback">
+                            <span class="logo-fallback-icon">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                            </span>
+                            DK CAR HUB
+                        </div>
+                    </a>
+
+                    <button
+                        type="button"
+                        id="toggleAdminBtn"
+                        class="admin-pill-btn {{ 'active' if show_admin else '' }}"
+                        onclick="toggleLoginMode()"
+                    >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span id="toggleAdminLabel">{{ 'Customer Login' if show_admin else 'Admin Login' }}</span>
+                    </button>
+                </div>
+
+                <!-- CUSTOMER LOGIN FORM -->
+                <div id="userFormBox" style="display: {{ 'none' if show_admin else 'block' }};">
+                    <div class="form-header">
+                        <span class="form-kicker">Buyer &amp; Seller Access</span>
+                        <h2 class="form-title">Welcome Back</h2>
+                        <p class="form-subtitle">Enter your details to browse verified cars &amp; instant EMI</p>
+                    </div>
+
+                    <form method="POST" action="/">
+                        <input type="hidden" name="login_role" value="user">
+
+                        <div class="input-group">
+                            <label class="input-label" for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="mobile">Mobile Number</label>
+                            <div class="input-wrapper">
+                                <span class="country-prefix">+91</span>
+                                <input
+                                    type="tel"
+                                    id="mobile"
+                                    name="mobile"
+                                    class="with-prefix"
+                                    placeholder="Enter 10-digit mobile number"
+                                    maxlength="10"
+                                    pattern="[0-9]{10}"
+                                    inputmode="numeric"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-submit-btn">
+                            <span>Enter Website</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+
+                        <p class="terms-note">
+                            By continuing, you agree to DK Car Hub's Terms &amp; Privacy Policy.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- DIRECT ADMIN LOGIN FORM -->
+                <div id="adminFormBox" style="display: {{ 'block' if show_admin else 'none' }};">
+                    <div class="form-header">
+                        <span class="form-kicker">Control Center</span>
+                        <h2 class="form-title">Admin Login</h2>
+                        <p class="form-subtitle">Sign in directly to manage inventory, leads &amp; approvals</p>
+                    </div>
+
+                    {% if admin_error %}
+                    <div class="error-box">{{ admin_error }}</div>
+                    {% endif %}
+
+                    <form method="POST" action="/">
+                        <input type="hidden" name="login_role" value="admin">
+
+                        <div class="input-group">
+                            <label class="input-label" for="adminEmail">Admin Email</label>
+                            <input type="email" id="adminEmail" name="email" placeholder="Enter admin email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="adminPass">Admin Password</label>
+                            <input type="password" id="adminPass" name="password" placeholder="Enter password" required>
+                        </div>
+
+                        <button type="submit" class="primary-submit-btn">
+                            <span>Login to Admin Dashboard</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- DK SUPPORT HUB (REVEALS NUMBERS ON CLICK) -->
+            <div class="support-section">
+                <button
+                    type="button"
+                    id="supportHubBtn"
+                    class="support-hub-btn"
+                    aria-expanded="false"
+                    aria-controls="supportDrawer"
+                    onclick="toggleSupportHub()"
+                >
+                    <span class="support-hub-left">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>DK Support Hub</span>
+                        <span class="support-live-tag">Tap for Numbers</span>
+                    </span>
+                    <span id="supportChevron" aria-hidden="true">&#9662;</span>
+                </button>
+
+                <div class="support-drawer" id="supportDrawer">
+                    <div class="support-number-row">
+                        <div class="support-meta">
+                            <small>Primary Desk &amp; WhatsApp</small>
+                            <strong>+91 7013953342</strong>
+                        </div>
+                        <div class="support-actions">
+                            <button type="button" class="support-action-btn btn-copy" onclick="copySupportNumber('7013953342', this)">Copy</button>
+                            <a href="tel:7013953342" class="support-action-btn btn-dial">Call</a>
+                            <a href="https://wa.me/917013953342?text=Hi%20DK%20Car%20Hub%2C%20I%20need%20assistance." target="_blank" rel="noopener" class="support-action-btn btn-wa">WhatsApp</a>
+                        </div>
+                    </div>
+
+                    <div class="support-number-row">
+                        <div class="support-meta">
+                            <small>Secondary Desk</small>
+                            <strong>+91 7989957721</strong>
+                        </div>
+                        <div class="support-actions">
+                            <button type="button" class="support-action-btn btn-copy" onclick="copySupportNumber('7989957721', this)">Copy</button>
+                            <a href="tel:7989957721" class="support-action-btn btn-dial">Call</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT ON DESKTOP / BOTTOM ON MOBILE: SHOWCASE PANEL -->
+        <aside class="showcase-panel" aria-label="DK Car Hub Highlights">
+            <div>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
                     Your Trusted Car Partner
                 </div>
 
                 <h1>Find Your<br>Perfect Car</h1>
-                <p class="left-subtitle">
-                    Quality-checked pre-owned cars with transparent pricing and instant financing support.
+                <p class="showcase-subtitle">
+                    Quality-checked pre-owned cars with transparent pricing, instant EMI sliders, and direct dealership support.
                 </p>
 
-                <div class="features">
-                    <div class="feature-item">
-                        <span class="feature-icon">&#10003;</span>
+                <div class="trust-grid">
+                    <div class="trust-chip">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span>Verified Used Cars</span>
                     </div>
-                    <div class="feature-item">
-                        <span class="feature-icon">&#10003;</span>
+                    <div class="trust-chip">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span>Best Market Prices</span>
                     </div>
-                    <div class="feature-item">
-                        <span class="feature-icon">&#10003;</span>
-                        <span>EMI Assistance Available</span>
+                    <div class="trust-chip">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>EMI Assistance</span>
                     </div>
-                    <div class="feature-item">
-                        <span class="feature-icon">&#10003;</span>
-                        <span>Trusted Vehicle Reviews</span>
-                    </div>
-                    <div class="feature-item">
-                        <span class="feature-icon">&#10003;</span>
-                        <span>Direct Support from DK CAR HUB</span>
+                    <div class="trust-chip">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span>Direct Support</span>
                     </div>
                 </div>
             </div>
 
-            <div class="left-footer">
-                DK CAR HUB &bull; Hassle-free buying &amp; selling experience
+            <div class="showcase-footer">
+                <span>DK CAR HUB &bull; Buy &amp; Sell Pre-Owned Cars</span>
+                <span>Hyderabad &bull; Nizamabad &bull; Latur &bull; Nanded</span>
             </div>
-        </div>
+        </aside>
+    </main>
 
-        <div class="right">
-            <div class="top-bar-right">
-                <div>
-                    <img
-                        src="/static/logo.png"
-                        alt="DK CAR HUB"
-                        class="logo"
-                        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-                    >
-                    <div id="logoFallback" class="logo-fallback">
-                        <span class="logo-fallback-icon">&#128663;</span>
-                        DK CAR HUB
-                    </div>
-                </div>
-
-                <button type="button" id="toggleAdminBtn" class="admin-login-btn" onclick="toggleLoginMode()">
-                    &#128274; {{ 'Customer Login' if show_admin else 'Admin Login' }}
-                </button>
-            </div>
-
-            <!-- CUSTOMER LOGIN FORM -->
-            <div id="userFormBox" style="display: {{ 'none' if show_admin else 'block' }};">
-                <h2 class="form-title">Welcome Back</h2>
-                <p class="form-subtitle">Enter your details to explore verified cars</p>
-
-                <form method="POST" action="/">
-                    <input type="hidden" name="login_role" value="user">
-                    <div class="input-group">
-                        <label class="input-label" for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="mobile">Mobile Number</label>
-                        <div class="input-wrapper">
-                            <span class="country-prefix">+91</span>
-                            <input
-                                type="tel"
-                                id="mobile"
-                                name="mobile"
-                                class="with-prefix"
-                                placeholder="Enter 10-digit mobile number"
-                                maxlength="10"
-                                pattern="[0-9]{10}"
-                                inputmode="numeric"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <button type="submit">
-                        <span>Enter Website</span>
-                        <span>&rarr;</span>
-                    </button>
-
-                    <p class="terms-note">
-                        By continuing, you agree to DK Car Hub's Terms &amp; Privacy Policy.
-                    </p>
-                </form>
-            </div>
-
-            <!-- DIRECT ADMIN LOGIN FORM -->
-            <div id="adminFormBox" style="display: {{ 'block' if show_admin else 'none' }};">
-                <h2 class="form-title">Admin Login</h2>
-                <p class="form-subtitle">Sign in directly to DK Car Hub Control Center</p>
-
-                {% if admin_error %}
-                <div class="error-box">{{ admin_error }}</div>
-                {% endif %}
-
-                <form method="POST" action="/">
-                    <input type="hidden" name="login_role" value="admin">
-                    <div class="input-group">
-                        <label class="input-label" for="adminEmail">Admin Email</label>
-                        <input type="email" id="adminEmail" name="email" placeholder="Enter admin email" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="adminPass">Admin Password</label>
-                        <input type="password" id="adminPass" name="password" placeholder="Enter password" required>
-                    </div>
-
-                    <button type="submit">
-                        <span>Login to Admin Dashboard</span>
-                        <span>&rarr;</span>
-                    </button>
-                </form>
-            </div>
-
-            <div class="contact-footer">
-                <span>Need assistance?</span>
-                <span class="support-badge">DK Car Hub Support</span>
-            </div>
-        </div>
-    </div>
+    <!-- MOBILE QUICK DOCK -->
+    <nav class="mobile-quick-dock" aria-label="Quick Actions">
+        <button type="button" class="dock-btn" onclick="openSupportFromDock()">
+            <span>DK Support Hub</span>
+        </button>
+        <button type="button" class="dock-btn primary" onclick="toggleLoginMode()">
+            <span id="dockRoleLabel">{{ 'Customer Login' if show_admin else 'Admin Login' }}</span>
+        </button>
+    </nav>
 
     <script>
         function toggleLoginMode() {
             const userBox = document.getElementById('userFormBox');
             const adminBox = document.getElementById('adminFormBox');
             const btn = document.getElementById('toggleAdminBtn');
+            const label = document.getElementById('toggleAdminLabel');
+            const dockLabel = document.getElementById('dockRoleLabel');
             const showingAdmin = adminBox.style.display === 'block';
 
             if (showingAdmin) {
                 adminBox.style.display = 'none';
                 userBox.style.display = 'block';
-                btn.innerHTML = '&#128274; Admin Login';
+                btn.classList.remove('active');
+                label.textContent = 'Admin Login';
+                if (dockLabel) dockLabel.textContent = 'Admin Login';
             } else {
                 userBox.style.display = 'none';
                 adminBox.style.display = 'block';
-                btn.innerHTML = '&larr; Customer Login';
+                btn.classList.add('active');
+                label.textContent = 'Customer Login';
+                if (dockLabel) dockLabel.textContent = 'Customer Login';
             }
         }
-    </script>
 
-    <!-- PWA SERVICE WORKER REGISTRATION -->
-    <script>
+        function toggleSupportHub(forceOpen = false) {
+            const btn = document.getElementById('supportHubBtn');
+            const drawer = document.getElementById('supportDrawer');
+            const chevron = document.getElementById('supportChevron');
+            const willOpen = forceOpen ? true : !drawer.classList.contains('open');
+
+            drawer.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            chevron.innerHTML = willOpen ? '&#9652;' : '&#9662;';
+        }
+
+        function openSupportFromDock() {
+            toggleSupportHub(true);
+            document.getElementById('supportHubBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function copySupportNumber(num, btnEl) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).catch(() => {});
+            }
+            const prev = btnEl.textContent;
+            btnEl.textContent = 'Copied';
+            setTimeout(() => { btnEl.textContent = prev; }, 1400);
+        }
+
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js", { scope: "/" })
-                    .catch((err) => console.error("SW registration failed:", err));
+                navigator.serviceWorker.register("/static/sw.js?v=20261226", { updateViaCache: "none" })
+                    .then(reg => reg.update())
+                    .catch(() => {});
             });
         }
     </script>
-
 </body>
 
 </html>
