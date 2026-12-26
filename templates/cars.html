@@ -24,12 +24,7 @@
             --bg-page: #F8FAFC;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
 
         html, body {
             max-width: 100%;
@@ -77,12 +72,7 @@
             box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         }
 
-        .logo {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
+        .logo { height: 50px; width: auto; object-fit: contain; display: block; }
 
         .logo-fallback {
             display: none;
@@ -105,11 +95,7 @@
             justify-content: center;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
 
         .nav-btn {
             text-decoration: none;
@@ -126,31 +112,12 @@
             cursor: pointer;
         }
 
-        .nav-btn.home {
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-        }
+        .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
+        .nav-btn.home:hover { background: var(--brand-primary); color: #FFFFFF; }
+        .nav-btn.sell { background: #ECFDF5; color: #059669; }
+        .nav-btn.sell:hover { background: #059669; color: #FFFFFF; }
 
-        .nav-btn.home:hover {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
-
-        .nav-btn.sell {
-            background: #ECFDF5;
-            color: #059669;
-        }
-
-        .nav-btn.sell:hover {
-            background: #059669;
-            color: #FFFFFF;
-        }
-
-        .mobile-top-actions {
-            display: none;
-            align-items: center;
-            gap: 8px;
-        }
+        .mobile-top-actions { display: none; align-items: center; gap: 8px; }
 
         .mobile-icon-btn {
             width: 38px;
@@ -167,13 +134,8 @@
             transition: transform 0.12s ease, background 0.2s ease;
         }
 
-        .mobile-icon-btn:active {
-            transform: scale(0.92);
-        }
-
-        .mobile-bottom-nav {
-            display: none;
-        }
+        .mobile-icon-btn:active { transform: scale(0.92); }
+        .mobile-bottom-nav { display: none; }
 
         .page-header {
             background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
@@ -182,25 +144,10 @@
             text-align: center;
         }
 
-        .page-header h1 {
-            font-size: 36px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
+        .page-header h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .page-header p { font-size: 15px; color: rgba(255, 255, 255, 0.8); }
 
-        .page-header p {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .filter-wrapper {
-            max-width: 1220px;
-            margin: -38px auto 28px;
-            padding: 0 24px;
-            position: relative;
-            z-index: 10;
-        }
+        .filter-wrapper { max-width: 1220px; margin: -38px auto 28px; padding: 0 24px; position: relative; z-index: 10; }
 
         .search-filter-card {
             background: #FFFFFF;
@@ -210,26 +157,9 @@
             border: 1px solid var(--border-color);
         }
 
-        .search-top-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .search-input-box {
-            position: relative;
-            flex: 1;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 14px;
-            color: var(--text-muted);
-            pointer-events: none;
-            display: inline-flex;
-        }
+        .search-top-row { display: flex; align-items: center; gap: 10px; }
+        .search-input-box { position: relative; flex: 1; display: flex; align-items: center; }
+        .search-icon { position: absolute; left: 14px; color: var(--text-muted); pointer-events: none; display: inline-flex; }
 
         .search-input {
             width: 100%;
@@ -245,10 +175,7 @@
             transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .search-input:focus {
-            border-color: var(--brand-accent);
-            background: #FFFFFF;
-        }
+        .search-input:focus { border-color: var(--brand-accent); background: #FFFFFF; }
 
         .search-clear-btn {
             position: absolute;
@@ -267,9 +194,7 @@
             justify-content: center;
         }
 
-        .search-clear-btn.visible {
-            display: inline-flex;
-        }
+        .search-clear-btn.visible { display: inline-flex; }
 
         .filter-toggle-btn {
             min-height: 48px;
@@ -288,11 +213,7 @@
             transition: all 0.2s ease;
         }
 
-        .filter-toggle-btn:hover,
-        .filter-toggle-btn.active {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
+        .filter-toggle-btn:hover, .filter-toggle-btn.active { background: var(--brand-primary); color: #FFFFFF; }
 
         .filter-count-badge {
             background: var(--brand-accent);
@@ -304,27 +225,11 @@
             display: none;
         }
 
-        .filter-count-badge.visible {
-            display: inline-flex;
-        }
+        .filter-count-badge.visible { display: inline-flex; }
 
-        .filter-panel {
-            display: none;
-            margin-top: 14px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .filter-panel.open {
-            display: block;
-        }
-
-        .filter-bar {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr) auto;
-            gap: 14px;
-            align-items: end;
-        }
+        .filter-panel { display: none; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+        .filter-panel.open { display: block; }
+        .filter-bar { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 14px; align-items: end; }
 
         .filter-group label {
             display: block;
@@ -351,10 +256,7 @@
             transition: border-color 0.2s ease;
         }
 
-        .filter-select:focus {
-            border-color: var(--brand-accent);
-            background: #FFFFFF;
-        }
+        .filter-select:focus { border-color: var(--brand-accent); background: #FFFFFF; }
 
         .reset-btn {
             padding: 11px 18px;
@@ -369,10 +271,7 @@
             transition: all 0.2s ease;
         }
 
-        .reset-btn:hover {
-            border-color: var(--brand-primary);
-            color: var(--brand-primary);
-        }
+        .reset-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
 
         .results-meta {
             max-width: 1220px;
@@ -386,19 +285,55 @@
             font-weight: 600;
         }
 
-        .results-count span {
-            color: var(--brand-primary);
-            font-weight: 800;
-        }
+        .results-count span { color: var(--brand-primary); font-weight: 800; }
 
         .cars-grid {
             max-width: 1220px;
-            margin: 0 auto 64px;
+            margin: 0 auto 28px;
             padding: 0 24px;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 24px;
         }
+
+        .catalog-footer-call { max-width: 1220px; margin: 0 auto 64px; padding: 0 24px; }
+
+        .catalog-call-box {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .catalog-call-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+        .catalog-call-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+        .catalog-call-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .catalog-call-btn {
+            text-decoration: none;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 11px 20px;
+            min-height: 44px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .catalog-call-btn.whatsapp { background: var(--whatsapp-green); color: #FFFFFF; }
+        .catalog-call-btn.secondary { background: var(--brand-soft); color: var(--brand-primary); }
+        .catalog-call-btn:hover { opacity: 0.93; transform: translateY(-1px); }
 
         .car-card {
             background: #FFFFFF;
@@ -411,11 +346,7 @@
             flex-direction: column;
         }
 
-        .car-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--brand-accent);
-            box-shadow: 0 18px 36px -10px rgba(79, 29, 122, 0.16);
-        }
+        .car-card:hover { transform: translateY(-5px); border-color: var(--brand-accent); box-shadow: 0 18px 36px -10px rgba(79, 29, 122, 0.16); }
 
         .card-img-wrap {
             position: relative;
@@ -428,28 +359,10 @@
             justify-content: center;
         }
 
-        .card-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.35s ease;
-        }
-
-        .card-img-wrap.is-sold img {
-            opacity: 0.72;
-        }
-
-        .car-card:hover .card-img-wrap img {
-            transform: scale(1.04);
-        }
-
-        .no-photo-msg {
-            color: #CBD5E1;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 16px;
-            text-align: center;
-        }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+        .card-img-wrap.is-sold img { opacity: 0.72; }
+        .car-card:hover .card-img-wrap img { transform: scale(1.04); }
+        .no-photo-msg { color: #CBD5E1; font-size: 13px; font-weight: 700; padding: 16px; text-align: center; }
 
         .card-arrow {
             position: absolute;
@@ -522,68 +435,14 @@
             z-index: 6;
         }
 
-        .card-body {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .card-title-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px;
-            cursor: pointer;
-        }
-
-        .car-title {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        .car-year-pill {
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-            font-size: 12px;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
-        .spec-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .spec-pill {
-            background: #F1F5F9;
-            color: #334155;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 8px;
-        }
-
-        .location-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-
-        .location-row svg {
-            color: var(--brand-primary);
-        }
+        .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+        .card-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; cursor: pointer; }
+        .car-title { font-size: 20px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+        .car-year-pill { background: var(--brand-soft); color: var(--brand-primary); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; flex-shrink: 0; }
+        .spec-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .spec-pill { background: #F1F5F9; color: #334155; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; }
+        .location-row { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 16px; }
+        .location-row svg { color: var(--brand-primary); }
 
         .price-bar {
             display: flex;
@@ -595,26 +454,9 @@
             margin-bottom: 8px;
         }
 
-        .price-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-
-        .price-value {
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--brand-primary);
-            letter-spacing: -0.02em;
-        }
-
-        .price-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
+        .price-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+        .price-value { font-size: 26px; font-weight: 800; color: var(--brand-primary); letter-spacing: -0.02em; }
+        .price-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
         .emi-toggle-btn {
             background: var(--brand-soft);
@@ -629,12 +471,7 @@
             transition: all 0.18s ease;
         }
 
-        .emi-toggle-btn:hover,
-        .emi-toggle-btn.active {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-            border-color: var(--brand-primary);
-        }
+        .emi-toggle-btn:hover, .emi-toggle-btn.active { background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary); }
 
         .card-description {
             font-size: 12.5px;
@@ -658,116 +495,44 @@
             gap: 8px;
         }
 
-        .card-emi-strip.open {
-            display: flex;
-        }
+        .card-emi-strip.open { display: flex; }
+        .emi-slider-row { display: flex; flex-direction: column; gap: 3px; }
+        .emi-slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+        .emi-slider-head strong { color: var(--text-main); font-size: 11.5px; font-weight: 800; }
+        .emi-bottom-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px dashed #CBD5E1; }
+        .emi-range { width: 100%; accent-color: var(--brand-primary); cursor: pointer; height: 18px; margin: 0; }
+        .emi-output-line { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+        .emi-output-line strong { color: #059669; font-size: 13.5px; font-weight: 800; }
 
-        .emi-slider-row {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
+        .contact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 
-        .emi-slider-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .emi-slider-head strong {
-            color: var(--text-main);
-            font-size: 11.5px;
-            font-weight: 800;
-        }
-
-        .emi-bottom-row {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 8px;
-            padding-top: 6px;
-            border-top: 1px dashed #CBD5E1;
-        }
-
-        .emi-range {
-            width: 100%;
-            accent-color: var(--brand-primary);
-            cursor: pointer;
-            height: 18px;
-            margin: 0;
-        }
-
-        .emi-output-line {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .emi-output-line strong {
-            color: #059669;
-            font-size: 13.5px;
-            font-weight: 800;
-        }
-
-        .contact-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: auto;
-        }
-
-        .btn-call,
-        .btn-whatsapp {
+        .btn-call, .btn-whatsapp {
             text-decoration: none;
-            padding: 8px 10px;
-            min-height: 36px;
+            padding: 9px 10px;
+            min-height: 38px;
             border-radius: 9px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 6px;
             border: none;
             cursor: pointer;
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
 
-        .btn-call svg,
-        .btn-whatsapp svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-
-        .btn-call {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
-
-        .btn-whatsapp {
-            background: var(--whatsapp-green);
-            color: #FFFFFF;
-        }
-
-        .btn-call:hover,
-        .btn-whatsapp:hover {
-            opacity: 0.93;
-            transform: translateY(-1px);
-        }
+        .btn-call svg, .btn-whatsapp svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .btn-call { background: var(--brand-primary); color: #FFFFFF; }
+        .btn-whatsapp { background: var(--whatsapp-green); color: #FFFFFF; }
+        .btn-call:hover, .btn-whatsapp:hover { opacity: 0.93; transform: translateY(-1px); }
 
         .btn-sold-banner {
             grid-column: 1 / -1;
             background: #FEE2E2;
             color: #B91C1C;
             padding: 9px 12px;
-            min-height: 36px;
+            min-height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -787,63 +552,19 @@
             gap: 8px;
         }
 
-        .adm-btn {
-            padding: 10px;
-            min-height: 40px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
+        .adm-btn { padding: 10px; min-height: 40px; border-radius: 10px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
         .adm-edit { background: #3B82F6; color: #FFFFFF; }
         .adm-photo { background: #4F1D7A; color: #FFFFFF; }
         .adm-sold { background: #F59E0B; color: #FFFFFF; }
         .adm-sold.is-sold { background: #10B981; color: #FFFFFF; }
         .adm-del { background: #EF4444; color: #FFFFFF; }
 
-        .empty-state {
-            grid-column: 1 / -1;
-            background: #FFFFFF;
-            border: 1.5px dashed #CBD5E1;
-            border-radius: 20px;
-            padding: 56px 24px;
-            text-align: center;
-        }
+        .empty-state { grid-column: 1 / -1; background: #FFFFFF; border: 1.5px dashed #CBD5E1; border-radius: 20px; padding: 56px 24px; text-align: center; }
+        .empty-state h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+        .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
 
-        .empty-state h3 {
-            font-size: 20px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .photo-zoom-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.94);
-            z-index: 1100;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            flex-direction: column;
-        }
-
-        .photo-zoom-backdrop.open {
-            display: flex;
-        }
+        .photo-zoom-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 1100; align-items: center; justify-content: center; padding: 20px; flex-direction: column; }
+        .photo-zoom-backdrop.open { display: flex; }
 
         .zoom-close-btn {
             position: fixed;
@@ -863,29 +584,9 @@
             justify-content: center;
         }
 
-        .zoom-close-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        .zoom-stage {
-            position: relative;
-            width: 100%;
-            max-width: 1100px;
-            height: 76vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .zoom-stage img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 12px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-        }
+        .zoom-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .zoom-stage { position: relative; width: 100%; max-width: 1100px; height: 76vh; display: flex; align-items: center; justify-content: center; }
+        .zoom-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
 
         .zoom-nav-btn {
             position: absolute;
@@ -909,58 +610,13 @@
         .zoom-nav-btn.prev { left: 10px; }
         .zoom-nav-btn.next { right: 10px; }
 
-        .zoom-counter-pill {
-            margin-top: 12px;
-            background: rgba(255, 255, 255, 0.14);
-            color: #FFFFFF;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 5px 14px;
-            border-radius: 999px;
-        }
+        .zoom-counter-pill { margin-top: 12px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+        .zoom-thumbs { display: flex; gap: 10px; margin-top: 12px; max-width: 100%; overflow-x: auto; padding: 4px; }
+        .zoom-thumb-img { width: 72px; height: 52px; object-fit: cover; border-radius: 8px; opacity: 0.5; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+        .zoom-thumb-img.active, .zoom-thumb-img:hover { opacity: 1; border-color: #A855F7; }
 
-        .zoom-thumbs {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-            max-width: 100%;
-            overflow-x: auto;
-            padding: 4px;
-        }
-
-        .zoom-thumb-img {
-            width: 72px;
-            height: 52px;
-            object-fit: cover;
-            border-radius: 8px;
-            opacity: 0.5;
-            border: 2px solid transparent;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .zoom-thumb-img.active,
-        .zoom-thumb-img:hover {
-            opacity: 1;
-            border-color: #A855F7;
-        }
-
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(6px);
-            z-index: 999;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow-y: auto;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+        .modal-backdrop.open { display: flex; }
 
         .modal-card {
             background: #FFFFFF;
@@ -993,108 +649,21 @@
             justify-content: center;
         }
 
-        .modal-scroll {
-            overflow-y: auto;
-        }
+        .modal-scroll { overflow-y: auto; }
+        .modal-details { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+        .modal-title { font-size: 24px; font-weight: 800; color: var(--text-main); }
+        .modal-price { font-size: 30px; font-weight: 800; color: var(--brand-primary); }
+        .modal-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #F8FAFC; padding: 14px; border-radius: 14px; border: 1px solid var(--border-color); }
+        .modal-spec-item span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .modal-spec-item strong { font-size: 14px; color: var(--text-main); font-weight: 700; }
+        .modal-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .modal-emi-box { background: var(--brand-soft); border: 1px solid rgba(79, 29, 122, 0.18); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+        .modal-emi-title { font-size: 13px; font-weight: 800; color: var(--brand-primary); text-transform: uppercase; letter-spacing: 0.04em; }
+        .modal-emi-result { background: #FFFFFF; padding: 10px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+        .modal-emi-result span:last-child { color: #059669; font-size: 18px; font-weight: 800; }
 
-        .modal-details {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .modal-title {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .modal-price {
-            font-size: 30px;
-            font-weight: 800;
-            color: var(--brand-primary);
-        }
-
-        .modal-specs-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            background: #F8FAFC;
-            padding: 14px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-        }
-
-        .modal-spec-item span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .modal-spec-item strong {
-            font-size: 14px;
-            color: var(--text-main);
-            font-weight: 700;
-        }
-
-        .modal-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        .modal-emi-box {
-            background: var(--brand-soft);
-            border: 1px solid rgba(79, 29, 122, 0.18);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .modal-emi-title {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--brand-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .modal-emi-result {
-            background: #FFFFFF;
-            padding: 10px 14px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .modal-emi-result span:last-child {
-            color: #059669;
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .call-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(5px);
-            z-index: 1200;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .call-modal-backdrop.open {
-            display: flex;
-        }
+        .call-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px); z-index: 1200; align-items: center; justify-content: center; padding: 16px; }
+        .call-modal-backdrop.open { display: flex; }
 
         .call-modal-box {
             background: #FFFFFF;
@@ -1107,30 +676,9 @@
             text-align: center;
         }
 
-        .call-modal-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-        }
-
-        .call-modal-box h3 {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 6px;
-        }
-
-        .call-modal-subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
+        .call-modal-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--brand-soft); color: var(--brand-primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+        .call-modal-box h3 { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+        .call-modal-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
 
         .call-number-card {
             display: flex;
@@ -1145,45 +693,18 @@
             transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .call-number-card.primary {
-            border-color: #C4B5FD;
-            background: #FAF5FF;
-        }
-
-        .call-number-card:hover {
-            border-color: var(--brand-accent);
-            background: #FAF5FF;
-        }
-
-        .call-number-info {
-            text-align: left;
-        }
-
-        .call-number-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-        }
-
-        .call-number-value {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-top: 2px;
-        }
-
-        .call-number-actions {
-            display: flex;
-            gap: 8px;
-        }
+        .call-number-card.primary { border-color: #C4B5FD; background: #FAF5FF; }
+        .call-number-card:hover { border-color: var(--brand-accent); background: #FAF5FF; }
+        .call-number-info { text-align: left; }
+        .call-number-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+        .call-number-value { font-size: 18px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+        .call-number-actions { display: flex; gap: 8px; }
 
         .mini-dial-btn {
             text-decoration: none;
             background: var(--brand-primary);
             color: #FFFFFF;
-            padding: 8px 12px;
+            padding: 8px 14px;
             min-height: 36px;
             display: inline-flex;
             align-items: center;
@@ -1197,7 +718,7 @@
             text-decoration: none;
             background: var(--whatsapp-green);
             color: #FFFFFF;
-            padding: 8px 12px;
+            padding: 8px 14px;
             min-height: 36px;
             display: inline-flex;
             align-items: center;
@@ -1207,89 +728,24 @@
             font-weight: 700;
         }
 
-        .admin-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.78);
-            z-index: 1300;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .admin-modal-card {
-            background: #FFFFFF;
-            max-width: 600px;
-            width: 100%;
-            border-radius: 20px;
-            padding: 24px;
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .admin-form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 14px;
-        }
-
-        .admin-form-grid input,
-        .admin-form-grid textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-color);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .admin-form-grid label {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 4px;
-        }
+        .admin-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); z-index: 1300; align-items: center; justify-content: center; padding: 16px; }
+        .admin-modal-card { background: #FFFFFF; max-width: 600px; width: 100%; border-radius: 20px; padding: 24px; max-height: 92vh; overflow-y: auto; }
+        .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+        .admin-form-grid input, .admin-form-grid textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-color); font-size: 13px; font-weight: 600; }
+        .admin-form-grid label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
 
         @media (max-width: 960px) {
-            .filter-bar {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-            .filter-group label {
-                font-size: 10px;
-                margin-bottom: 3px;
-            }
-            .filter-select {
-                min-height: 36px;
-                padding: 6px 8px;
-                font-size: 12.5px;
-                border-radius: 8px;
-            }
-            .reset-btn {
-                grid-column: 1 / -1;
-                min-height: 34px;
-                padding: 6px 10px;
-                font-size: 12px;
-                border-radius: 8px;
-            }
-            .zoom-stage {
-                height: 62vh;
-            }
+            .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .filter-group label { font-size: 10px; margin-bottom: 3px; }
+            .filter-select { min-height: 36px; padding: 6px 8px; font-size: 12.5px; border-radius: 8px; }
+            .reset-btn { grid-column: 1 / -1; min-height: 34px; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+            .zoom-stage { height: 62vh; }
         }
 
         @media (max-width: 768px) {
-            body {
-                padding-bottom: calc(88px + env(safe-area-inset-bottom));
-            }
-            .navbar .nav-actions {
-                display: none;
-            }
-            .mobile-top-actions {
-                display: flex;
-            }
+            body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+            .navbar .nav-actions { display: none; }
+            .mobile-top-actions { display: flex; }
             .mobile-bottom-nav {
                 display: flex;
                 justify-content: space-around;
@@ -1310,9 +766,7 @@
                 transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
                 will-change: transform;
             }
-            .mobile-bottom-nav.nav-hidden {
-                transform: translateY(115%);
-            }
+            .mobile-bottom-nav.nav-hidden { transform: translateY(115%); }
             .bottom-nav-item {
                 flex: 1;
                 min-height: 52px;
@@ -1328,133 +782,41 @@
                 border-radius: 12px;
                 transition: transform 0.1s ease, color 0.15s ease, background 0.15s ease;
             }
-            .bottom-nav-item:active {
-                transform: scale(0.92);
-            }
-            .bottom-nav-item.active {
-                color: var(--brand-primary);
-                background: var(--brand-soft);
-            }
-            .bottom-nav-item.sell {
-                color: #059669;
-                background: #ECFDF5;
-            }
+            .bottom-nav-item:active { transform: scale(0.92); }
+            .bottom-nav-item.active { color: var(--brand-primary); background: var(--brand-soft); }
+            .bottom-nav-item.sell { color: #059669; background: #ECFDF5; }
         }
 
         @media (max-width: 600px) {
-            .admin-mode-bar {
-                padding: 8px 12px;
-                font-size: 11px;
-                gap: 6px;
-            }
-            .admin-mode-bar a {
-                min-height: 34px;
-                padding: 5px 10px;
-                font-size: 11px;
-            }
-            .navbar {
-                padding: 10px 12px;
-                gap: 8px;
-            }
-            .logo {
-                height: 34px;
-            }
-            .page-header {
-                padding: 22px 14px 44px;
-            }
-            .page-header h1 {
-                font-size: 22px;
-                margin-bottom: 4px;
-            }
-            .page-header p {
-                font-size: 12px;
-            }
-            .filter-wrapper {
-                margin: -24px auto 14px;
-                padding: 0 12px;
-            }
-            .search-filter-card {
-                padding: 10px;
-                border-radius: 14px;
-            }
-            .search-input {
-                min-height: 42px;
-                font-size: 13.5px;
-                padding: 8px 34px 8px 38px;
-                border-radius: 11px;
-            }
-            .filter-toggle-btn {
-                min-height: 42px;
-                padding: 0 12px;
-                font-size: 12.5px;
-                border-radius: 11px;
-            }
-            .results-meta, .cars-grid {
-                padding: 0 12px;
-            }
-            .filter-bar {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 7px;
-            }
-            .admin-form-grid {
-                grid-template-columns: 1fr;
-            }
-            .admin-modal-card {
-                padding: 16px;
-            }
-            .cars-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 14px;
-                margin-bottom: 36px;
-            }
-            .card-img-wrap {
-                height: 190px;
-            }
-            .card-body {
-                padding: 14px;
-            }
-            .price-value {
-                font-size: 22px;
-            }
-            .emi-toggle-btn {
-                padding: 7px 9px;
-                font-size: 11.5px;
-            }
-            .card-emi-strip {
-                padding: 9px 10px;
-            }
-            .btn-call,
-            .btn-whatsapp {
-                min-height: 34px;
-                padding: 7px 8px;
-                font-size: 12px;
-                border-radius: 8px;
-            }
-            .modal-details {
-                padding: 16px 14px;
-            }
-            .results-meta {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 2px;
-                font-size: 12px;
-                margin-bottom: 12px;
-            }
-            .filter-select {
-                font-size: 12.5px !important;
-            }
-            .call-number-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .call-number-actions {
-                width: 100%;
-            }
-            .mini-dial-btn, .mini-wa-btn {
-                flex: 1;
-                text-align: center;
-            }
+            .admin-mode-bar { padding: 8px 12px; font-size: 11px; gap: 6px; }
+            .admin-mode-bar a { min-height: 34px; padding: 5px 10px; font-size: 11px; }
+            .navbar { padding: 10px 12px; gap: 8px; }
+            .logo { height: 34px; }
+            .page-header { padding: 22px 14px 44px; }
+            .page-header h1 { font-size: 22px; margin-bottom: 4px; }
+            .page-header p { font-size: 12px; }
+            .filter-wrapper { margin: -24px auto 14px; padding: 0 12px; }
+            .search-filter-card { padding: 10px; border-radius: 14px; }
+            .search-input { min-height: 42px; font-size: 13.5px; padding: 8px 34px 8px 38px; border-radius: 11px; }
+            .filter-toggle-btn { min-height: 42px; padding: 0 12px; font-size: 12.5px; border-radius: 11px; }
+            .results-meta, .cars-grid, .catalog-footer-call { padding: 0 12px; }
+            .catalog-footer-call { margin-bottom: 36px; }
+            .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+            .admin-form-grid { grid-template-columns: 1fr; }
+            .admin-modal-card { padding: 16px; }
+            .cars-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
+            .card-img-wrap { height: 190px; }
+            .card-body { padding: 14px; }
+            .price-value { font-size: 22px; }
+            .emi-toggle-btn { padding: 7px 9px; font-size: 11.5px; }
+            .card-emi-strip { padding: 9px 10px; }
+            .btn-call, .btn-whatsapp { min-height: 36px; padding: 8px 8px; font-size: 12px; border-radius: 8px; }
+            .modal-details { padding: 16px 14px; }
+            .results-meta { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 12px; margin-bottom: 12px; }
+            .filter-select { font-size: 12.5px !important; }
+            .call-number-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .call-number-actions { width: 100%; }
+            .mini-dial-btn, .mini-wa-btn { flex: 1; text-align: center; }
         }
     </style>
 </head>
@@ -1483,12 +845,7 @@
 
     <nav class="navbar">
         <a href="/home" style="text-decoration:none;">
-            <img
-                src="/static/logo.png"
-                alt="DK CAR HUB"
-                class="logo"
-                onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-            >
+            <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
             <div id="logoFallback" class="logo-fallback">
                 <span class="logo-fallback-icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
@@ -1504,19 +861,10 @@
         </div>
 
         <div class="mobile-top-actions">
-            <button
-                type="button"
-                class="mobile-icon-btn"
-                aria-label="Contact Support"
-                onclick="openDeskContactModal()"
-            >
+            <a href="tel:7013953342" class="mobile-icon-btn" aria-label="Call Support">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            </button>
-            <a
-                href="{{ '/admin' if is_admin is sameas true else '/profile' }}"
-                class="mobile-icon-btn"
-                aria-label="Profile"
-            >
+            </a>
+            <a href="{{ '/admin' if is_admin is sameas true else '/profile' }}" class="mobile-icon-btn" aria-label="Profile">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </a>
         </div>
@@ -1549,23 +897,11 @@
                     <span class="search-icon" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     </span>
-                    <input
-                        type="search"
-                        id="searchInput"
-                        class="search-input"
-                        placeholder="Search car model, brand, year, fuel, or city..."
-                        autocomplete="off"
-                    >
+                    <input type="search" id="searchInput" class="search-input" placeholder="Search car model, brand, year, fuel, or city..." autocomplete="off">
                     <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">&times;</button>
                 </div>
 
-                <button
-                    type="button"
-                    id="filterToggleBtn"
-                    class="filter-toggle-btn"
-                    aria-expanded="false"
-                    aria-controls="filterPanel"
-                >
+                <button type="button" id="filterToggleBtn" class="filter-toggle-btn" aria-expanded="false" aria-controls="filterPanel">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
                     <span>Filters</span>
                     <span id="filterCountBadge" class="filter-count-badge">0</span>
@@ -1669,22 +1005,11 @@
             data-status="{{ car[15] }}"
             data-photos="{{ (all_photos | tojson) | forceescape }}"
         >
-            <div
-                class="card-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
-                data-photos="{{ (all_photos | tojson) | forceescape }}"
-                data-idx="0"
-                onclick="openPhotoZoom(this)"
-            >
+            <div class="card-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos="{{ (all_photos | tojson) | forceescape }}" data-idx="0" onclick="openPhotoZoom(this)">
                 <span class="verified-badge">DK Assured</span>
-                {% if car[15] == 'Sold' %}
-                <span class="sold-ribbon">SOLD OUT</span>
-                {% endif %}
+                {% if car[15] == 'Sold' %}<span class="sold-ribbon">SOLD OUT</span>{% endif %}
                 {% if all_photos|length > 0 %}
-                <img
-                    src="{{ photo_url(all_photos[0]) }}"
-                    alt="{{ car[4] }} {{ car[5] }}"
-                    onerror="this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('no-photo-msg')) this.nextElementSibling.style.display='flex';"
-                >
+                <img src="{{ photo_url(all_photos[0]) }}" alt="{{ car[4] }} {{ car[5] }}" onerror="this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('no-photo-msg')) this.nextElementSibling.style.display='flex';">
                 <div class="no-photo-msg" style="display:none;">Photo unavailable</div>
                 {% if all_photos|length > 1 %}
                 <button type="button" class="card-arrow prev" onclick="event.stopPropagation(); stepCardPhoto(this.parentElement, -1)">&#8249;</button>
@@ -1723,9 +1048,7 @@
                         <div class="price-value">₹{{ car[13] }}</div>
                     </div>
                     <div class="price-actions">
-                        <button type="button" class="emi-toggle-btn" aria-expanded="false" onclick="toggleCardEMI(this)">
-                            EMI
-                        </button>
+                        <button type="button" class="emi-toggle-btn" aria-expanded="false" onclick="toggleCardEMI(this)">EMI</button>
                     </div>
                 </div>
 
@@ -1733,34 +1056,19 @@
 
                 <div class="card-emi-strip">
                     <div class="emi-slider-row">
-                        <div class="emi-slider-head">
-                            <span>Loan Amount</span>
-                            <strong class="card-loan-label">₹0</strong>
-                        </div>
+                        <div class="emi-slider-head"><span>Loan Amount</span><strong class="card-loan-label">₹0</strong></div>
                         <input type="range" class="card-loan-slider emi-range" min="0" max="5000000" step="10000" oninput="updateCardEMI(this)">
                     </div>
-
                     <div class="emi-slider-row">
-                        <div class="emi-slider-head">
-                            <span>Interest Rate</span>
-                            <strong class="card-rate-label">9.5%</strong>
-                        </div>
+                        <div class="emi-slider-head"><span>Interest Rate</span><strong class="card-rate-label">9.5%</strong></div>
                         <input type="range" class="card-rate-slider emi-range" min="7" max="18" step="0.25" value="9.5" oninput="updateCardEMI(this)">
                     </div>
-
                     <div class="emi-slider-row">
-                        <div class="emi-slider-head">
-                            <span>Tenure</span>
-                            <strong class="card-tenure-label">60 Mo (5 Yr)</strong>
-                        </div>
+                        <div class="emi-slider-head"><span>Tenure</span><strong class="card-tenure-label">60 Mo (5 Yr)</strong></div>
                         <input type="range" class="card-tenure-slider emi-range" min="12" max="84" step="12" value="60" oninput="updateCardEMI(this)">
                     </div>
-
                     <div class="emi-bottom-row">
-                        <div class="emi-output-line">
-                            <span>EMI:</span>
-                            <strong class="card-emi-val">₹0/mo</strong>
-                        </div>
+                        <div class="emi-output-line"><span>EMI:</span><strong class="card-emi-val">₹0/mo</strong></div>
                     </div>
                 </div>
 
@@ -1770,22 +1078,12 @@
                     {% if car[15] == 'Sold' %}
                     <div class="btn-sold-banner">This Vehicle is Sold Out</div>
                     {% else %}
-                    <button
-                        type="button"
-                        class="btn-call"
-                        onclick="openCallNumbersModal(this.closest('.car-card'))"
-                    >
+                    <a href="tel:7013953342" class="btn-call" onclick="trackBuyerInquiry('{{ full_car_name | e }}', '{{ car[11] | e }}', {{ car[0] }})">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        Contact Support
-                    </button>
+                        Call
+                    </a>
 
-                    <a
-                        href="https://wa.me/917013953342?text={{ wa_detailed_msg | urlencode }}"
-                        target="_blank"
-                        rel="noopener"
-                        class="btn-whatsapp"
-                        onclick="trackBuyerInquiry('{{ full_car_name | e }}', '{{ car[11] | e }}', {{ car[0] }})"
-                    >
+                    <a href="https://wa.me/917013953342?text={{ wa_detailed_msg | urlencode }}" target="_blank" rel="noopener" class="btn-whatsapp" onclick="trackBuyerInquiry('{{ full_car_name | e }}', '{{ car[11] | e }}', {{ car[0] }})">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                         WhatsApp
                     </a>
@@ -1795,28 +1093,10 @@
 
             {% if is_admin is sameas true %}
             <div class="admin-card-controls">
-                <button
-                    type="button"
-                    class="adm-btn adm-edit"
-                    onclick="openAdminEditModal({{ (car | tojson) | forceescape }})"
-                >Edit Details</button>
-
-                <button
-                    type="button"
-                    class="adm-btn adm-photo"
-                    onclick="openAdminPhotoModal({{ car[0] }}, '{{ (car[4] ~ ' ' ~ car[5]) | e }}', {{ all_photos|length }})"
-                >+ Photos ({{ all_photos|length }}/6)</button>
-
-                <a
-                    href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/cars"
-                    class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}"
-                >{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</a>
-
-                <a
-                    href="/admin/inventory/delete/{{ car[0] }}?next=/cars"
-                    class="adm-btn adm-del"
-                    onclick="return confirm('Permanently delete {{ (car[4] ~ ' ' ~ car[5]) | e }}?');"
-                >Delete Car</a>
+                <button type="button" class="adm-btn adm-edit" onclick="openAdminEditModal({{ (car | tojson) | forceescape }})">Edit Details</button>
+                <button type="button" class="adm-btn adm-photo" onclick="openAdminPhotoModal({{ car[0] }}, '{{ (car[4] ~ ' ' ~ car[5]) | e }}', {{ all_photos|length }})">+ Photos ({{ all_photos|length }}/6)</button>
+                <a href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/cars" class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}">{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</a>
+                <a href="/admin/inventory/delete/{{ car[0] }}?next=/cars" class="adm-btn adm-del" onclick="return confirm('Permanently delete {{ (car[4] ~ ' ' ~ car[5]) | e }}?');">Delete Car</a>
             </div>
             {% endif %}
         </div>
@@ -1826,6 +1106,26 @@
             <h3>No cars match your search or filters</h3>
             <p>Try clearing your search or one or more filters to see all available vehicles.</p>
             <button type="button" class="reset-btn" onclick="resetAllFilters()">Clear All Filters</button>
+        </div>
+    </div>
+
+    <div class="catalog-footer-call" aria-label="Direct Call and WhatsApp Line">
+        <div class="catalog-call-box">
+            <div>
+                <div class="catalog-call-title">Need help choosing a vehicle?</div>
+                <div class="catalog-call-sub">Call or message our desk directly for inspection details, RC status, or test drives.</div>
+            </div>
+            <div class="catalog-call-actions">
+                <a href="tel:7013953342" class="catalog-call-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Call 7013953342
+                </a>
+                <a href="https://wa.me/917013953342?text=Hi%20DK%20Car%20Hub%2C%20I%20would%20like%20to%20enquire%20about%20available%20cars." target="_blank" rel="noopener" class="catalog-call-btn whatsapp">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    WhatsApp
+                </a>
+                <a href="tel:7989957721" class="catalog-call-btn secondary">Call 7989957721</a>
+            </div>
         </div>
     </div>
 
@@ -1851,65 +1151,31 @@
                     </div>
 
                     <div class="modal-specs-grid">
-                        <div class="modal-spec-item">
-                            <span>Reg. Year</span>
-                            <strong id="modalYear">-</strong>
-                        </div>
-                        <div class="modal-spec-item">
-                            <span>Location</span>
-                            <strong id="modalLocation">-</strong>
-                        </div>
-                        <div class="modal-spec-item">
-                            <span>Transmission</span>
-                            <strong id="modalTransmission">-</strong>
-                        </div>
-                        <div class="modal-spec-item">
-                            <span>Fuel Type</span>
-                            <strong id="modalFuel">-</strong>
-                        </div>
-                        <div class="modal-spec-item">
-                            <span>KM Driven</span>
-                            <strong id="modalKm">-</strong>
-                        </div>
-                        <div class="modal-spec-item">
-                            <span>Ownership</span>
-                            <strong id="modalOwner">-</strong>
-                        </div>
+                        <div class="modal-spec-item"><span>Reg. Year</span><strong id="modalYear">-</strong></div>
+                        <div class="modal-spec-item"><span>Location</span><strong id="modalLocation">-</strong></div>
+                        <div class="modal-spec-item"><span>Transmission</span><strong id="modalTransmission">-</strong></div>
+                        <div class="modal-spec-item"><span>Fuel Type</span><strong id="modalFuel">-</strong></div>
+                        <div class="modal-spec-item"><span>KM Driven</span><strong id="modalKm">-</strong></div>
+                        <div class="modal-spec-item"><span>Ownership</span><strong id="modalOwner">-</strong></div>
                     </div>
 
                     <p class="modal-desc" id="modalDesc"></p>
 
                     <div class="modal-emi-box">
                         <div class="modal-emi-title">Instant EMI Calculator</div>
-
                         <div class="emi-slider-row">
-                            <div class="emi-slider-head">
-                                <span>Loan Amount</span>
-                                <strong id="modalLoanLabel">₹0</strong>
-                            </div>
+                            <div class="emi-slider-head"><span>Loan Amount</span><strong id="modalLoanLabel">₹0</strong></div>
                             <input type="range" id="modalLoanSlider" class="emi-range" min="0" max="5000000" step="10000" oninput="calculateModalEMI()">
                         </div>
-
                         <div class="emi-slider-row">
-                            <div class="emi-slider-head">
-                                <span>Interest Rate</span>
-                                <strong id="modalRateLabel">9.5%</strong>
-                            </div>
+                            <div class="emi-slider-head"><span>Interest Rate</span><strong id="modalRateLabel">9.5%</strong></div>
                             <input type="range" id="modalRateSlider" class="emi-range" min="7" max="18" step="0.25" value="9.5" oninput="calculateModalEMI()">
                         </div>
-
                         <div class="emi-slider-row">
-                            <div class="emi-slider-head">
-                                <span>Tenure</span>
-                                <strong id="modalTenureLabel">60 Months (5 Yr)</strong>
-                            </div>
+                            <div class="emi-slider-head"><span>Tenure</span><strong id="modalTenureLabel">60 Months (5 Yr)</strong></div>
                             <input type="range" id="modalTenureSlider" class="emi-range" min="12" max="84" step="12" value="60" oninput="calculateModalEMI()">
                         </div>
-
-                        <div class="modal-emi-result">
-                            <span>Monthly EMI</span>
-                            <span id="modalEmiOutput">₹0 / mo</span>
-                        </div>
+                        <div class="modal-emi-result"><span>Monthly EMI</span><span id="modalEmiOutput">₹0 / mo</span></div>
                     </div>
 
                     <div class="contact-actions" id="modalContactActions"></div>
@@ -1921,12 +1187,10 @@
     <div class="call-modal-backdrop" id="callNumbersModal" onclick="if(event.target === this) closeCallNumbersModal()">
         <div class="call-modal-box">
             <button type="button" class="modal-close" onclick="closeCallNumbersModal()" aria-label="Close">&times;</button>
-
             <div class="call-modal-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </div>
-
-            <h3>Contact Support</h3>
+            <h3>Call &amp; WhatsApp Desk</h3>
             <p class="call-modal-subtitle" id="callModalCarLabel">Connect directly with our Buy &amp; Inspection Desk</p>
 
             <div class="call-number-card primary">
@@ -1942,7 +1206,7 @@
 
             <div class="call-number-card">
                 <div class="call-number-info">
-                    <div class="call-number-label">Secondary Support</div>
+                    <div class="call-number-label">Secondary Desk</div>
                     <div class="call-number-value">7989957721</div>
                 </div>
                 <div class="call-number-actions">
@@ -2014,34 +1278,15 @@
             const hideNav = () => bottomNav.classList.add('nav-hidden');
 
             window.addEventListener('scroll', () => {
-                if (window.innerWidth > 768) {
-                    showNav();
-                    return;
-                }
-
+                if (window.innerWidth > 768) { showNav(); return; }
                 const currentY = window.scrollY;
-                const scrollingDown = currentY > lastScrollY + 2;
-                const scrollingUp = currentY < lastScrollY - 2;
-
-                if (scrollingDown && currentY > 80) {
-                    hideNav();
-                } else if (scrollingUp || currentY <= 40) {
-                    showNav();
-                }
-
+                if (currentY > lastScrollY + 2 && currentY > 80) hideNav();
+                else if (currentY < lastScrollY - 2 || currentY <= 40) showNav();
                 lastScrollY = currentY;
                 clearTimeout(stopTimer);
                 stopTimer = setTimeout(showNav, 250);
             }, { passive: true });
         })();
-
-        function openDeskContactModal() {
-            document.getElementById('callModalCarLabel').textContent = 'Connect directly with our Buy & Inspection Desk';
-            document.getElementById('callModalWaMain').href =
-                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi DK Car Hub, I would like to enquire about available cars.')}`;
-            document.getElementById('callNumbersModal').classList.add('open');
-            syncBodyOverflow();
-        }
 
         function syncBodyOverflow() {
             const zoomOpen = document.getElementById('photoZoomModal')?.classList.contains('open');
@@ -2054,9 +1299,7 @@
 
         function resolvePhotoUrl(entry) {
             if (!entry) return '';
-            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) {
-                return entry;
-            }
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) return entry;
             return `/static/uploads/${entry}`;
         }
 
@@ -2066,10 +1309,7 @@
             let idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
             const img = wrap.querySelector('img');
-            if (img) {
-                img.style.display = 'block';
-                img.src = resolvePhotoUrl(photos[idx]);
-            }
+            if (img) { img.style.display = 'block'; img.src = resolvePhotoUrl(photos[idx]); }
             const counter = wrap.querySelector('.photo-counter-text');
             if (counter) counter.textContent = `${idx + 1} / ${photos.length}`;
         }
@@ -2079,24 +1319,16 @@
 
         function openPhotoZoom(wrap) {
             if (!wrap) return;
-            try {
-                zoomPhotos = JSON.parse(wrap.dataset.photos || '[]');
-            } catch (e) {
-                zoomPhotos = [];
-            }
+            try { zoomPhotos = JSON.parse(wrap.dataset.photos || '[]'); } catch (e) { zoomPhotos = []; }
             if (!zoomPhotos.length) return;
             zoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
             if (zoomIdx < 0 || zoomIdx >= zoomPhotos.length) zoomIdx = 0;
-
             renderPhotoZoom();
             document.getElementById('photoZoomModal').classList.add('open');
             syncBodyOverflow();
         }
 
-        function closePhotoZoom() {
-            document.getElementById('photoZoomModal').classList.remove('open');
-            syncBodyOverflow();
-        }
+        function closePhotoZoom() { document.getElementById('photoZoomModal').classList.remove('open'); syncBodyOverflow(); }
 
         function renderPhotoZoom() {
             const mainImg = document.getElementById('zoomMainImg');
@@ -2104,23 +1336,17 @@
             const thumbs = document.getElementById('zoomThumbs');
             const prevBtn = document.getElementById('zoomPrevBtn');
             const nextBtn = document.getElementById('zoomNextBtn');
-
             mainImg.src = resolvePhotoUrl(zoomPhotos[zoomIdx]);
             counter.textContent = `${zoomIdx + 1} / ${zoomPhotos.length}`;
-
             const showArrows = zoomPhotos.length > 1;
             prevBtn.style.display = showArrows ? 'flex' : 'none';
             nextBtn.style.display = showArrows ? 'flex' : 'none';
-
             thumbs.innerHTML = '';
             zoomPhotos.forEach((p, idx) => {
                 const t = document.createElement('img');
                 t.src = resolvePhotoUrl(p);
                 t.className = `zoom-thumb-img ${idx === zoomIdx ? 'active' : ''}`;
-                t.onclick = () => {
-                    zoomIdx = idx;
-                    renderPhotoZoom();
-                };
+                t.onclick = () => { zoomIdx = idx; renderPhotoZoom(); };
                 thumbs.appendChild(t);
             });
         }
@@ -2162,33 +1388,11 @@
 
         function trackBuyerInquiry(carTitle, location, carId) {
             const payload = JSON.stringify({ car: carTitle, location: location || "", car_id: carId || null });
-            if (navigator.sendBeacon) {
-                const blob = new Blob([payload], { type: 'application/json' });
-                navigator.sendBeacon('/track-buyer', blob);
-            }
-            fetch('/track-buyer', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                keepalive: true,
-                body: payload
-            }).catch(() => {});
+            if (navigator.sendBeacon) navigator.sendBeacon('/track-buyer', new Blob([payload], { type: 'application/json' }));
+            fetch('/track-buyer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: payload }).catch(() => {});
         }
 
-        function openCallNumbersModal(card) {
-            const carData = extractCarData(card);
-            const fullTitle = `${carData.brand} ${carData.model} (${carData.year}) - ₹${carData.price}`;
-            trackBuyerInquiry(fullTitle, carData.location, carData.id);
-
-            document.getElementById('callModalCarLabel').textContent = `Enquiring for: ${fullTitle}`;
-            document.getElementById('callModalWaMain').href = buildDetailedWhatsAppUrl(carData);
-            document.getElementById('callNumbersModal').classList.add('open');
-            syncBodyOverflow();
-        }
-
-        function closeCallNumbersModal() {
-            document.getElementById('callNumbersModal').classList.remove('open');
-            syncBodyOverflow();
-        }
+        function closeCallNumbersModal() { document.getElementById('callNumbersModal').classList.remove('open'); syncBodyOverflow(); }
 
         function computeMonthlyEMI(principal, annualRate, months) {
             if (!principal || principal <= 0 || !months || months <= 0) return 0;
@@ -2215,16 +1419,13 @@
             const isOpen = strip.classList.toggle('open');
             btn.classList.toggle('active', isOpen);
             btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            if (isOpen) {
-                updateCardEMI(strip.querySelector('.card-loan-slider'));
-            }
+            if (isOpen) updateCardEMI(strip.querySelector('.card-loan-slider'));
         }
 
         document.querySelectorAll('.car-card').forEach(card => {
             const price = parseNumericPrice(card.dataset.price);
             const maxLoan = price > 0 ? price : 3000000;
             const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
-
             const loanSlider = card.querySelector('.card-loan-slider');
             loanSlider.max = maxLoan;
             loanSlider.min = Math.min(50000, maxLoan);
@@ -2237,11 +1438,9 @@
             const loan = parseFloat(strip.querySelector('.card-loan-slider').value) || 0;
             const rate = parseFloat(strip.querySelector('.card-rate-slider').value) || 0;
             const tenure = parseInt(strip.querySelector('.card-tenure-slider').value, 10) || 60;
-
             strip.querySelector('.card-loan-label').textContent = `₹${loan.toLocaleString('en-IN')}`;
             strip.querySelector('.card-rate-label').textContent = `${rate}%`;
             strip.querySelector('.card-tenure-label').textContent = formatTenureLabel(tenure, false);
-
             const emi = computeMonthlyEMI(loan, rate, tenure);
             strip.querySelector('.card-emi-val').textContent = `₹${emi.toLocaleString('en-IN')}/mo`;
         }
@@ -2251,7 +1450,6 @@
         const filterToggleBtn = document.getElementById('filterToggleBtn');
         const filterPanel = document.getElementById('filterPanel');
         const filterCountBadge = document.getElementById('filterCountBadge');
-
         const filterBrand = document.getElementById('filterBrand');
         const filterTransmission = document.getElementById('filterTransmission');
         const filterFuel = document.getElementById('filterFuel');
@@ -2268,86 +1466,48 @@
             filterToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
-        filterToggleBtn.addEventListener('click', () => {
-            const willOpen = !filterPanel.classList.contains('open');
-            setFilterPanelOpen(willOpen);
-        });
+        filterToggleBtn.addEventListener('click', () => setFilterPanelOpen(!filterPanel.classList.contains('open')));
 
         cards.forEach(card => {
             const b = (card.dataset.brand || "").trim();
             if (b && !Array.from(filterBrand.options).some(o => o.value.toLowerCase() === b.toLowerCase())) {
-                const opt = document.createElement('option');
-                opt.value = b;
-                opt.textContent = b;
-                filterBrand.appendChild(opt);
+                const opt = document.createElement('option'); opt.value = b; opt.textContent = b; filterBrand.appendChild(opt);
             }
             const l = (card.dataset.location || "").trim();
             if (l && !Array.from(filterLocation.options).some(o => o.value.toLowerCase() === l.toLowerCase())) {
-                const opt = document.createElement('option');
-                opt.value = l;
-                opt.textContent = l;
-                filterLocation.appendChild(opt);
+                const opt = document.createElement('option'); opt.value = l; opt.textContent = l; filterLocation.appendChild(opt);
             }
         });
 
         const urlParams = new URLSearchParams(window.location.search);
         let hasPresetFilter = false;
-
-        if (urlParams.get('q')) {
-            searchInput.value = urlParams.get('q');
-        }
+        if (urlParams.get('q')) searchInput.value = urlParams.get('q');
         if (urlParams.get('brand')) {
             const b = urlParams.get('brand').toLowerCase();
             for (const opt of filterBrand.options) {
                 if (opt.value && (opt.value.toLowerCase().includes(b) || b.includes(opt.value.toLowerCase()))) {
-                    filterBrand.value = opt.value;
-                    hasPresetFilter = true;
-                    break;
+                    filterBrand.value = opt.value; hasPresetFilter = true; break;
                 }
             }
         }
-        if (urlParams.get('transmission')) {
-            filterTransmission.value = urlParams.get('transmission');
-            hasPresetFilter = true;
-        }
-        if (urlParams.get('fuel')) {
-            filterFuel.value = urlParams.get('fuel');
-            hasPresetFilter = true;
-        }
+        if (urlParams.get('transmission')) { filterTransmission.value = urlParams.get('transmission'); hasPresetFilter = true; }
+        if (urlParams.get('fuel')) { filterFuel.value = urlParams.get('fuel'); hasPresetFilter = true; }
         if (urlParams.get('price')) {
             const pLakhs = parseInt(urlParams.get('price'), 10);
-            if (pLakhs && pLakhs < 100) {
-                filterPrice.value = String(pLakhs * 100000);
-            } else if (pLakhs) {
-                filterPrice.value = String(pLakhs);
-            }
+            filterPrice.value = pLakhs && pLakhs < 100 ? String(pLakhs * 100000) : (pLakhs ? String(pLakhs) : '');
             hasPresetFilter = true;
         }
         filterLocation.value = "";
         const initialCity = (urlParams.get('city') || urlParams.get('location') || "").trim();
         if (initialCity && initialCity.toLowerCase() !== "all cities" && initialCity.toLowerCase() !== "all locations") {
             for (const opt of filterLocation.options) {
-                if (opt.value.toLowerCase() === initialCity.toLowerCase()) {
-                    filterLocation.value = opt.value;
-                    hasPresetFilter = true;
-                    break;
-                }
+                if (opt.value.toLowerCase() === initialCity.toLowerCase()) { filterLocation.value = opt.value; hasPresetFilter = true; break; }
             }
         }
-
-        if (hasPresetFilter) {
-            setFilterPanelOpen(true);
-        }
+        if (hasPresetFilter) setFilterPanelOpen(true);
 
         function updateFilterBadge() {
-            const activeCount = [
-                filterBrand.value,
-                filterTransmission.value,
-                filterFuel.value,
-                filterLocation.value,
-                filterPrice.value
-            ].filter(Boolean).length;
-
+            const activeCount = [filterBrand.value, filterTransmission.value, filterFuel.value, filterLocation.value, filterPrice.value].filter(Boolean).length;
             filterCountBadge.textContent = activeCount;
             filterCountBadge.classList.toggle('visible', activeCount > 0);
         }
@@ -2355,17 +1515,14 @@
         function applyFilters() {
             const queryVal = searchInput.value.toLowerCase().trim();
             clearSearchBtn.classList.toggle('visible', queryVal.length > 0);
-
             const brandVal = filterBrand.value.toLowerCase().trim();
             const transVal = filterTransmission.value.toLowerCase().trim();
             const fuelVal = filterFuel.value.toLowerCase().trim();
             const locVal = filterLocation.value.toLowerCase().trim();
             const maxPriceVal = parseFloat(filterPrice.value) || Infinity;
-
             updateFilterBadge();
 
             let count = 0;
-
             cards.forEach(card => {
                 const cBrand = (card.dataset.brand || "").toLowerCase();
                 const cModel = (card.dataset.model || "").toLowerCase();
@@ -2376,60 +1533,33 @@
                 const cDesc = (card.dataset.description || "").toLowerCase();
                 const cLoc = (card.dataset.location || "").toLowerCase();
                 const cPrice = parseNumericPrice(card.dataset.price);
-
                 const searchableText = `${cBrand} ${cModel} ${cYear} ${cTrans} ${cFuel} ${cOwner} ${cDesc} ${cLoc} ${card.dataset.price || ''}`;
-                const matchSearch = !queryVal || searchableText.includes(queryVal);
-                const matchBrand = !brandVal || cBrand.includes(brandVal) || brandVal.includes(cBrand);
-                const matchTrans = !transVal || cTrans === transVal;
-                const matchFuel = !fuelVal || cFuel === fuelVal;
-                const matchLoc = !locVal || cLoc === locVal;
-                const matchPrice = maxPriceVal === Infinity || (cPrice > 0 && cPrice <= maxPriceVal);
-
-                if (matchSearch && matchBrand && matchTrans && matchFuel && matchLoc && matchPrice) {
-                    card.style.display = 'flex';
-                    count++;
-                } else {
-                    card.style.display = 'none';
-                }
+                const ok = (!queryVal || searchableText.includes(queryVal)) && (!brandVal || cBrand.includes(brandVal) || brandVal.includes(cBrand)) && (!transVal || cTrans === transVal) && (!fuelVal || cFuel === fuelVal) && (!locVal || cLoc === locVal) && (maxPriceVal === Infinity || (cPrice > 0 && cPrice <= maxPriceVal));
+                card.style.display = ok ? 'flex' : 'none';
+                if (ok) count++;
             });
-
             visibleCountEl.textContent = count;
             emptyStateEl.style.display = count === 0 ? 'block' : 'none';
         }
 
         function resetAllFilters() {
-            searchInput.value = "";
-            filterBrand.value = "";
-            filterTransmission.value = "";
-            filterFuel.value = "";
-            filterLocation.value = "";
-            filterPrice.value = "";
+            searchInput.value = ""; filterBrand.value = ""; filterTransmission.value = ""; filterFuel.value = ""; filterLocation.value = ""; filterPrice.value = "";
             applyFilters();
         }
 
         searchInput.addEventListener('input', applyFilters);
-        clearSearchBtn.addEventListener('click', () => {
-            searchInput.value = "";
-            searchInput.focus();
-            applyFilters();
-        });
-        [filterBrand, filterTransmission, filterFuel, filterLocation, filterPrice].forEach(sel => {
-            sel.addEventListener('change', applyFilters);
-        });
+        clearSearchBtn.addEventListener('click', () => { searchInput.value = ""; searchInput.focus(); applyFilters(); });
+        [filterBrand, filterTransmission, filterFuel, filterLocation, filterPrice].forEach(sel => sel.addEventListener('change', applyFilters));
         resetFiltersBtn.addEventListener('click', resetAllFilters);
-
         applyFilters();
 
         function openCarModal(card) {
             const carData = extractCarData(card);
             const fullCarName = `${carData.brand} ${carData.model} (${carData.year}) - ₹${carData.price}`;
             const isSold = carData.status === 'Sold';
-
             trackBuyerInquiry(fullCarName, carData.location, carData.id);
 
-            document.getElementById('modalTitle').textContent = isSold
-                ? `${carData.brand} ${carData.model} [SOLD OUT]`
-                : `${carData.brand} ${carData.model}`;
+            document.getElementById('modalTitle').textContent = isSold ? `${carData.brand} ${carData.model} [SOLD OUT]` : `${carData.brand} ${carData.model}`;
             document.getElementById('modalPrice').textContent = `₹${carData.price}`;
             document.getElementById('modalYear').textContent = carData.year;
             document.getElementById('modalLocation').textContent = carData.location;
@@ -2442,17 +1572,13 @@
             const numericPrice = parseNumericPrice(carData.price);
             const maxLoan = numericPrice > 0 ? numericPrice : 3000000;
             const defaultLoan = numericPrice > 0 ? Math.round(numericPrice * 0.85) : 300000;
-
             const modalLoanSlider = document.getElementById('modalLoanSlider');
             modalLoanSlider.max = maxLoan;
             modalLoanSlider.min = Math.min(50000, maxLoan);
             modalLoanSlider.value = Math.min(defaultLoan, maxLoan);
 
             const cardTenure = card.querySelector('.card-tenure-slider');
-            if (cardTenure) {
-                document.getElementById('modalTenureSlider').value = cardTenure.value;
-            }
-
+            if (cardTenure) document.getElementById('modalTenureSlider').value = cardTenure.value;
             calculateModalEMI();
 
             const modalActions = document.getElementById('modalContactActions');
@@ -2460,16 +1586,16 @@
                 modalActions.innerHTML = `<div class="btn-sold-banner">This Vehicle is Sold Out</div>`;
             } else {
                 modalActions.innerHTML = `
-                    <button type="button" id="modalCallBtn" class="btn-call">
+                    <a href="tel:7013953342" id="modalCallLink" class="btn-call">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        Contact Support
-                    </button>
+                        Call
+                    </a>
                     <a id="modalWaBtn" href="${buildDetailedWhatsAppUrl(carData)}" target="_blank" rel="noopener" class="btn-whatsapp">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                         WhatsApp
                     </a>
                 `;
-                document.getElementById('modalCallBtn').onclick = () => openCallNumbersModal(card);
+                document.getElementById('modalCallLink').onclick = () => trackBuyerInquiry(fullCarName, carData.location, carData.id);
                 document.getElementById('modalWaBtn').onclick = () => trackBuyerInquiry(fullCarName, carData.location, carData.id);
             }
 
@@ -2477,20 +1603,15 @@
             syncBodyOverflow();
         }
 
-        function closeCarModal() {
-            document.getElementById('carModal').classList.remove('open');
-            syncBodyOverflow();
-        }
+        function closeCarModal() { document.getElementById('carModal').classList.remove('open'); syncBodyOverflow(); }
 
         function calculateModalEMI() {
             const loan = parseFloat(document.getElementById('modalLoanSlider').value) || 0;
             const rate = parseFloat(document.getElementById('modalRateSlider').value) || 0;
             const tenure = parseInt(document.getElementById('modalTenureSlider').value, 10) || 60;
-
             document.getElementById('modalLoanLabel').textContent = `₹${loan.toLocaleString('en-IN')}`;
             document.getElementById('modalRateLabel').textContent = `${rate}%`;
             document.getElementById('modalTenureLabel').textContent = formatTenureLabel(tenure, true);
-
             const emi = computeMonthlyEMI(loan, rate, tenure);
             document.getElementById('modalEmiOutput').textContent = `₹${emi.toLocaleString('en-IN')} / mo`;
         }
@@ -2506,16 +1627,11 @@
 
         function openAdminEditModal(car) {
             document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
-            document.getElementById('edBrand').value = car[4] || '';
-            document.getElementById('edModel').value = car[5] || '';
-            document.getElementById('edYear').value = car[6] || '';
-            document.getElementById('edFuel').value = car[7] || '';
-            document.getElementById('edTrans').value = car[8] || '';
-            document.getElementById('edKm').value = car[9] || '';
-            document.getElementById('edOwner').value = car[10] || '';
-            document.getElementById('edLoc').value = car[11] || '';
-            document.getElementById('edDesc').value = car[12] || '';
-            document.getElementById('edPrice').value = car[13] || '';
+            document.getElementById('edBrand').value = car[4] || ''; document.getElementById('edModel').value = car[5] || '';
+            document.getElementById('edYear').value = car[6] || ''; document.getElementById('edFuel').value = car[7] || '';
+            document.getElementById('edTrans').value = car[8] || ''; document.getElementById('edKm').value = car[9] || '';
+            document.getElementById('edOwner').value = car[10] || ''; document.getElementById('edLoc').value = car[11] || '';
+            document.getElementById('edDesc').value = car[12] || ''; document.getElementById('edPrice').value = car[13] || '';
             document.getElementById('adminEditModal').style.display = 'flex';
             syncBodyOverflow();
         }
@@ -2530,12 +1646,8 @@
         {% endif %}
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closePhotoZoom();
-                closeCallNumbersModal();
-                closeCarModal();
-                if (typeof closeAdminModals === 'function') closeAdminModals();
-            } else if (document.getElementById('photoZoomModal').classList.contains('open')) {
+            if (e.key === 'Escape') { closePhotoZoom(); closeCallNumbersModal(); closeCarModal(); if (typeof closeAdminModals === 'function') closeAdminModals(); }
+            else if (document.getElementById('photoZoomModal').classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepZoomPhoto(-1);
                 if (e.key === 'ArrowRight') stepZoomPhoto(1);
             }
