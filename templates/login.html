@@ -22,6 +22,8 @@
             --brand-accent: #7C3AED;
             --brand-dark: #2E054E;
             --brand-soft: #F3E8FF;
+            --admin-blue: #2563EB;
+            --admin-blue-dark: #1D4ED8;
             --whatsapp-green: #16A34A;
             --text-main: #0F172A;
             --text-muted: #64748B;
@@ -61,19 +63,8 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        /* White Auth Panel (Left on Desktop, Top on Mobile) */
-        .auth-panel {
-            order: 1;
-            padding: 40px 44px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: #FFFFFF;
-        }
-
-        /* Purple/Indigo Showcase Panel (Right on Desktop, Bottom on Mobile) */
+        /* Left Showcase Panel */
         .showcase-panel {
-            order: 2;
             background:
                 linear-gradient(165deg, rgba(46, 5, 78, 0.94) 0%, rgba(27, 20, 100, 0.95) 100%),
                 url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
@@ -158,6 +149,15 @@
             color: rgba(255, 255, 255, 0.72);
         }
 
+        /* Right Auth Panel */
+        .auth-panel {
+            padding: 40px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #FFFFFF;
+        }
+
         .auth-topbar {
             display: flex;
             align-items: center;
@@ -200,52 +200,36 @@
             justify-content: center;
         }
 
-        /* Fancy Admin Login Pill */
+        /* Filled Blue Admin Login Button */
         .admin-pill-btn {
-            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 10px 16px;
             min-height: 42px;
             border-radius: 999px;
-            border: 1px solid rgba(124, 58, 237, 0.35);
-            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
-            color: var(--brand-primary);
+            border: none;
+            background: linear-gradient(135deg, var(--admin-blue) 0%, var(--admin-blue-dark) 100%);
+            color: #FFFFFF;
             font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 18px -6px rgba(79, 29, 122, 0.25);
-            transition: all 0.22s ease;
-            overflow: hidden;
+            box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .admin-pill-btn::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #7C3AED 0%, #4F1D7A 100%);
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            z-index: 0;
-        }
-
-        .admin-pill-btn:hover::before,
-        .admin-pill-btn.active::before {
-            opacity: 1;
-        }
-
-        .admin-pill-btn:hover,
-        .admin-pill-btn.active {
-            color: #FFFFFF;
-            border-color: transparent;
+        .admin-pill-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 12px 24px -8px rgba(79, 29, 122, 0.55);
+            box-shadow: 0 12px 24px -6px rgba(29, 78, 216, 0.65);
         }
 
-        .admin-pill-btn > * {
-            position: relative;
-            z-index: 1;
+        .admin-pill-btn:active {
+            transform: scale(0.97);
+        }
+
+        .admin-pill-btn.active {
+            background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+            box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.45);
         }
 
         .form-header {
@@ -512,17 +496,11 @@
             color: #3730A3;
         }
 
-        /* Mobile Bottom Dock */
-        .mobile-quick-dock {
-            display: none;
-        }
-
         @media (max-width: 920px) {
             body {
                 padding: 0;
                 align-items: stretch;
-                background: #F8FAFC;
-                padding-bottom: calc(74px + env(safe-area-inset-bottom));
+                background: #FFFFFF;
             }
 
             .app-shell {
@@ -531,92 +509,40 @@
                 box-shadow: none;
                 border: none;
                 min-height: 100dvh;
+                width: 100%;
+                max-width: none;
+                background: #FFFFFF;
             }
 
-            /* White panel stays on TOP on mobile */
+            .showcase-panel {
+                display: none;
+            }
+
             .auth-panel {
-                order: 1;
-                padding: 18px 18px 26px;
-                justify-content: flex-start;
-                border-radius: 0 0 28px 28px;
-                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-                z-index: 2;
+                min-height: 100dvh;
+                width: 100%;
+                padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+                justify-content: space-between;
+                border-radius: 0;
+                background: #FFFFFF;
             }
 
             .auth-topbar {
-                margin-bottom: 18px;
+                margin-bottom: 22px;
             }
 
             .logo {
-                height: 38px;
+                height: 40px;
             }
 
             .admin-pill-btn {
-                padding: 8px 13px;
+                padding: 8px 14px;
                 min-height: 38px;
                 font-size: 12px;
             }
 
             .form-title {
-                font-size: 24px;
-            }
-
-            /* Purple/indigo showcase stays BELOW on mobile */
-            .showcase-panel {
-                order: 2;
-                padding: 26px 18px 34px;
-                border-radius: 28px 28px 0 0;
-                margin-top: 14px;
-            }
-
-            .showcase-panel h1 {
-                font-size: 28px;
-            }
-
-            .trust-grid {
-                grid-template-columns: 1fr;
-                gap: 9px;
-            }
-
-            .showcase-footer {
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .mobile-quick-dock {
-                display: flex;
-                position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                min-height: 62px;
-                padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
-                background: rgba(255, 255, 255, 0.96);
-                backdrop-filter: blur(12px);
-                border-top: 1px solid var(--border-color);
-                box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
-                z-index: 50;
-                gap: 8px;
-            }
-
-            .dock-btn {
-                flex: 1;
-                border: none;
-                border-radius: 12px;
-                background: var(--brand-soft);
-                color: var(--brand-primary);
-                font-size: 12px;
-                font-weight: 800;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 6px;
-                cursor: pointer;
-            }
-
-            .dock-btn.primary {
-                background: var(--brand-primary);
-                color: #FFFFFF;
+                font-size: 25px;
             }
         }
     </style>
@@ -625,7 +551,7 @@
 <body>
 
     <main class="app-shell">
-        <!-- LEFT ON DESKTOP / TOP ON MOBILE: WHITE AUTH PANEL -->
+        <!-- AUTH PANEL (FULL-SCREEN WHITE ON MOBILE) -->
         <section class="auth-panel" aria-label="Login Panel">
             <div>
                 <div class="auth-topbar">
@@ -778,7 +704,7 @@
             </div>
         </section>
 
-        <!-- RIGHT ON DESKTOP / BOTTOM ON MOBILE: SHOWCASE PANEL -->
+        <!-- DESKTOP SHOWCASE PANEL -->
         <aside class="showcase-panel" aria-label="DK Car Hub Highlights">
             <div>
                 <div class="status-pill">
@@ -818,23 +744,12 @@
         </aside>
     </main>
 
-    <!-- MOBILE QUICK DOCK -->
-    <nav class="mobile-quick-dock" aria-label="Quick Actions">
-        <button type="button" class="dock-btn" onclick="openSupportFromDock()">
-            <span>DK Support Hub</span>
-        </button>
-        <button type="button" class="dock-btn primary" onclick="toggleLoginMode()">
-            <span id="dockRoleLabel">{{ 'Customer Login' if show_admin else 'Admin Login' }}</span>
-        </button>
-    </nav>
-
     <script>
         function toggleLoginMode() {
             const userBox = document.getElementById('userFormBox');
             const adminBox = document.getElementById('adminFormBox');
             const btn = document.getElementById('toggleAdminBtn');
             const label = document.getElementById('toggleAdminLabel');
-            const dockLabel = document.getElementById('dockRoleLabel');
             const showingAdmin = adminBox.style.display === 'block';
 
             if (showingAdmin) {
@@ -842,13 +757,11 @@
                 userBox.style.display = 'block';
                 btn.classList.remove('active');
                 label.textContent = 'Admin Login';
-                if (dockLabel) dockLabel.textContent = 'Admin Login';
             } else {
                 userBox.style.display = 'none';
                 adminBox.style.display = 'block';
                 btn.classList.add('active');
                 label.textContent = 'Customer Login';
-                if (dockLabel) dockLabel.textContent = 'Customer Login';
             }
         }
 
@@ -861,11 +774,6 @@
             drawer.classList.toggle('open', willOpen);
             btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
             chevron.innerHTML = willOpen ? '&#9652;' : '&#9662;';
-        }
-
-        function openSupportFromDock() {
-            toggleSupportHub(true);
-            document.getElementById('supportHubBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function copySupportNumber(num, btnEl) {
