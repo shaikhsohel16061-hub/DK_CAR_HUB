@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#4F1D7A">
+    <link rel="manifest" href="/static/manifest.json">
     <title>Buy Verified Used Cars | DK CAR HUB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +90,27 @@
             display: block;
         }
 
+        .logo-fallback {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-fallback-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .city-pill {
             display: inline-flex;
             align-items: center;
@@ -135,6 +157,7 @@
         }
 
         .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
+        .nav-btn.home:hover { background: var(--brand-primary); color: #FFFFFF; }
         .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
 
         .mobile-top-actions {
@@ -289,6 +312,18 @@
             color: #FFFFFF;
         }
 
+        .filter-count-badge {
+            background: var(--brand-accent);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            display: none;
+        }
+
+        .filter-count-badge.visible { display: inline-flex; }
+
         .filters-drawer {
             display: none;
             margin-top: 10px;
@@ -352,6 +387,11 @@
             cursor: pointer;
         }
 
+        .reset-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+        }
+
         .section {
             max-width: 1200px;
             margin: 0 auto;
@@ -412,6 +452,13 @@
             display: flex;
             flex-direction: column;
             box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-accent);
+            box-shadow: 0 18px 36px -10px rgba(79, 29, 122, 0.16);
         }
 
         .feat-img-wrap {
@@ -426,15 +473,31 @@
             justify-content: center;
         }
 
-        .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
         .feat-img-wrap.is-sold img { opacity: 0.72; }
+        .feat-card:hover .feat-img-wrap img { transform: scale(1.04); }
 
         .no-photo-label { color: #CBD5E1; font-size: 13px; font-weight: 700; padding: 16px; text-align: center; }
+
+        .verified-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(46, 5, 78, 0.88);
+            color: #E9D5FF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 8px;
+            z-index: 5;
+        }
 
         .sold-ribbon {
             position: absolute;
             top: 12px;
-            left: 12px;
+            right: 12px;
             background: #DC2626;
             color: #FFFFFF;
             font-size: 12px;
@@ -443,6 +506,7 @@
             border-radius: 999px;
             z-index: 6;
             text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
         }
 
         .feat-arrow {
@@ -462,6 +526,7 @@
             align-items: center;
             justify-content: center;
             z-index: 5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
         }
 
         .feat-arrow.prev { left: 10px; }
@@ -471,7 +536,8 @@
             position: absolute;
             bottom: 10px;
             right: 10px;
-            background: rgba(15, 23, 42, 0.82);
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
             color: #FFFFFF;
             font-size: 11px;
             font-weight: 700;
@@ -483,7 +549,17 @@
         .feat-link-area { text-decoration: none; color: inherit; display: block; }
         .feat-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
         .feat-title { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
-        .feat-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+        .feat-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+        .feat-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
 
         .feat-footer {
             display: flex;
@@ -626,6 +702,18 @@
         .btn-call-pill { background: var(--brand-soft); color: var(--brand-primary); }
         .btn-wa-pill { background: #DCFCE7; color: #15803D; }
 
+        .empty-state {
+            grid-column: 1 / -1;
+            background: #FFFFFF;
+            border: 1.5px dashed #CBD5E1;
+            border-radius: 20px;
+            padding: 56px 24px;
+            text-align: center;
+        }
+
+        .empty-state h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+        .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
+
         .photo-zoom-backdrop {
             display: none;
             position: fixed;
@@ -657,6 +745,8 @@
             align-items: center;
             justify-content: center;
         }
+
+        .zoom-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
         .zoom-stage {
             position: relative;
@@ -756,6 +846,11 @@
             gap: 10px;
         }
 
+        .contact-desk-card.primary {
+            border-color: #C4B5FD;
+            background: #FAF5FF;
+        }
+
         .admin-card-controls {
             background: #F5F3FF;
             border-top: 1.5px solid #DDD6FE;
@@ -789,11 +884,11 @@
             .brand-wordmark { display: none; }
             .city-pill { min-height: 34px; padding: 4px 10px; font-size: 12px; }
             .city-pill select { font-size: 12px; }
-            .navbar .nav-actions { display: none; }
-            .mobile-top-actions { display: flex; }
+            .navbar .nav-actions { display: none !important; }
+            .mobile-top-actions { display: flex !important; }
 
             .mobile-bottom-nav {
-                display: flex;
+                display: flex !important;
                 justify-content: space-around;
                 align-items: center;
                 position: fixed;
@@ -871,12 +966,23 @@
     <nav class="navbar">
         <div class="nav-left">
             <a href="/home" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--brand-primary);font-weight:800;font-size:20px;">
-                <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
+                <img
+                    src="/static/logo.png"
+                    alt="DK CAR HUB"
+                    class="logo"
+                    onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                >
+                <span id="logoFallback" class="logo-fallback">
+                    <span class="logo-fallback-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    </span>
+                    DK CAR HUB
+                </span>
                 <span class="brand-wordmark">DK CAR HUB</span>
             </a>
 
             <div class="city-pill">
-                <span>&#128205;</span>
+                <span aria-hidden="true">&#128205;</span>
                 <select id="buyCitySelect" aria-label="Location">
                     <option value="">All Cities</option>
                     <option value="Hyderabad">Hyderabad</option>
@@ -908,16 +1014,12 @@
             <span>Home</span>
         </a>
         <a href="/buy" class="bottom-nav-item active" aria-current="page">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
             <span>Buy</span>
         </a>
         <a href="/sell" class="bottom-nav-item sell">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             <span>Sell Car</span>
-        </a>
-        <a href="/inbox" class="bottom-nav-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-            <span>Inbox</span>
         </a>
     </nav>
 
@@ -935,7 +1037,7 @@
     <div class="search-wrapper">
         <form class="search-toolbar" id="buySearchForm" onsubmit="event.preventDefault(); applyBuyFilters();">
             <div class="search-input-wrap">
-                <span>🔍</span>
+                <span aria-hidden="true">🔍</span>
                 <input
                     type="search"
                     id="buySearchInput"
@@ -952,8 +1054,9 @@
                 aria-expanded="false"
                 aria-controls="buyFiltersDrawer"
             >
-                <span>⚙️</span>
-                Filters
+                <span aria-hidden="true">⚙️</span>
+                <span>Filters</span>
+                <span id="buyFilterCountBadge" class="filter-count-badge">0</span>
             </button>
         </form>
 
@@ -970,7 +1073,7 @@
             </div>
             <div class="filter-group">
                 <label for="buyFilterCar">Car / Model</label>
-                <input type="text" id="buyFilterCar" class="filter-text-input" placeholder="e.g. Dezire, Swift, Creta">
+                <input type="text" id="buyFilterCar" class="filter-text-input" placeholder="e.g. Dzire, Swift, Creta">
             </div>
             <div class="filter-group">
                 <label for="buyFilterBrand">Brand</label>
@@ -994,6 +1097,8 @@
                     <option value="Petrol">Petrol</option>
                     <option value="Diesel">Diesel</option>
                     <option value="CNG">CNG</option>
+                    <option value="Petrol+CNG">Petrol+CNG</option>
+                    <option value="Diesel+CNG">Diesel+CNG</option>
                     <option value="Electric">Electric</option>
                 </select>
             </div>
@@ -1042,24 +1147,33 @@
         <div class="featured-grid" id="buyFeaturedGrid">
             {% set photos_lookup = all_photos_map | default({}) %}
             {% for car in vehicles %}
-            {% set card_pics = (photos_lookup.get(car[0]|string, []) or ([car[14]] if car[14] else []))[:6] %}
+            {% set extra_list = photos_lookup.get(car[0]|string, []) %}
+            {% set card_pics = (([car[14]] if car[14] else []) + extra_list)[:6] %}
             {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
-            {% set wa_msg = "Hi DK Car Hub, I am interested in " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ") in " ~ car[11] ~ " - ₹" ~ car[13] %}
+            {% set wa_msg = "Hi DK Car Hub, I am interested in buying this car:\n\n• Car: " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ")\n• Price: ₹" ~ car[13] ~ "\n• Fuel & Transmission: " ~ car[7] ~ " | " ~ car[8] ~ "\n• KM Driven: " ~ car[9] ~ " km (" ~ car[10] ~ ")\n• Location: " ~ car[11] ~ "\n\nPlease share more details." %}
 
             <div
                 class="feat-card"
+                data-id="{{ car[0] }}"
                 data-city="{{ car[11] }}"
                 data-brand="{{ car[4] }}"
                 data-model="{{ car[5] }}"
+                data-year="{{ car[6] }}"
                 data-fuel="{{ car[7] }}"
+                data-transmission="{{ car[8] }}"
+                data-km="{{ car[9] }}"
+                data-owner="{{ car[10] }}"
+                data-description="{{ car[12] }}"
                 data-price="{{ car[13] }}"
+                data-status="{{ car[15] }}"
             >
                 <div
                     class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}"
-                    data-photos='{{ card_pics | tojson }}'
+                    data-photos="{{ (card_pics | tojson) | forceescape }}"
                     data-idx="0"
                     onclick="openBuyPhotoZoom(this)"
                 >
+                    <span class="verified-badge">DK Assured</span>
                     {% if car[15] == 'Sold' %}
                     <span class="sold-ribbon">SOLD OUT</span>
                     {% endif %}
@@ -1087,7 +1201,8 @@
                         onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})"
                     >
                         <div class="feat-title">{{ car[4] }} {{ car[5] }} ({{ car[6] }})</div>
-                        <div class="feat-meta">{{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[11] }}</div>
+                        <div class="feat-meta">{{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[10] }} &bull; {{ car[11] }}</div>
+                        <div class="feat-desc">{{ car[12] or 'Verified vehicle inspected by DK Car Hub.' }}</div>
                         <div class="feat-footer">
                             <span class="feat-price">₹{{ car[13] }}</span>
                             {% if car[15] == 'Sold' %}
@@ -1110,7 +1225,7 @@
                         <div class="emi-slider-row">
                             <div class="emi-slider-head">
                                 <label>Tenure</label>
-                                <span class="emi-val-box"><span class="feat-tenure-label">60 Mo</span></span>
+                                <span class="emi-val-box"><span class="feat-tenure-label">60 Mo (5 Yr)</span></span>
                             </div>
                             <input type="range" class="emi-range feat-tenure" min="12" max="84" step="12" value="60" oninput="updateFeatEMI(this)">
                         </div>
@@ -1118,9 +1233,9 @@
                         <div class="emi-slider-row">
                             <div class="emi-slider-head">
                                 <label>Rate of Interest</label>
-                                <span class="emi-val-box"><input type="number" class="emi-inline-num feat-rate-num" step="0.1" min="1" max="25" value="9.5" oninput="syncFromNumber(this, 'rate')">%</span>
+                                <span class="emi-val-box"><input type="number" class="emi-inline-num feat-rate-num" step="0.25" min="1" max="25" value="9.5" oninput="syncFromNumber(this, 'rate')">%</span>
                             </div>
-                            <input type="range" class="emi-range feat-rate" min="5" max="20" step="0.1" value="9.5" oninput="updateFeatEMI(this)">
+                            <input type="range" class="emi-range feat-rate" min="7" max="18" step="0.25" value="9.5" oninput="updateFeatEMI(this)">
                         </div>
 
                         <div class="emi-output-bar">
@@ -1131,7 +1246,7 @@
 
                     {% if car[15] != 'Sold' %}
                     <div class="feat-contact-row">
-                        <a href="tel:7989957721" class="btn-compact btn-call-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">📞 Call</a>
+                        <a href="tel:7013953342" class="btn-compact btn-call-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">📞 Call</a>
                         <a href="https://wa.me/917013953342?text={{ wa_msg | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill" onclick="trackBuyerInquiry('{{ car_label | e }}', '{{ car[11] | e }}', {{ car[0] }})">💬 WhatsApp</a>
                     </div>
                     {% endif %}
@@ -1139,14 +1254,20 @@
 
                 {% if is_admin is sameas true %}
                 <div class="admin-card-controls">
-                    <button type="button" class="adm-btn adm-edit" onclick='openAdminEditModal({{ car | tojson }})'>Edit Details</button>
-                    <button type="button" class="adm-btn adm-photo" onclick="openAdminPhotoModal({{ car[0] }}, '{{ car[4] }} {{ car[5] }}', {{ card_pics|length }})">+ Photos ({{ card_pics|length }}/6)</button>
+                    <button type="button" class="adm-btn adm-edit" onclick="openAdminEditModal({{ (car | tojson) | forceescape }})">Edit Details</button>
+                    <button type="button" class="adm-btn adm-photo" onclick="openAdminPhotoModal({{ car[0] }}, '{{ (car[4] ~ ' ' ~ car[5]) | e }}', {{ card_pics|length }})">+ Photos ({{ card_pics|length }}/6)</button>
                     <a href="/admin/inventory/toggle-sold/{{ car[0] }}?next=/buy" class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}">{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</a>
-                    <a href="/admin/inventory/delete/{{ car[0] }}?next=/buy" class="adm-btn adm-del" onclick="return confirm('Permanently delete {{ car[4] }} {{ car[5] }}?');">Delete Car</a>
+                    <a href="/admin/inventory/delete/{{ car[0] }}?next=/buy" class="adm-btn adm-del" onclick="return confirm('Permanently delete {{ (car[4] ~ ' ' ~ car[5]) | e }}?');">Delete Car</a>
                 </div>
                 {% endif %}
             </div>
             {% endfor %}
+
+            <div class="empty-state" id="buyEmptyState" style="display: {% if vehicles|length == 0 %}block{% else %}none{% endif %};">
+                <h3>No cars match your search or filters</h3>
+                <p>Try clearing your search or one or more filters to see all available vehicles.</p>
+                <button type="button" class="reset-btn" onclick="resetAllBuyFilters()">Clear All Filters</button>
+            </div>
         </div>
     </section>
 
@@ -1155,22 +1276,22 @@
             <button type="button" class="contact-close-btn" onclick="closeBuyContactModal()" aria-label="Close">&times;</button>
             <h3 style="font-size:20px;font-weight:800;">Contact DK Car Hub</h3>
             <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">Direct Buy &amp; Inspection Desk</p>
-            <div class="contact-desk-card">
+            <div class="contact-desk-card primary">
                 <div style="text-align:left;">
-                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">PRIMARY DESK</div>
-                    <div style="font-size:16px;font-weight:800;">7989957721</div>
-                </div>
-                <a href="tel:7989957721" class="btn-compact btn-call-pill">Call</a>
-            </div>
-            <div class="contact-desk-card">
-                <div style="text-align:left;">
-                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY &amp; WHATSAPP</div>
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">PRIMARY SUPPORT &amp; WHATSAPP</div>
                     <div style="font-size:16px;font-weight:800;">7013953342</div>
                 </div>
                 <div style="display:flex;gap:6px;">
                     <a href="tel:7013953342" class="btn-compact btn-call-pill">Call</a>
                     <a href="https://wa.me/917013953342?text={{ 'Hi DK Car Hub, I want to buy a verified car.' | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill">WhatsApp</a>
                 </div>
+            </div>
+            <div class="contact-desk-card">
+                <div style="text-align:left;">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY SUPPORT</div>
+                    <div style="font-size:16px;font-weight:800;">7989957721</div>
+                </div>
+                <a href="tel:7989957721" class="btn-compact btn-call-pill">Call</a>
             </div>
         </div>
     </div>
@@ -1187,11 +1308,11 @@
     </div>
 
     {% if is_admin is sameas true %}
-    <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) closeAdminModals()">
         <div class="admin-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h3 style="font-size:20px;font-weight:800;">Edit Vehicle Details</h3>
-                <button type="button" onclick="document.getElementById('adminEditModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+                <button type="button" onclick="closeAdminModals()" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
             </div>
             <form id="adminEditForm" method="POST">
                 <input type="hidden" name="next_page" value="/buy">
@@ -1212,11 +1333,11 @@
         </div>
     </div>
 
-    <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) closeAdminModals()">
         <div class="admin-modal-card" style="max-width:440px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
                 <h3 style="font-size:18px;font-weight:800;" id="photoModalTitle">Upload Vehicle Photos</h3>
-                <button type="button" onclick="document.getElementById('adminPhotoModal').style.display='none'" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
+                <button type="button" onclick="closeAdminModals()" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
             </div>
             <p id="photoModalInfo" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
             <form id="adminPhotoForm" method="POST" enctype="multipart/form-data">
@@ -1229,6 +1350,14 @@
     {% endif %}
 
     <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js?v=20261226', { updateViaCache: 'none' })
+                    .then(reg => reg.update())
+                    .catch(() => {});
+            });
+        }
+
         (function initMobileBottomNav() {
             const bottomNav = document.getElementById('mobileBottomNav');
             if (!bottomNav) return;
@@ -1260,12 +1389,22 @@
             }, { passive: true });
         })();
 
+        function syncBodyOverflow() {
+            const zoomOpen = document.getElementById('buyPhotoZoomModal')?.classList.contains('open');
+            const contactOpen = document.getElementById('buyContactModal')?.classList.contains('open');
+            const edOpen = document.getElementById('adminEditModal')?.style.display === 'flex';
+            const phOpen = document.getElementById('adminPhotoModal')?.style.display === 'flex';
+            document.body.style.overflow = (zoomOpen || contactOpen || edOpen || phOpen) ? 'hidden' : '';
+        }
+
         function openBuyContactModal() {
             document.getElementById('buyContactModal').classList.add('open');
+            syncBodyOverflow();
         }
 
         function closeBuyContactModal() {
             document.getElementById('buyContactModal').classList.remove('open');
+            syncBodyOverflow();
         }
 
         const buyCitySelect = document.getElementById('buyCitySelect');
@@ -1275,6 +1414,7 @@
         const dynamicLinks = document.querySelectorAll('.dynamic-link');
 
         const buyFilterToggleBtn = document.getElementById('buyFilterToggleBtn');
+        const buyFilterCountBadge = document.getElementById('buyFilterCountBadge');
         const buyFiltersDrawer = document.getElementById('buyFiltersDrawer');
         const buySearchInput = document.getElementById('buySearchInput');
         const buyFilterLocation = document.getElementById('buyFilterLocation');
@@ -1285,6 +1425,7 @@
         const buyResetFiltersBtn = document.getElementById('buyResetFiltersBtn');
         const featCards = Array.from(document.querySelectorAll('.feat-card'));
         const buyVisibleCountEl = document.getElementById('buyVisibleCount');
+        const buyEmptyStateEl = document.getElementById('buyEmptyState');
 
         function resolvePhotoUrl(entry) {
             if (!entry) return '';
@@ -1303,6 +1444,12 @@
             const r = annualRate / 12 / 100;
             const factor = Math.pow(1 + r, months);
             return Math.round((principal * r * factor) / (factor - 1));
+        }
+
+        function formatTenureLabel(months) {
+            const yrs = months / 12;
+            const yrText = Number.isInteger(yrs) ? `${yrs} Yr` : `${yrs.toFixed(1)} Yr`;
+            return `${months} Mo (${yrText})`;
         }
 
         function paintSliderTrack(slider) {
@@ -1324,8 +1471,8 @@
             const rate = parseFloat(rateSlider.value) || 0;
 
             box.querySelector('.feat-loan-num').value = Math.round(loan);
-            box.querySelector('.feat-tenure-label').textContent = `${tenure} Mo`;
-            box.querySelector('.feat-rate-num').value = rate.toFixed(1);
+            box.querySelector('.feat-tenure-label').textContent = formatTenureLabel(tenure);
+            box.querySelector('.feat-rate-num').value = rate.toFixed(2).replace(/\.00$/, '');
 
             paintSliderTrack(loanSlider);
             paintSliderTrack(tenureSlider);
@@ -1355,11 +1502,12 @@
             const box = card.querySelector('.feat-emi-panel');
             const loanSlider = box?.querySelector('.feat-loan');
             if (loanSlider) {
+                const maxLoan = price > 0 ? price : 3000000;
                 const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
-                const sliderMax = Math.max(defaultLoan * 1.25, 500000);
-                loanSlider.max = Math.round(sliderMax / 10000) * 10000;
-                loanSlider.step = price > 0 && price < 50000 ? 500 : 5000;
-                loanSlider.value = defaultLoan;
+                loanSlider.max = maxLoan;
+                loanSlider.min = Math.min(50000, maxLoan);
+                loanSlider.step = price > 0 && price < 50000 ? 500 : 10000;
+                loanSlider.value = Math.min(defaultLoan, maxLoan);
                 updateFeatEMI(loanSlider);
             }
         });
@@ -1402,6 +1550,18 @@
             if (parts.length) buySearchInput.value = parts.join(' · ');
         }
 
+        function updateBuyFilterBadge() {
+            const activeCount = [
+                buyFilterLocation.value,
+                buyFilterCar.value.trim(),
+                buyFilterBrand.value,
+                buyFilterFuel.value,
+                buyFilterPrice.value
+            ].filter(Boolean).length;
+            buyFilterCountBadge.textContent = activeCount;
+            buyFilterCountBadge.classList.toggle('visible', activeCount > 0);
+        }
+
         function applyBuyFilters() {
             const q = buySearchInput.value.toLowerCase().trim();
             const loc = buyFilterLocation.value.toLowerCase().trim();
@@ -1410,15 +1570,21 @@
             const fuel = buyFilterFuel.value.toLowerCase().trim();
             const maxPrice = parseFloat(buyFilterPrice.value) || Infinity;
 
+            updateBuyFilterBadge();
+
             let visible = 0;
             featCards.forEach(card => {
                 const cCity = (card.dataset.city || '').toLowerCase();
                 const cBrand = (card.dataset.brand || '').toLowerCase();
                 const cModel = (card.dataset.model || '').toLowerCase();
+                const cYear = (card.dataset.year || '').toLowerCase();
+                const cTrans = (card.dataset.transmission || '').toLowerCase();
+                const cOwner = (card.dataset.owner || '').toLowerCase();
+                const cDesc = (card.dataset.description || '').toLowerCase();
                 const cFuel = (card.dataset.fuel || '').toLowerCase();
                 const cPrice = parseNumericPrice(card.dataset.price);
 
-                const blob = `${cCity} ${cBrand} ${cModel} ${cFuel} ${cPrice}`;
+                const blob = `${cCity} ${cBrand} ${cModel} ${cYear} ${cTrans} ${cOwner} ${cDesc} ${cFuel} ${cPrice}`;
                 const ok =
                     (!q || blob.includes(q)) &&
                     (!loc || cCity === loc) &&
@@ -1431,6 +1597,19 @@
                 if (ok) visible++;
             });
             if (buyVisibleCountEl) buyVisibleCountEl.textContent = visible;
+            if (buyEmptyStateEl) buyEmptyStateEl.style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        function resetAllBuyFilters() {
+            buySearchInput.value = '';
+            buyFilterLocation.value = '';
+            buyFilterCar.value = '';
+            buyFilterBrand.value = '';
+            buyFilterFuel.value = '';
+            buyFilterPrice.value = '';
+            buyCitySelect.value = '';
+            syncCityLinks('');
+            applyBuyFilters();
         }
 
         buyFilterToggleBtn.addEventListener('click', () => {
@@ -1451,18 +1630,7 @@
 
         buyFilterCar.addEventListener('input', () => { syncBuySearchSummary(); applyBuyFilters(); });
         buySearchInput.addEventListener('input', applyBuyFilters);
-
-        buyResetFiltersBtn.addEventListener('click', () => {
-            buySearchInput.value = '';
-            buyFilterLocation.value = '';
-            buyFilterCar.value = '';
-            buyFilterBrand.value = '';
-            buyFilterFuel.value = '';
-            buyFilterPrice.value = '';
-            buyCitySelect.value = '';
-            syncCityLinks('');
-            applyBuyFilters();
-        });
+        buyResetFiltersBtn.addEventListener('click', resetAllBuyFilters);
 
         function stepFeaturedPhoto(wrap, delta) {
             const photos = JSON.parse(wrap.dataset.photos || '[]');
@@ -1483,14 +1651,15 @@
             try { buyZoomPhotos = JSON.parse(wrap.dataset.photos || '[]'); } catch (e) { buyZoomPhotos = []; }
             if (!buyZoomPhotos.length) return;
             buyZoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
+            if (buyZoomIdx < 0 || buyZoomIdx >= buyZoomPhotos.length) buyZoomIdx = 0;
             renderBuyPhotoZoom();
             document.getElementById('buyPhotoZoomModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+            syncBodyOverflow();
         }
 
         function closeBuyPhotoZoom() {
             document.getElementById('buyPhotoZoomModal').classList.remove('open');
-            document.body.style.overflow = '';
+            syncBodyOverflow();
         }
 
         function renderBuyPhotoZoom() {
@@ -1521,6 +1690,14 @@
         }
 
         {% if is_admin is sameas true %}
+        function closeAdminModals() {
+            const edM = document.getElementById('adminEditModal');
+            const phM = document.getElementById('adminPhotoModal');
+            if (edM) edM.style.display = 'none';
+            if (phM) phM.style.display = 'none';
+            syncBodyOverflow();
+        }
+
         function openAdminEditModal(car) {
             document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
             document.getElementById('edBrand').value = car[4] || '';
@@ -1534,6 +1711,7 @@
             document.getElementById('edDesc').value = car[12] || '';
             document.getElementById('edPrice').value = car[13] || '';
             document.getElementById('adminEditModal').style.display = 'flex';
+            syncBodyOverflow();
         }
 
         function openAdminPhotoModal(id, title, count) {
@@ -1541,6 +1719,7 @@
             document.getElementById('photoModalTitle').textContent = `Add Photos: ${title}`;
             document.getElementById('photoModalInfo').textContent = `Currently ${count}/6 photos uploaded. You can add up to ${Math.max(0, 6 - count)} more.`;
             document.getElementById('adminPhotoModal').style.display = 'flex';
+            syncBodyOverflow();
         }
         {% endif %}
 
@@ -1548,10 +1727,7 @@
             if (e.key === 'Escape') {
                 closeBuyPhotoZoom();
                 closeBuyContactModal();
-                const edM = document.getElementById('adminEditModal');
-                const phM = document.getElementById('adminPhotoModal');
-                if (edM) edM.style.display = 'none';
-                if (phM) phM.style.display = 'none';
+                if (typeof closeAdminModals === 'function') closeAdminModals();
             } else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepBuyZoomPhoto(-1);
                 if (e.key === 'ArrowRight') stepBuyZoomPhoto(1);
@@ -1560,6 +1736,7 @@
 
         buyCitySelect.value = '';
         syncCityLinks('');
+        applyBuyFilters();
 
         buyCitySelect.addEventListener('change', (e) => {
             const val = e.target.value;
