@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4F1D7A">
     <title>Buy Verified Used Cars | DK CAR HUB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,24 +135,34 @@
         }
 
         .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
-        .nav-btn.inbox { background: #FAF5FF; color: var(--brand-primary); border: 1.5px solid #DDD6FE; }
         .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
 
-        .notif-badge {
-            background: #DC2626;
-            color: #FFFFFF;
-            font-size: 11px;
-            font-weight: 800;
-            min-width: 19px;
-            height: 19px;
-            padding: 0 5px;
-            border-radius: 999px;
+        .mobile-top-actions {
             display: none;
             align-items: center;
-            justify-content: center;
-            line-height: 1;
+            gap: 8px;
         }
-        .notif-badge.has-unread { display: inline-flex; }
+
+        .mobile-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #DDD6FE;
+            background: var(--brand-soft);
+            color: var(--brand-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .mobile-icon-btn:active { transform: scale(0.92); }
+
+        .mobile-bottom-nav {
+            display: none;
+        }
 
         .buy-hero {
             background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
@@ -204,7 +215,6 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
         }
 
-        /* SINGLE SEARCH + COLLAPSIBLE FILTER DRAWER */
         .search-wrapper {
             max-width: 1120px;
             margin: -28px auto 0;
@@ -488,7 +498,6 @@
         .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
         .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
 
-        /* PROFESSIONAL SLIDER EMI CALCULATOR */
         .feat-emi-panel {
             background: #F8FAFC;
             border: 1px solid var(--border-color);
@@ -544,9 +553,7 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .emi-inline-num:focus {
-            border-bottom-color: var(--brand-accent);
-        }
+        .emi-inline-num:focus { border-bottom-color: var(--brand-accent); }
 
         .emi-range {
             --pct: 50%;
@@ -576,21 +583,6 @@
             border: 2.5px solid #FFFFFF;
             box-shadow: 0 2px 6px rgba(79, 29, 122, 0.35);
             cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .emi-range::-webkit-slider-thumb:hover {
-            transform: scale(1.14);
-        }
-
-        .emi-range::-moz-range-thumb {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--brand-primary);
-            border: 2.5px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(79, 29, 122, 0.35);
-            cursor: pointer;
         }
 
         .emi-output-bar {
@@ -611,7 +603,6 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* COMPACT CALL & WHATSAPP BUTTONS */
         .feat-contact-row {
             display: flex;
             justify-content: flex-end;
@@ -630,14 +621,11 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            transition: opacity 0.15s ease, transform 0.15s ease;
         }
 
-        .btn-compact:hover { opacity: 0.92; transform: translateY(-1px); }
         .btn-call-pill { background: var(--brand-soft); color: var(--brand-primary); }
         .btn-wa-pill { background: #DCFCE7; color: #15803D; }
 
-        /* PHOTO-ONLY ZOOM LIGHTBOX */
         .photo-zoom-backdrop {
             display: none;
             position: fixed;
@@ -717,7 +705,57 @@
         .zoom-thumb-img { width: 72px; height: 52px; object-fit: cover; border-radius: 8px; opacity: 0.5; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
         .zoom-thumb-img.active, .zoom-thumb-img:hover { opacity: 1; border-color: #A855F7; }
 
-        /* ADMIN CONTROLS */
+        .contact-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(5px);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .contact-modal-backdrop.open { display: flex; }
+
+        .contact-modal-box {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 22px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 55px rgba(15, 23, 42, 0.35);
+        }
+
+        .contact-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #F1F5F9;
+            color: #0F172A;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .contact-desk-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F8FAFC;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            gap: 10px;
+        }
+
         .admin-card-controls {
             background: #F5F3FF;
             border-top: 1.5px solid #DDD6FE;
@@ -741,12 +779,59 @@
         .admin-form-grid label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
 
         @media (max-width: 768px) {
+            body {
+                padding-bottom: calc(88px + env(safe-area-inset-bottom));
+            }
             .admin-mode-bar { padding: 8px 12px; font-size: 11px; gap: 6px; }
-            .navbar { padding: 10px 12px; flex-direction: column; align-items: stretch; gap: 8px; }
-            .nav-left { justify-content: space-between; gap: 8px; }
+            .navbar { padding: 10px 12px; gap: 8px; }
+            .nav-left { gap: 8px; flex: 1; min-width: 0; }
             .logo { height: 34px; }
-            .nav-actions { width: 100%; gap: 6px; }
-            .nav-btn { flex: 1; min-height: 36px; padding: 7px 8px; font-size: 12px; border-radius: 9px; }
+            .brand-wordmark { display: none; }
+            .city-pill { min-height: 34px; padding: 4px 10px; font-size: 12px; }
+            .city-pill select { font-size: 12px; }
+            .navbar .nav-actions { display: none; }
+            .mobile-top-actions { display: flex; }
+
+            .mobile-bottom-nav {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                min-height: 64px;
+                padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border-color);
+                box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.09);
+                z-index: 900;
+                transform: translateY(0);
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: transform;
+            }
+            .mobile-bottom-nav.nav-hidden { transform: translateY(115%); }
+            .bottom-nav-item {
+                flex: 1;
+                min-height: 52px;
+                text-decoration: none;
+                color: var(--text-muted);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                font-size: 11px;
+                font-weight: 700;
+                border-radius: 12px;
+                transition: transform 0.1s ease, color 0.15s ease, background 0.15s ease;
+            }
+            .bottom-nav-item:active { transform: scale(0.92); }
+            .bottom-nav-item.active { color: var(--brand-primary); background: var(--brand-soft); }
+            .bottom-nav-item.sell { color: #059669; background: #ECFDF5; }
+
             .buy-hero { padding: 32px 14px 40px; }
             .buy-hero h1 { font-size: 24px; }
             .search-wrapper { margin: -20px auto 0; padding: 0 12px; }
@@ -787,7 +872,7 @@
         <div class="nav-left">
             <a href="/home" style="text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--brand-primary);font-weight:800;font-size:20px;">
                 <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none';">
-                <span>DK CAR HUB</span>
+                <span class="brand-wordmark">DK CAR HUB</span>
             </a>
 
             <div class="city-pill">
@@ -804,13 +889,36 @@
 
         <div class="nav-actions">
             <a href="/home" class="nav-btn home">Home</a>
-            <a href="/notifications" class="nav-btn inbox" aria-label="Notification Inbox">
-                <span>&#128276;</span>
-                <span>Inbox</span>
-                <span class="notif-badge" id="buyNotifBadge">0</span>
-            </a>
             <a href="/cars" id="navAllCarsBtn" class="nav-btn catalog">Browse All Cars &rarr;</a>
         </div>
+
+        <div class="mobile-top-actions">
+            <button type="button" class="mobile-icon-btn" aria-label="Contact Us" onclick="openBuyContactModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </button>
+            <a href="{{ '/admin' if is_admin is sameas true else '/profile' }}" class="mobile-icon-btn" aria-label="Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+        </div>
+    </nav>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+        <a href="/home" class="bottom-nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+        </a>
+        <a href="/buy" class="bottom-nav-item active" aria-current="page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>
+            <span>Buy</span>
+        </a>
+        <a href="/sell" class="bottom-nav-item sell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>Sell Car</span>
+        </a>
+        <a href="/inbox" class="bottom-nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Inbox</span>
+        </a>
     </nav>
 
     <section class="buy-hero">
@@ -824,7 +932,6 @@
         </div>
     </section>
 
-    <!-- SINGLE SEARCH + COLLAPSIBLE FILTER DRAWER -->
     <div class="search-wrapper">
         <form class="search-toolbar" id="buySearchForm" onsubmit="event.preventDefault(); applyBuyFilters();">
             <div class="search-input-wrap">
@@ -991,7 +1098,6 @@
                         </div>
                     </a>
 
-                    <!-- PROFESSIONAL SLIDER EMI CALCULATOR -->
                     <div class="feat-emi-panel">
                         <div class="emi-slider-row">
                             <div class="emi-slider-head">
@@ -1044,7 +1150,31 @@
         </div>
     </section>
 
-    <!-- PHOTO-ONLY ZOOM LIGHTBOX -->
+    <div class="contact-modal-backdrop" id="buyContactModal" onclick="if(event.target === this) closeBuyContactModal()">
+        <div class="contact-modal-box">
+            <button type="button" class="contact-close-btn" onclick="closeBuyContactModal()" aria-label="Close">&times;</button>
+            <h3 style="font-size:20px;font-weight:800;">Contact DK Car Hub</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">Direct Buy &amp; Inspection Desk</p>
+            <div class="contact-desk-card">
+                <div style="text-align:left;">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">PRIMARY DESK</div>
+                    <div style="font-size:16px;font-weight:800;">7989957721</div>
+                </div>
+                <a href="tel:7989957721" class="btn-compact btn-call-pill">Call</a>
+            </div>
+            <div class="contact-desk-card">
+                <div style="text-align:left;">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY &amp; WHATSAPP</div>
+                    <div style="font-size:16px;font-weight:800;">7013953342</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <a href="tel:7013953342" class="btn-compact btn-call-pill">Call</a>
+                    <a href="https://wa.me/917013953342?text={{ 'Hi DK Car Hub, I want to buy a verified car.' | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="photo-zoom-backdrop" id="buyPhotoZoomModal" onclick="if(event.target === this) closeBuyPhotoZoom()">
         <button type="button" class="zoom-close-btn" onclick="closeBuyPhotoZoom()" aria-label="Close Zoom">&times;</button>
         <div class="zoom-stage">
@@ -1099,6 +1229,45 @@
     {% endif %}
 
     <script>
+        (function initMobileBottomNav() {
+            const bottomNav = document.getElementById('mobileBottomNav');
+            if (!bottomNav) return;
+
+            let lastScrollY = window.scrollY;
+            let stopTimer = null;
+
+            const showNav = () => bottomNav.classList.remove('nav-hidden');
+            const hideNav = () => bottomNav.classList.add('nav-hidden');
+
+            window.addEventListener('scroll', () => {
+                if (window.innerWidth > 768) {
+                    showNav();
+                    return;
+                }
+                const currentY = window.scrollY;
+                const scrollingDown = currentY > lastScrollY + 2;
+                const scrollingUp = currentY < lastScrollY - 2;
+
+                if (scrollingDown && currentY > 80) {
+                    hideNav();
+                } else if (scrollingUp || currentY <= 40) {
+                    showNav();
+                }
+
+                lastScrollY = currentY;
+                clearTimeout(stopTimer);
+                stopTimer = setTimeout(showNav, 250);
+            }, { passive: true });
+        })();
+
+        function openBuyContactModal() {
+            document.getElementById('buyContactModal').classList.add('open');
+        }
+
+        function closeBuyContactModal() {
+            document.getElementById('buyContactModal').classList.remove('open');
+        }
+
         const buyCitySelect = document.getElementById('buyCitySelect');
         const buyHeroCity = document.getElementById('buyHeroCity');
         const heroBrowseBtn = document.getElementById('heroBrowseBtn');
@@ -1116,19 +1285,6 @@
         const buyResetFiltersBtn = document.getElementById('buyResetFiltersBtn');
         const featCards = Array.from(document.querySelectorAll('.feat-card'));
         const buyVisibleCountEl = document.getElementById('buyVisibleCount');
-
-        async function refreshBuyNotifBadge() {
-            const badge = document.getElementById('buyNotifBadge');
-            if (!badge) return;
-            try {
-                const res = await fetch('/api/notifications/unread-count', { cache: 'no-store' });
-                if (!res.ok) return;
-                const data = await res.json();
-                const count = Number(data.unread_count || 0);
-                badge.textContent = count > 99 ? '99+' : String(count);
-                badge.classList.toggle('has-unread', count > 0);
-            } catch (_) {}
-        }
 
         function resolvePhotoUrl(entry) {
             if (!entry) return '';
@@ -1391,6 +1547,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeBuyPhotoZoom();
+                closeBuyContactModal();
                 const edM = document.getElementById('adminEditModal');
                 const phM = document.getElementById('adminPhotoModal');
                 if (edM) edM.style.display = 'none';
@@ -1411,9 +1568,6 @@
             syncBuySearchSummary();
             applyBuyFilters();
         });
-
-        refreshBuyNotifBadge();
-        setInterval(refreshBuyNotifBadge, 30000);
     </script>
 
 </body>
