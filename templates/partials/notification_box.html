@@ -2,14 +2,23 @@
   .notif-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.25);
-    display: none;
+    background: rgba(15, 23, 42, 0.28);
+    display: flex;
     align-items: flex-start;
     justify-content: center;
     padding: 76px 16px 24px;
     z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+    will-change: opacity;
   }
-  .notif-backdrop.open { display: flex; }
+  .notif-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
 
   .notif-box {
     width: 100%;
@@ -22,6 +31,12 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transform: translate3d(0, -10px, 0) scale(0.985);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .notif-backdrop.open .notif-box {
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .notif-head {
@@ -65,6 +80,8 @@
     margin: 0;
     padding: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .notif-item {
     padding: 14px 16px;
@@ -74,6 +91,7 @@
     align-items: flex-start;
     gap: 12px;
     cursor: pointer;
+    transition: background-color 0.14s ease;
   }
   .notif-item:last-child { border-bottom: none; }
   .notif-item.unread { border-left: 4px solid #7C3AED; background: #FAF5FF; }
@@ -146,20 +164,80 @@
 </div>
 
 <script>
+  function syncHomeNotifBadge() {
+    const badge = document.getElementById('homeNotifBadge');
+    if (!badge) return;
+    const count = document.querySelectorAll('#notifList .notif-item.unread').length;
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.classList.toggle('has-unread', count > 0);
+  }
+
   function updateNotifSub() {
     const unread = document.querySelectorAll('#notifList .notif-item.unread').length;
     const sub = document.getElementById('notifSub');
     if (sub) sub.textContent = unread > 0 ? `${unread} unread` : 'All caught up';
+    syncHomeNotifBadge();
+  }
+
+  async function refreshNotifListFromApi() {
+    const listEl = document.getElementById('notifList');
+    if (!listEl) return;
+    try {
+      const res = await fetch('/api/notifications', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data.notifications) ? data.notifications : [];
+      if (!items.length) {
+        listEl.className = 'notif-empty';
+        listEl.textContent = 'No notifications yet.';
+        updateNotifSub();
+        return;
+      }
+
+      listEl.className = 'notif-list';
+      listEl.innerHTML = items.map((n) => {
+        const id = String(n.id || '');
+        const isUnread = !n.is_read;
+        const rawUrl = String(n.target_url || '');
+        const safeUrl = rawUrl.startsWith('/') && !rawUrl.startsWith('//') ? rawUrl : '';
+        const title = String(n.title || 'Notification');
+        const msg = String(n.message || '');
+        const created = String(n.created_at || '');
+        const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        return `
+          <li class="notif-item ${isUnread ? 'unread' : ''}" data-id="${esc(id)}" onclick="markOneNotifRead('${esc(id)}', this)">
+            <div>
+              <div class="notif-title">${esc(title)}</div>
+              <div class="notif-msg">${esc(msg)}</div>
+              <div class="notif-time">${esc(created)}</div>
+            </div>
+            ${safeUrl ? `<a class="notif-link" href="${esc(safeUrl)}" onclick="openNotifTarget(event, '${esc(id)}', this)">Open &rarr;</a>` : ''}
+          </li>
+        `;
+      }).join('');
+      updateNotifSub();
+    } catch (_) {}
   }
 
   function openNotifBox(event) {
     if (event) event.preventDefault();
-    document.getElementById('notifBackdrop').classList.add('open');
+    const backdrop = document.getElementById('notifBackdrop');
+    if (!backdrop) return;
+    requestAnimationFrame(() => backdrop.classList.add('open'));
     updateNotifSub();
+    refreshNotifListFromApi();
   }
 
   function closeNotifBox() {
-    document.getElementById('notifBackdrop').classList.remove('open');
+    const backdrop = document.getElementById('notifBackdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('open');
+    if (window.location.pathname === '/notifications' && window.history.length > 1) {
+      setTimeout(() => {
+        if (!backdrop.classList.contains('open')) window.location.href = '/home';
+      }, 180);
+    }
   }
 
   async function sendNotifRead(id) {
@@ -200,7 +278,7 @@
     } catch (_) {}
   }
 
-  document.addEventListener('keydown', e => {
+  document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeNotifBox();
   });
 
