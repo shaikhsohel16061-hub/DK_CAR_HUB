@@ -509,7 +509,7 @@
             {% endif %}
 
             <div class="auth-actions">
-                <a href="/notifications" class="inbox-btn" aria-label="Notification Inbox">
+                <a href="/notifications" class="inbox-btn" aria-label="Notification Inbox" onclick="openNotifBox(event)">
                     <span>&#128276;</span>
                     <span>Inbox</span>
                     <span class="notif-badge" id="homeNotifBadge">0</span>
@@ -794,6 +794,8 @@
     </div>
 
     <div class="toast" id="toastBox"></div>
+
+    {% include "partials/notification_box.html" %}
 
     <script>
         const AVAILABLE_CITIES = ["Hyderabad", "Nizamabad", "Latur", "Nanded"];
