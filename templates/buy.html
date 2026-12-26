@@ -183,9 +183,7 @@
 
         .mobile-icon-btn:active { transform: scale(0.92); }
 
-        .mobile-bottom-nav {
-            display: none;
-        }
+        .mobile-bottom-nav { display: none; }
 
         .buy-hero {
             background: linear-gradient(135deg, #2E054E 0%, #1B1464 100%);
@@ -585,11 +583,7 @@
             gap: 11px;
         }
 
-        .emi-slider-row {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+        .emi-slider-row { display: flex; flex-direction: column; gap: 5px; }
 
         .emi-slider-head {
             display: flex;
@@ -846,10 +840,7 @@
             gap: 10px;
         }
 
-        .contact-desk-card.primary {
-            border-color: #C4B5FD;
-            background: #FAF5FF;
-        }
+        .contact-desk-card.primary { border-color: #C4B5FD; background: #FAF5FF; }
 
         .admin-card-controls {
             background: #F5F3FF;
@@ -874,9 +865,7 @@
         .admin-form-grid label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
 
         @media (max-width: 768px) {
-            body {
-                padding-bottom: calc(88px + env(safe-area-inset-bottom));
-            }
+            body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
             .admin-mode-bar { padding: 8px 12px; font-size: 11px; gap: 6px; }
             .navbar { padding: 10px 12px; gap: 8px; }
             .nav-left { gap: 8px; flex: 1; min-width: 0; }
@@ -1113,6 +1102,14 @@
                     <option value="5000000">Under ₹50 Lakhs</option>
                 </select>
             </div>
+            <div class="filter-group">
+                <label for="buyFilterStatus">Availability</label>
+                <select id="buyFilterStatus" class="filter-select">
+                    <option value="">All Vehicles</option>
+                    <option value="Available">Available Only</option>
+                    <option value="Sold">Sold Out</option>
+                </select>
+            </div>
             <div class="drawer-actions">
                 <button type="button" id="buyResetFiltersBtn" class="reset-btn">Reset</button>
             </div>
@@ -1141,7 +1138,7 @@
                 <h2>Latest Verified Arrivals (<span id="buyVisibleCount">{{ vehicles|length }}</span>)</h2>
                 <p>Click any photo to zoom, use arrows to browse photos, or slide EMI controls below</p>
             </div>
-            <a href="/cars" class="view-all-link">See All {{ vehicles|length }} Cars &rarr;</a>
+            <a href="/cars" class="view-all-link dynamic-link" data-base="/cars">See All {{ vehicles|length }} Cars &rarr;</a>
         </div>
 
         <div class="featured-grid" id="buyFeaturedGrid">
@@ -1217,7 +1214,7 @@
                         <div class="emi-slider-row">
                             <div class="emi-slider-head">
                                 <label>Loan Amount</label>
-                                <span class="emi-val-box">₹<input type="number" class="emi-inline-num feat-loan-num" step="5000" min="0" oninput="syncFromNumber(this, 'loan')"></span>
+                                <span class="emi-val-box">₹<input type="number" class="emi-inline-num feat-loan-num" step="5000" min="0" oninput="syncFromNumber(this, 'loan')" onblur="clampNumberInput(this, 'loan')"></span>
                             </div>
                             <input type="range" class="emi-range feat-loan" min="0" max="1000000" step="5000" value="0" oninput="updateFeatEMI(this)">
                         </div>
@@ -1233,7 +1230,7 @@
                         <div class="emi-slider-row">
                             <div class="emi-slider-head">
                                 <label>Rate of Interest</label>
-                                <span class="emi-val-box"><input type="number" class="emi-inline-num feat-rate-num" step="0.25" min="1" max="25" value="9.5" oninput="syncFromNumber(this, 'rate')">%</span>
+                                <span class="emi-val-box"><input type="number" class="emi-inline-num feat-rate-num" step="0.25" min="1" max="25" value="9.5" oninput="syncFromNumber(this, 'rate')" onblur="clampNumberInput(this, 'rate')">%</span>
                             </div>
                             <input type="range" class="emi-range feat-rate" min="7" max="18" step="0.25" value="9.5" oninput="updateFeatEMI(this)">
                         </div>
@@ -1422,6 +1419,7 @@
         const buyFilterBrand = document.getElementById('buyFilterBrand');
         const buyFilterFuel = document.getElementById('buyFilterFuel');
         const buyFilterPrice = document.getElementById('buyFilterPrice');
+        const buyFilterStatus = document.getElementById('buyFilterStatus');
         const buyResetFiltersBtn = document.getElementById('buyResetFiltersBtn');
         const featCards = Array.from(document.querySelectorAll('.feat-card'));
         const buyVisibleCountEl = document.getElementById('buyVisibleCount');
@@ -1466,9 +1464,9 @@
             const tenureSlider = box.querySelector('.feat-tenure');
             const rateSlider = box.querySelector('.feat-rate');
 
-            const loan = parseFloat(loanSlider.value) || 0;
+            const loan = Math.max(0, parseFloat(loanSlider.value) || 0);
             const tenure = parseInt(tenureSlider.value, 10) || 60;
-            const rate = parseFloat(rateSlider.value) || 0;
+            const rate = Math.max(0, parseFloat(rateSlider.value) || 0);
 
             box.querySelector('.feat-loan-num').value = Math.round(loan);
             box.querySelector('.feat-tenure-label').textContent = formatTenureLabel(tenure);
@@ -1484,7 +1482,7 @@
 
         function syncFromNumber(input, kind) {
             const box = input.closest('.feat-emi-panel');
-            const val = parseFloat(input.value) || 0;
+            const val = Math.max(0, parseFloat(input.value) || 0);
             if (kind === 'loan') {
                 const slider = box.querySelector('.feat-loan');
                 if (val > parseFloat(slider.max)) slider.max = Math.ceil(val / 50000) * 50000;
@@ -1497,6 +1495,23 @@
             }
         }
 
+        function clampNumberInput(input, kind) {
+            const box = input.closest('.feat-emi-panel');
+            const val = Math.max(0, parseFloat(input.value) || 0);
+            if (kind === 'loan') {
+                const slider = box.querySelector('.feat-loan');
+                input.value = Math.round(val);
+                slider.value = val;
+                updateFeatEMI(slider);
+            } else if (kind === 'rate') {
+                const slider = box.querySelector('.feat-rate');
+                const clamped = Math.min(Math.max(val, parseFloat(slider.min)), parseFloat(slider.max));
+                input.value = clamped;
+                slider.value = clamped;
+                updateFeatEMI(slider);
+            }
+        }
+
         featCards.forEach(card => {
             const price = parseNumericPrice(card.dataset.price);
             const box = card.querySelector('.feat-emi-panel');
@@ -1505,7 +1520,7 @@
                 const maxLoan = price > 0 ? price : 3000000;
                 const defaultLoan = price > 0 ? Math.round(price * 0.85) : 300000;
                 loanSlider.max = maxLoan;
-                loanSlider.min = Math.min(50000, maxLoan);
+                loanSlider.min = 0;
                 loanSlider.step = price > 0 && price < 50000 ? 500 : 10000;
                 loanSlider.value = Math.min(defaultLoan, maxLoan);
                 updateFeatEMI(loanSlider);
@@ -1539,24 +1554,14 @@
             });
         }
 
-        function syncBuySearchSummary() {
-            const parts = [
-                buyFilterLocation.value,
-                buyFilterBrand.value,
-                buyFilterCar.value.trim(),
-                buyFilterFuel.value,
-                buyFilterPrice.value ? `under ₹${Number(buyFilterPrice.value).toLocaleString('en-IN')}` : ''
-            ].filter(Boolean);
-            if (parts.length) buySearchInput.value = parts.join(' · ');
-        }
-
         function updateBuyFilterBadge() {
             const activeCount = [
                 buyFilterLocation.value,
                 buyFilterCar.value.trim(),
                 buyFilterBrand.value,
                 buyFilterFuel.value,
-                buyFilterPrice.value
+                buyFilterPrice.value,
+                buyFilterStatus.value
             ].filter(Boolean).length;
             buyFilterCountBadge.textContent = activeCount;
             buyFilterCountBadge.classList.toggle('visible', activeCount > 0);
@@ -1569,6 +1574,7 @@
             const brand = buyFilterBrand.value.toLowerCase().trim();
             const fuel = buyFilterFuel.value.toLowerCase().trim();
             const maxPrice = parseFloat(buyFilterPrice.value) || Infinity;
+            const statusFilter = buyFilterStatus.value;
 
             updateBuyFilterBadge();
 
@@ -1582,10 +1588,16 @@
                 const cOwner = (card.dataset.owner || '').toLowerCase();
                 const cDesc = (card.dataset.description || '').toLowerCase();
                 const cFuel = (card.dataset.fuel || '').toLowerCase();
+                const cStatus = card.dataset.status || 'Published';
                 const cPrice = parseNumericPrice(card.dataset.price);
 
-                const blob = `${cCity} ${cBrand} ${cModel} ${cYear} ${cTrans} ${cOwner} ${cDesc} ${cFuel} ${cPrice}`;
+                const blob = `${cCity} ${cBrand} ${cModel} ${cYear} ${cTrans} ${cOwner} ${cDesc} ${cFuel} ${cStatus} ${cPrice}`;
+                const matchStatus =
+                    !statusFilter ||
+                    (statusFilter === 'Sold' ? cStatus === 'Sold' : cStatus !== 'Sold');
+
                 const ok =
+                    matchStatus &&
                     (!q || blob.includes(q)) &&
                     (!loc || cCity === loc) &&
                     (!car || cModel.includes(car) || `${cBrand} ${cModel}`.includes(car)) &&
@@ -1607,6 +1619,7 @@
             buyFilterBrand.value = '';
             buyFilterFuel.value = '';
             buyFilterPrice.value = '';
+            buyFilterStatus.value = '';
             buyCitySelect.value = '';
             syncCityLinks('');
             applyBuyFilters();
@@ -1617,18 +1630,17 @@
             buyFilterToggleBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
-        [buyFilterLocation, buyFilterBrand, buyFilterFuel, buyFilterPrice].forEach(el => {
+        [buyFilterLocation, buyFilterBrand, buyFilterFuel, buyFilterPrice, buyFilterStatus].forEach(el => {
             el.addEventListener('change', () => {
                 if (el === buyFilterLocation) {
                     buyCitySelect.value = el.value;
                     syncCityLinks(el.value);
                 }
-                syncBuySearchSummary();
                 applyBuyFilters();
             });
         });
 
-        buyFilterCar.addEventListener('input', () => { syncBuySearchSummary(); applyBuyFilters(); });
+        buyFilterCar.addEventListener('input', applyBuyFilters);
         buySearchInput.addEventListener('input', applyBuyFilters);
         buyResetFiltersBtn.addEventListener('click', resetAllBuyFilters);
 
@@ -1742,7 +1754,6 @@
             const val = e.target.value;
             buyFilterLocation.value = val;
             syncCityLinks(val);
-            syncBuySearchSummary();
             applyBuyFilters();
         });
     </script>
