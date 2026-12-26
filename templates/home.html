@@ -13,10 +13,12 @@
     <meta name="theme-color" content="#2E1065">
 
     <!-- Prefetch primary routes for snappy transitions -->
-    <link rel="prefetch" href="/cars" as="document">
+    <link id="prefetchCarsLink" rel="prefetch" href="/cars" as="document">
     <link rel="prefetch" href="/sell" as="document">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -119,7 +121,7 @@
             border-radius: 999px;
             min-height: 44px;
             min-width: 0;
-            transition: all 0.2s ease;
+            transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
 
         .location-picker:hover,
@@ -136,10 +138,7 @@
             flex-shrink: 0;
         }
 
-        .location-icon svg {
-            width: 18px;
-            height: 18px;
-        }
+        .location-icon svg { width: 18px; height: 18px; }
 
         .location-label {
             font-size: 11px;
@@ -191,13 +190,10 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
+            transition: background 0.15s ease, border-color 0.15s ease;
         }
 
-        .inbox-btn:hover {
-            background: var(--brand-soft);
-            border-color: var(--brand-accent);
-        }
+        .inbox-btn:hover { background: var(--brand-soft); border-color: var(--brand-accent); }
 
         .notif-badge {
             background: #DC2626;
@@ -216,7 +212,6 @@
 
         .notif-badge.has-unread { display: inline-flex; }
 
-        /* PROFILE PILL */
         .profile-pill {
             display: inline-flex;
             align-items: center;
@@ -230,14 +225,10 @@
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
         }
 
-        .profile-pill:hover {
-            border-color: var(--brand-accent);
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-        }
+        .profile-pill:hover { border-color: var(--brand-accent); background: var(--brand-soft); color: var(--brand-primary); }
 
         .profile-avatar {
             width: 30px;
@@ -253,11 +244,7 @@
             flex-shrink: 0;
         }
 
-        .profile-name {
-            font-size: 14px;
-            font-weight: 800;
-            line-height: 1;
-        }
+        .profile-name { font-size: 14px; font-weight: 800; line-height: 1; }
 
         .admin-btn {
             text-decoration: none;
@@ -271,7 +258,6 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
         }
 
         .admin-btn:hover { background: var(--brand-dark); }
@@ -289,13 +275,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.2s ease;
         }
 
-        .logout-btn:hover {
-            background: var(--brand-primary);
-            color: #FFFFFF;
-        }
+        .logout-btn:hover { background: var(--brand-primary); color: #FFFFFF; }
 
         /* HERO SECTION */
         .hero {
@@ -305,7 +287,6 @@
             text-align: center;
             color: #FFFFFF;
             padding: 84px 24px 104px;
-            transition: background 0.2s ease;
         }
 
         .hero[data-theme="buy"] {
@@ -323,7 +304,6 @@
             align-items: center;
             gap: 8px;
             background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 7px 16px;
             border-radius: 999px;
@@ -334,53 +314,26 @@
             margin-bottom: 20px;
         }
 
-        .hero h1 {
-            font-size: 50px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
-            margin-bottom: 14px;
-        }
+        .hero h1 { font-size: 50px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px; }
+        .hero h1 span { color: #E9D5FF; text-decoration: underline; text-decoration-color: #A855F7; text-underline-offset: 6px; }
+        .hero p { font-size: 18px; color: rgba(255, 255, 255, 0.85); max-width: 600px; margin: 0 auto 42px; line-height: 1.6; }
 
-        .hero h1 span {
-            color: #E9D5FF;
-            text-decoration: underline;
-            text-decoration-color: #A855F7;
-            text-underline-offset: 6px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 600px;
-            margin: 0 auto 42px;
-            line-height: 1.6;
-        }
-
-        /* ATTRACTIVE DUAL PILL DOCK (INSTANT NAVIGATION) */
+        /* DUAL PILL DOCK */
         .actions {
             max-width: 820px;
             margin: 0 auto;
             padding: 9px;
             border-radius: 999px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
-            backdrop-filter: blur(16px);
             border: 1.5px solid rgba(255, 255, 255, 0.92);
-            box-shadow:
-                0 26px 58px -14px rgba(15, 23, 42, 0.62),
-                0 0 0 1px rgba(168, 85, 247, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
+            box-shadow: 0 26px 58px -14px rgba(15, 23, 42, 0.62);
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: 8px;
         }
 
-        .dock-divider {
-            width: 1.5px;
-            height: 48px;
-            background: linear-gradient(180deg, transparent, #CBD5E1 35%, #CBD5E1 65%, transparent);
-        }
+        .dock-divider { width: 1.5px; height: 48px; background: linear-gradient(180deg, transparent, #CBD5E1 35%, #CBD5E1 65%, transparent); }
 
         .action-pill {
             position: relative;
@@ -396,138 +349,38 @@
             gap: 12px;
             text-align: left;
             user-select: none;
-            transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+            touch-action: manipulation;
+            transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .action-pill.buy:hover {
-            background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
-            box-shadow: 0 10px 26px -10px rgba(79, 29, 122, 0.45);
-            transform: translateY(-1px);
-        }
+        .action-pill.buy:hover { background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%); box-shadow: 0 10px 26px -10px rgba(79, 29, 122, 0.45); }
+        .action-pill.sell:hover { background: linear-gradient(135deg, #ECFDF5 0%, #A7F3D0 100%); box-shadow: 0 10px 26px -10px rgba(5, 150, 105, 0.45); }
+        .action-pill:active, .action-pill.is-going { transform: scale(0.97); opacity: 0.92; }
 
-        .action-pill.sell:hover {
-            background: linear-gradient(135deg, #ECFDF5 0%, #A7F3D0 100%);
-            box-shadow: 0 10px 26px -10px rgba(5, 150, 105, 0.45);
-            transform: translateY(-1px);
-        }
-
-        .action-pill:active,
-        .action-pill.is-going {
-            transform: scale(0.96);
-        }
-
-        .action-left {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            min-width: 0;
-        }
-
-        .action-badge {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
-        }
-
-        .buy .action-badge {
-            background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
-            color: #FFFFFF;
-        }
-
-        .sell .action-badge {
-            background: linear-gradient(135deg, #047857, var(--sell-accent));
-            color: #FFFFFF;
-        }
+        .action-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+        .action-badge { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35); }
+        .buy .action-badge { background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent)); color: #FFFFFF; }
+        .sell .action-badge { background: linear-gradient(135deg, #047857, var(--sell-accent)); color: #FFFFFF; }
 
         .rupee-glyph { font-size: 24px; font-weight: 800; line-height: 1; }
         .benefit-rupee { font-size: 22px; font-weight: 800; line-height: 1; }
-
-        .action-title-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .action-title {
-            font-size: 20.5px;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.15;
-            letter-spacing: -0.015em;
-        }
-
-        .action-tag {
-            font-size: 10.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 3px 8px;
-            border-radius: 999px;
-        }
-
+        .action-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .action-title { font-size: 20.5px; font-weight: 800; color: var(--text-main); line-height: 1.15; letter-spacing: -0.015em; }
+        .action-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; }
         .buy .action-tag { background: var(--brand-primary); color: #FFFFFF; }
         .sell .action-tag { background: var(--sell-accent); color: #FFFFFF; }
-
         .action-desc { font-size: 12.5px; color: #475569; font-weight: 600; margin-top: 3px; }
-
-        .action-arrow {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            background: rgba(15, 23, 42, 0.08);
-            color: var(--text-main);
-            transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
-        }
-
-        .buy:hover .action-arrow { background: var(--brand-primary); color: #FFFFFF; transform: translateX(3px); }
-        .sell:hover .action-arrow { background: var(--sell-accent); color: #FFFFFF; transform: translateX(3px); }
+        .action-arrow { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(15, 23, 42, 0.08); color: var(--text-main); }
 
         /* BRANDS SECTION */
         .brands { padding: 72px 24px; max-width: 1200px; margin: 0 auto; }
         .section-header { text-align: center; margin-bottom: 36px; }
         .section-header h2 { font-size: 32px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin-bottom: 8px; }
         .section-header p { color: var(--text-muted); font-size: 15px; }
-
         .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; }
-
-        .brand-card {
-            background: #FFFFFF;
-            padding: 20px 16px;
-            min-height: 136px;
-            text-align: center;
-            border-radius: 18px;
-            border: 1.5px solid var(--border-color);
-            font-weight: 700;
-            font-size: 16px;
-            color: var(--text-main);
-            text-decoration: none;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .brand-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--brand-accent);
-            color: var(--brand-primary);
-            box-shadow: 0 12px 24px -8px rgba(79, 29, 122, 0.14);
-        }
-
-        .brand-logo-wrap { width: 72px; height: 54px; border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
-        .brand-card:hover .brand-logo-wrap { transform: scale(1.06); }
+        .brand-card { background: #FFFFFF; padding: 20px 16px; min-height: 136px; text-align: center; border-radius: 18px; border: 1.5px solid var(--border-color); font-weight: 700; font-size: 16px; color: var(--text-main); text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+        .brand-card:hover { transform: translateY(-4px); border-color: var(--brand-accent); color: var(--brand-primary); }
+        .brand-logo-wrap { width: 72px; height: 54px; border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; align-items: center; justify-content: center; }
         .brand-logo-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
         .brand-logo-fallback { display: none; width: 44px; height: 44px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-primary); font-size: 15px; font-weight: 800; align-items: center; justify-content: center; }
         .brand-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); }
@@ -535,33 +388,16 @@
         /* BENEFITS SECTION */
         .benefits { background: #FFFFFF; padding: 72px 24px; border-top: 1px solid var(--border-color); }
         .benefit-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-        .benefit { background: #F8FAFC; padding: 28px 24px; border-radius: 20px; border: 1px solid var(--border-color); text-align: left; transition: transform 0.2s ease; }
-        .benefit:hover { transform: translateY(-3px); }
+        .benefit { background: #F8FAFC; padding: 28px 24px; border-radius: 20px; border: 1px solid var(--border-color); text-align: left; }
         .benefit-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
         .benefit h3 { color: var(--text-main); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
         .benefit p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
-        .support-trigger-btn {
-            margin-top: 14px;
-            border: none;
-            background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
-            color: #FFFFFF;
-            padding: 10px 16px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 8px 18px -8px rgba(79, 29, 122, 0.55);
-            transition: transform 0.15s ease, opacity 0.15s ease;
-        }
-        .support-trigger-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+        .support-trigger-btn { margin-top: 14px; border: none; background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent)); color: #FFFFFF; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 
         /* FOOTER */
         .footer { background: #1A0530; color: #FFFFFF; text-align: center; padding: 44px 24px; }
-        .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+        .footer-brand { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
         .footer-tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
         .footer-meta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
 
@@ -574,32 +410,12 @@
         .modal-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
         .modal-close { border: none; background: #F1F5F9; width: 36px; height: 36px; border-radius: 10px; font-size: 18px; font-weight: 800; cursor: pointer; }
 
-        /* SUPPORT NUMBERS SHEET */
         .support-list { display: flex; flex-direction: column; gap: 12px; }
-        .support-row {
-            border: 1.5px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px 16px;
-            background: #F8FAFC;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .support-row { border: 1.5px solid var(--border-color); border-radius: 16px; padding: 14px 16px; background: #F8FAFC; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .support-num { font-size: 17px; font-weight: 800; color: var(--text-main); }
         .support-role { font-size: 12px; color: var(--text-muted); font-weight: 600; }
         .support-btns { display: flex; gap: 8px; }
-        .support-call, .support-wa {
-            text-decoration: none;
-            padding: 9px 14px;
-            border-radius: 11px;
-            font-size: 13px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .support-call, .support-wa { text-decoration: none; padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
         .support-call { background: var(--brand-soft); color: var(--brand-primary); border: 1px solid rgba(79, 29, 122, 0.2); }
         .support-wa { background: #25D366; color: #0F172A; }
 
@@ -609,7 +425,6 @@
         .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
         .field input, .field textarea { border: 1.5px solid var(--border-color); border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none; }
         .field input[readonly] { background: #F8FAFC; color: var(--text-muted); }
-        .field input:focus, .field textarea:focus { border-color: var(--brand-primary); }
         .field textarea { min-height: 76px; resize: vertical; }
         .modal-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
         .btn-cancel { border: 1.5px solid var(--border-color); background: #FFFFFF; color: var(--text-main); padding: 10px 16px; min-height: 42px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -617,47 +432,23 @@
 
         .toast { position: fixed; bottom: 22px; right: 22px; background: #0F172A; color: #FFFFFF; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25); display: none; z-index: 400; }
 
-        /* MOBILE-FIRST OPTIMIZATION FOR PHONE USERS */
         @media (max-width: 768px) {
-            .navbar {
-                padding: 12px 14px;
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) auto;
-                grid-template-areas:
-                    "logo     profile"
-                    "location logout";
-                align-items: center;
-                gap: 10px 12px;
-            }
-
+            .navbar { padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo profile" "location logout"; align-items: center; gap: 10px 12px; }
             .nav-left, .nav-right { display: contents; }
             .logo-link { grid-area: logo; justify-self: start; }
             .logo { height: 36px; }
-
-            .profile-pill {
-                grid-area: profile;
-                justify-self: end;
-                padding: 4px;
-                min-width: 40px;
-                min-height: 40px;
-                justify-content: center;
-                gap: 0;
-            }
+            .profile-pill { grid-area: profile; justify-self: end; padding: 4px; min-width: 40px; min-height: 40px; justify-content: center; gap: 0; }
             .profile-name { display: none; }
             .profile-avatar { width: 32px; height: 32px; font-size: 12px; }
-
             .location-picker { grid-area: location; justify-self: start; padding: 5px 10px; gap: 6px; min-height: 38px; max-width: 100%; }
             .location-icon svg { width: 14px; height: 14px; }
             .location-label { font-size: 9px; }
             .location-select { font-size: 13px; }
-
             .auth-actions { grid-area: logout; justify-self: end; gap: 6px; }
             .inbox-btn, .logout-btn, .admin-btn { font-size: 12px; padding: 7px 10px; min-height: 38px; border-radius: 10px; }
-
             .hero { padding: 38px 14px 48px; }
             .hero h1 { font-size: 27px; line-height: 1.2; }
             .hero p { font-size: 13.5px; margin-bottom: 22px; }
-
             .actions { padding: 6px; gap: 4px; }
             .dock-divider { height: 38px; }
             .action-pill { padding: 9px 10px; min-height: 62px; gap: 7px; }
@@ -670,7 +461,6 @@
             .action-desc { font-size: 10.5px; line-height: 1.2; }
             .action-arrow { width: 25px; height: 25px; }
             .action-arrow svg { width: 12px; height: 12px; }
-
             .brands { padding: 44px 16px; }
             .section-header h2 { font-size: 24px; }
             .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -687,16 +477,10 @@
 
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-left">
             <a href="/home" class="logo-link">
-                <img
-                    src="/static/logo.png"
-                    alt="DK CAR HUB"
-                    class="logo"
-                    onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-                >
+                <img src="/static/logo.png" alt="DK CAR HUB" class="logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
                 <div id="logoFallback" class="logo-fallback">
                     <span class="logo-fallback-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
@@ -705,7 +489,6 @@
                 </div>
             </a>
 
-            <!-- LOCATION BAR -->
             <div class="location-picker">
                 <span class="location-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -741,14 +524,12 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
     <section class="hero" id="heroSection">
         <div class="hero-pill">Your Trusted Car Partner</div>
 
         <h1>Find Your Perfect Car in <span id="heroCityText">All Cities</span></h1>
         <p>Browse quality-checked pre-owned vehicles or sell your car for the best market value with instant support.</p>
 
-        <!-- DUAL PILL DOCK -->
         <div class="actions">
             <a href="/cars" id="buyActionLink" class="action-pill buy" data-theme="buy">
                 <div class="action-left">
@@ -790,7 +571,6 @@
         </div>
     </section>
 
-    <!-- POPULAR BRANDS -->
     <section class="brands">
         <div class="section-header">
             <h2>Explore by Popular Brands</h2>
@@ -800,7 +580,7 @@
         <div class="brand-grid">
             <a href="/cars?brand=Maruti+Suzuki" class="brand-card" data-brand="Maruti Suzuki">
                 <span class="brand-logo-wrap">
-                    <img src="https://1000logos.net/wp-content/uploads/2022/08/Maruti-Suzuki-Logo-2011.png" alt="Maruti Suzuki logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://1000logos.net/wp-content/uploads/2022/08/Maruti-Suzuki-Logo-2011.png" alt="Maruti Suzuki logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">MS</span>
                 </span>
                 <span>Maruti Suzuki</span>
@@ -809,7 +589,7 @@
 
             <a href="/cars?brand=Hyundai" class="brand-card" data-brand="Hyundai">
                 <span class="brand-logo-wrap">
-                    <img src="https://static.vecteezy.com/system/resources/previews/020/500/331/non_2x/hyundai-logo-brand-symbol-with-name-blue-design-south-korean-car-automobile-illustration-free-vector.jpg" alt="Hyundai logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://static.vecteezy.com/system/resources/previews/020/500/331/non_2x/hyundai-logo-brand-symbol-with-name-blue-design-south-korean-car-automobile-illustration-free-vector.jpg" alt="Hyundai logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">H</span>
                 </span>
                 <span>Hyundai</span>
@@ -818,7 +598,7 @@
 
             <a href="/cars?brand=Honda" class="brand-card" data-brand="Honda">
                 <span class="brand-logo-wrap">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg" alt="Honda logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg" alt="Honda logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">H</span>
                 </span>
                 <span>Honda</span>
@@ -827,7 +607,7 @@
 
             <a href="/cars?brand=Tata" class="brand-card" data-brand="Tata">
                 <span class="brand-logo-wrap">
-                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/1280px-Tata_logo.svg.png" alt="Tata logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/1280px-Tata_logo.svg.png" alt="Tata logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">T</span>
                 </span>
                 <span>Tata</span>
@@ -836,7 +616,7 @@
 
             <a href="/cars?brand=Mahindra" class="brand-card" data-brand="Mahindra">
                 <span class="brand-logo-wrap">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mahindra_Auto.png" alt="Mahindra logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Mahindra_Auto.png" alt="Mahindra logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">M</span>
                 </span>
                 <span>Mahindra</span>
@@ -845,7 +625,7 @@
 
             <a href="/cars?brand=Toyota" class="brand-card" data-brand="Toyota">
                 <span class="brand-logo-wrap">
-                    <img src="https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg" alt="Toyota logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg" alt="Toyota logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">T</span>
                 </span>
                 <span>Toyota</span>
@@ -854,7 +634,7 @@
 
             <a href="/cars?brand=BMW" class="brand-card" data-brand="BMW">
                 <span class="brand-logo-wrap">
-                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png" alt="BMW logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png" alt="BMW logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">BMW</span>
                 </span>
                 <span>BMW</span>
@@ -863,7 +643,7 @@
 
             <a href="/cars?brand=Audi" class="brand-card" data-brand="Audi">
                 <span class="brand-logo-wrap">
-                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Audi_logo_detail.svg/3840px-Audi_logo_detail.svg.png" alt="Audi logo" class="brand-logo-img" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Audi_logo_detail.svg/3840px-Audi_logo_detail.svg.png" alt="Audi logo" class="brand-logo-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="brand-logo-fallback">AUDI</span>
                 </span>
                 <span>Audi</span>
@@ -872,7 +652,6 @@
         </div>
     </section>
 
-    <!-- BENEFITS -->
     <section class="benefits">
         <div class="section-header">
             <h2>Why Choose DK CAR HUB?</h2>
@@ -918,7 +697,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">DK CAR HUB</div>
         <div class="footer-tagline">Your Trusted Car Partner</div>
@@ -929,7 +707,6 @@
         </div>
     </footer>
 
-    <!-- SUPPORT NUMBERS MODAL -->
     <div class="modal-backdrop" id="supportModal" onclick="if (event.target === this) closeSupportModal()">
         <div class="modal-card">
             <div class="modal-head">
@@ -948,12 +725,7 @@
                     </div>
                     <div class="support-btns">
                         <a href="tel:+917013953342" class="support-call">Call</a>
-                        <a
-                            href="https://wa.me/917013953342?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
-                            target="_blank"
-                            rel="noopener"
-                            class="support-wa"
-                        >WhatsApp</a>
+                        <a href="https://wa.me/917013953342?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help." target="_blank" rel="noopener" class="support-wa">WhatsApp</a>
                     </div>
                 </div>
 
@@ -964,19 +736,13 @@
                     </div>
                     <div class="support-btns">
                         <a href="tel:+917989957721" class="support-call">Call</a>
-                        <a
-                            href="https://wa.me/917989957721?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
-                            target="_blank"
-                            rel="noopener"
-                            class="support-wa"
-                        >WhatsApp</a>
+                        <a href="https://wa.me/917989957721?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help." target="_blank" rel="noopener" class="support-wa">WhatsApp</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- USER PROFILE MODAL -->
     <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
         <div class="modal-card">
             <div class="modal-head">
@@ -1029,110 +795,105 @@
 
     <div class="toast" id="toastBox"></div>
 
-    <!-- INSTANT NAVIGATION & THEME PREVIEW (NO BLOCKING TIMEOUTS) -->
     <script>
-        (function initInstantNav() {
+        const AVAILABLE_CITIES = ["Hyderabad", "Nizamabad", "Latur", "Nanded"];
+        const CITY_STORAGE_KEY = 'dk_selected_city';
+
+        const citySelector = document.getElementById('citySelector');
+        const heroCityText = document.getElementById('heroCityText');
+        const buyActionLink = document.getElementById('buyActionLink');
+        const prefetchCarsLink = document.getElementById('prefetchCarsLink');
+        const brandCards = document.querySelectorAll('.brand-card');
+        const prefetchedUrls = new Set();
+
+        function prefetchUrl(url) {
+            if (!url || prefetchedUrls.has(url)) return;
+            prefetchedUrls.add(url);
+            try {
+                fetch(url, { credentials: 'same-origin', priority: 'low' }).catch(() => {});
+            } catch (_) {}
+        }
+
+        function populateCityDropdown() {
+            const frag = document.createDocumentFragment();
+            const allOption = document.createElement('option');
+            allOption.value = 'All Locations';
+            allOption.textContent = 'All Cities';
+            frag.appendChild(allOption);
+
+            AVAILABLE_CITIES.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                frag.appendChild(option);
+            });
+            citySelector.appendChild(frag);
+        }
+
+        function updateLocation(city) {
+            const validCity = AVAILABLE_CITIES.includes(city) ? city : 'All Locations';
+            const targetUrl = validCity === 'All Locations'
+                ? '/cars'
+                : `/cars?city=${encodeURIComponent(validCity)}`;
+
+            heroCityText.textContent = validCity === 'All Locations' ? 'All Cities' : validCity;
+            buyActionLink.href = targetUrl;
+            if (prefetchCarsLink) prefetchCarsLink.href = targetUrl;
+
+            brandCards.forEach(card => {
+                const brand = card.getAttribute('data-brand');
+                card.href = validCity === 'All Locations'
+                    ? `/cars?brand=${encodeURIComponent(brand)}`
+                    : `/cars?brand=${encodeURIComponent(brand)}&city=${encodeURIComponent(validCity)}`;
+            });
+
+            try { localStorage.setItem(CITY_STORAGE_KEY, validCity); } catch (_) {}
+        }
+
+        (function initFastNav() {
             const hero = document.getElementById('heroSection');
             const pills = document.querySelectorAll('.action-pill');
 
             pills.forEach(pill => {
                 const theme = pill.getAttribute('data-theme') || '';
 
-                pill.addEventListener('pointerenter', () => {
+                const warmRoute = () => {
                     if (hero && theme) hero.setAttribute('data-theme', theme);
-                });
+                    const href = pill.getAttribute('href');
+                    if (href) prefetchUrl(href);
+                };
+
+                pill.addEventListener('pointerenter', warmRoute, { passive: true });
+                pill.addEventListener('touchstart', warmRoute, { passive: true });
+                pill.addEventListener('pointerdown', () => {
+                    pill.classList.add('is-going');
+                    const href = pill.getAttribute('href');
+                    if (href) prefetchUrl(href);
+                }, { passive: true });
 
                 pill.addEventListener('pointerleave', () => {
+                    pill.classList.remove('is-going');
                     if (hero) hero.removeAttribute('data-theme');
-                });
-
-                pill.addEventListener('click', (e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    const href = pill.getAttribute('href');
-                    if (!href) return;
-                    e.preventDefault();
-                    pill.classList.add('is-going');
-                    window.location.assign(href);
-                });
+                }, { passive: true });
             });
         })();
-
-        function openSupportModal() {
-            document.getElementById('supportModal').classList.add('open');
-        }
-
-        function closeSupportModal() {
-            document.getElementById('supportModal').classList.remove('open');
-        }
-    </script>
-
-    <!-- SCALABLE LOCATION SYNC SCRIPT -->
-    <script>
-        const AVAILABLE_CITIES = [
-            "Hyderabad",
-            "Nizamabad",
-            "Latur",
-            "Nanded"
-        ];
-        const CITY_STORAGE_KEY = 'dk_selected_city';
-
-        const citySelector = document.getElementById('citySelector');
-        const heroCityText = document.getElementById('heroCityText');
-        const buyActionLink = document.getElementById('buyActionLink');
-        const brandCards = document.querySelectorAll('.brand-card');
-
-        function populateCityDropdown() {
-            const allOption = document.createElement('option');
-            allOption.value = 'All Locations';
-            allOption.textContent = 'All Cities';
-            citySelector.appendChild(allOption);
-
-            AVAILABLE_CITIES.forEach(city => {
-                const option = document.createElement('option');
-                option.value = city;
-                option.textContent = city;
-                citySelector.appendChild(option);
-            });
-        }
-
-        function updateLocation(city) {
-            const validCity = AVAILABLE_CITIES.includes(city) ? city : 'All Locations';
-            heroCityText.textContent = validCity === 'All Locations' ? 'All Cities' : validCity;
-
-            if (validCity === 'All Locations') {
-                buyActionLink.href = '/cars';
-            } else {
-                buyActionLink.href = `/cars?city=${encodeURIComponent(validCity)}`;
-            }
-
-            brandCards.forEach(card => {
-                const brand = card.getAttribute('data-brand');
-                if (validCity === 'All Locations') {
-                    card.href = `/cars?brand=${encodeURIComponent(brand)}`;
-                } else {
-                    card.href = `/cars?brand=${encodeURIComponent(brand)}&city=${encodeURIComponent(validCity)}`;
-                }
-            });
-
-            try {
-                localStorage.setItem(CITY_STORAGE_KEY, validCity);
-            } catch (_) {}
-        }
 
         populateCityDropdown();
         let initialCity = 'All Locations';
         try {
             const saved = localStorage.getItem(CITY_STORAGE_KEY);
-            if (saved && (saved === 'All Locations' || AVAILABLE_CITIES.includes(saved))) {
-                initialCity = saved;
-            }
+            if (saved && (saved === 'All Locations' || AVAILABLE_CITIES.includes(saved))) initialCity = saved;
         } catch (_) {}
         citySelector.value = initialCity;
         updateLocation(initialCity);
 
         citySelector.addEventListener('change', (e) => {
             updateLocation(e.target.value);
+            prefetchUrl(buyActionLink.href);
         });
+
+        function openSupportModal() { document.getElementById('supportModal').classList.add('open'); }
+        function closeSupportModal() { document.getElementById('supportModal').classList.remove('open'); }
 
         async function refreshHomeNotifBadge() {
             const badge = document.getElementById('homeNotifBadge');
@@ -1174,9 +935,7 @@
             } catch (_) {}
         }
 
-        function closeProfileModal() {
-            document.getElementById('profileModal').classList.remove('open');
-        }
+        function closeProfileModal() { document.getElementById('profileModal').classList.remove('open'); }
 
         async function saveProfile(e) {
             e.preventDefault();
@@ -1222,12 +981,13 @@
             }
         });
 
-        refreshHomeNotifBadge();
+        const deferBadge = window.requestIdleCallback || ((cb) => setTimeout(cb, 800));
+        deferBadge(() => {
+            refreshHomeNotifBadge();
+            prefetchUrl(buyActionLink.href);
+        });
         setInterval(refreshHomeNotifBadge, 30000);
-    </script>
 
-    <!-- PWA SERVICE WORKER REGISTRATION -->
-    <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
                 navigator.serviceWorker.register("/sw.js", { scope: "/" })
