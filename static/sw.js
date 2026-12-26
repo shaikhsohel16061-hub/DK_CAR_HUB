@@ -1,9 +1,14 @@
-const CACHE_VERSION = "dk-car-hub-v20261226";
+const CACHE_VERSION = "dk-car-hub-v20261226-2";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
+const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_ASSETS = [
   "/static/logo.png",
   "/static/manifest.json"
 ];
+
+function isCatalogOrSellPage(url) {
+  return url.pathname === "/cars" || url.pathname === "/sell";
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -46,10 +51,34 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigations so templates and car listings are never stale
-  if (request.mode === "navigate" || request.headers.get("accept")?.includes("text/html")) {
+  const url = new URL(request.url);
+  const isHtmlNav =
+    request.mode === "navigate" || request.headers.get("accept")?.includes("text/html");
+
+  // Stale-while-revalidate for /cars and /sell so repeat clicks are instant
+  if (isHtmlNav && url.origin === self.location.origin && isCatalogOrSellPage(url)) {
     event.respondWith(
-      fetch(request, { cache: "no-store" }).catch(() => caches.match(request))
+      caches.open(PAGES_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        return cached || (await networkPromise) || (await cache.match("/cars")) || Response.error();
+      })
+    );
+    return;
+  }
+
+  // Network-first for other HTML navigations
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(request).catch(() => caches.match(request))
     );
     return;
   }
