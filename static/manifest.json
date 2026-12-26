@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#4F1D7A",
-  "theme_color": "#581c87",
+  "theme_color": "#4F1D7A",
   "icons": [
     {
       "src": "/static/icons/icon-192.png",
@@ -19,7 +19,7 @@
       "src": "/static/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
