@@ -12,6 +12,10 @@
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <meta name="theme-color" content="#2E1065">
 
+    <!-- Prefetch primary routes for snappy transitions -->
+    <link rel="prefetch" href="/cars" as="document">
+    <link rel="prefetch" href="/sell" as="document">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -301,7 +305,7 @@
             text-align: center;
             color: #FFFFFF;
             padding: 84px 24px 104px;
-            transition: background 0.35s ease;
+            transition: background 0.2s ease;
         }
 
         .hero[data-theme="buy"] {
@@ -353,39 +357,37 @@
             line-height: 1.6;
         }
 
-        /* SPINNY-STYLE FLOATING DUAL PILL DOCK */
+        /* ATTRACTIVE DUAL PILL DOCK (INSTANT NAVIGATION) */
         .actions {
-            max-width: 780px;
+            max-width: 820px;
             margin: 0 auto;
-            padding: 8px;
+            padding: 9px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+            backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
             box-shadow:
-                0 24px 54px -14px rgba(15, 23, 42, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                0 26px 58px -14px rgba(15, 23, 42, 0.62),
+                0 0 0 1px rgba(168, 85, 247, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .dock-divider {
-            width: 1px;
-            height: 44px;
+            width: 1.5px;
+            height: 48px;
             background: linear-gradient(180deg, transparent, #CBD5E1 35%, #CBD5E1 65%, transparent);
         }
 
         .action-pill {
-            --slide-x: 0px;
-            --ripple-x: 50%;
-            --ripple-y: 50%;
             position: relative;
             overflow: hidden;
             border-radius: 999px;
-            padding: 12px 18px 12px 14px;
-            min-height: 70px;
+            padding: 13px 18px 13px 14px;
+            min-height: 76px;
             text-decoration: none;
             color: var(--text-main);
             display: flex;
@@ -393,107 +395,43 @@
             justify-content: space-between;
             gap: 12px;
             text-align: left;
-            touch-action: pan-y;
             user-select: none;
-            isolation: isolate;
-            transition:
-                transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.22s ease,
-                box-shadow 0.22s ease;
+            transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
-        .action-pill::before {
-            content: "";
-            position: absolute;
-            inset: -10% -30%;
-            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
-            transform: translateX(calc(-65% + var(--slide-x))) skewX(-18deg);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 0;
-            transition: transform 0.42s ease, opacity 0.2s ease;
+        .action-pill.buy:hover {
+            background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
+            box-shadow: 0 10px 26px -10px rgba(79, 29, 122, 0.45);
+            transform: translateY(-1px);
         }
 
-        .action-pill::after {
-            content: "";
-            position: absolute;
-            left: var(--ripple-x);
-            top: var(--ripple-y);
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 0;
+        .action-pill.sell:hover {
+            background: linear-gradient(135deg, #ECFDF5 0%, #A7F3D0 100%);
+            box-shadow: 0 10px 26px -10px rgba(5, 150, 105, 0.45);
+            transform: translateY(-1px);
         }
 
-        .action-pill.buy::after {
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, rgba(124, 58, 237, 0) 72%);
-        }
-
-        .action-pill.sell::after {
-            background: radial-gradient(circle, rgba(5, 150, 105, 0.34) 0%, rgba(5, 150, 105, 0) 72%);
-        }
-
-        .action-pill.buy:hover,
-        .action-pill.buy.is-sliding {
-            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
-            box-shadow: 0 10px 24px -10px rgba(79, 29, 122, 0.35);
-        }
-
-        .action-pill.sell:hover,
-        .action-pill.sell.is-sliding {
-            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-            box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.35);
-        }
-
-        .action-pill:hover::before {
-            opacity: 0.85;
-            transform: translateX(65%) skewX(-18deg);
-        }
-
-        .action-pill.is-sliding {
-            transform: translateX(var(--slide-x)) scale(0.96);
-        }
-
-        .action-pill.is-sliding::after {
-            animation: pillAura 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .action-pill.is-bouncing {
-            animation: pillSpring 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes pillAura {
-            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
-            100% { transform: translate(-50%, -50%) scale(15); opacity: 0; }
-        }
-
-        @keyframes pillSpring {
-            0% { transform: scale(0.96); }
-            55% { transform: scale(1.03); }
-            100% { transform: scale(1); }
+        .action-pill:active,
+        .action-pill.is-going {
+            transform: scale(0.96);
         }
 
         .action-left {
-            position: relative;
-            z-index: 1;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
             min-width: 0;
         }
 
         .action-badge {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
         }
 
         .buy .action-badge {
@@ -506,47 +444,49 @@
             color: #FFFFFF;
         }
 
-        .action-pill:hover .action-badge { transform: scale(1.07); }
-
-        .rupee-glyph { font-size: 22px; font-weight: 800; line-height: 1; }
+        .rupee-glyph { font-size: 24px; font-weight: 800; line-height: 1; }
         .benefit-rupee { font-size: 22px; font-weight: 800; line-height: 1; }
 
         .action-title-row {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .action-title { font-size: 18px; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+        .action-title {
+            font-size: 20.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+        }
 
         .action-tag {
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 2px 7px;
+            padding: 3px 8px;
             border-radius: 999px;
         }
 
-        .buy .action-tag { background: var(--brand-soft); color: var(--brand-primary); }
-        .sell .action-tag { background: var(--sell-soft); color: #047857; }
+        .buy .action-tag { background: var(--brand-primary); color: #FFFFFF; }
+        .sell .action-tag { background: var(--sell-accent); color: #FFFFFF; }
 
-        .action-desc { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+        .action-desc { font-size: 12.5px; color: #475569; font-weight: 600; margin-top: 3px; }
 
         .action-arrow {
-            position: relative;
-            z-index: 1;
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            background: rgba(15, 23, 42, 0.06);
+            background: rgba(15, 23, 42, 0.08);
             color: var(--text-main);
-            transition: transform 0.24s ease, background 0.2s ease, color 0.2s ease;
+            transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
         }
 
         .buy:hover .action-arrow { background: var(--brand-primary); color: #FFFFFF; transform: translateX(3px); }
@@ -601,52 +541,68 @@
         .benefit h3 { color: var(--text-main); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
         .benefit p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
-        .support-actions {
+        .support-trigger-btn {
             margin-top: 14px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .support-chip {
+            border: none;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+            color: #FFFFFF;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-            text-decoration: none;
+            gap: 8px;
+            box-shadow: 0 8px 18px -8px rgba(79, 29, 122, 0.55);
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
+        .support-trigger-btn:hover { transform: translateY(-1px); opacity: 0.96; }
 
-        .support-chip.wa {
-            background: #25D366;
-            color: #0F172A;
-        }
-
-        .support-chip.call {
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-            border: 1px solid rgba(79, 29, 122, 0.2);
-        }
-
-        .support-chip:hover { transform: translateY(-1px); opacity: 0.95; }
-
-        /* FOOTER (clean, no direct phone buttons) */
+        /* FOOTER */
         .footer { background: #1A0530; color: #FFFFFF; text-align: center; padding: 44px 24px; }
         .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
         .footer-tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
         .footer-meta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
 
-        /* PROFILE MODAL */
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 300; }
+        /* MODALS */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 300; }
         .modal-backdrop.open { display: flex; }
         .modal-card { width: 100%; max-width: 540px; background: #FFFFFF; border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3); max-height: 92vh; overflow-y: auto; }
         .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
         .modal-head h3 { font-size: 20px; font-weight: 800; }
         .modal-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
         .modal-close { border: none; background: #F1F5F9; width: 36px; height: 36px; border-radius: 10px; font-size: 18px; font-weight: 800; cursor: pointer; }
+
+        /* SUPPORT NUMBERS SHEET */
+        .support-list { display: flex; flex-direction: column; gap: 12px; }
+        .support-row {
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px 16px;
+            background: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .support-num { font-size: 17px; font-weight: 800; color: var(--text-main); }
+        .support-role { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .support-btns { display: flex; gap: 8px; }
+        .support-call, .support-wa {
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .support-call { background: var(--brand-soft); color: var(--brand-primary); border: 1px solid rgba(79, 29, 122, 0.2); }
+        .support-wa { background: #25D366; color: #0F172A; }
+
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .field { display: flex; flex-direction: column; gap: 5px; }
         .field.full { grid-column: 1 / -1; }
@@ -702,28 +658,17 @@
             .hero h1 { font-size: 27px; line-height: 1.2; }
             .hero p { font-size: 13.5px; margin-bottom: 22px; }
 
-            /* Spinny-style compact dual capsule dock on mobile */
-            .actions {
-                padding: 6px;
-                gap: 4px;
-            }
-
-            .dock-divider { height: 36px; }
-
-            .action-pill {
-                padding: 8px 10px;
-                min-height: 58px;
-                gap: 7px;
-            }
-
+            .actions { padding: 6px; gap: 4px; }
+            .dock-divider { height: 38px; }
+            .action-pill { padding: 9px 10px; min-height: 62px; gap: 7px; }
             .action-left { gap: 8px; }
-            .action-badge { width: 34px; height: 34px; }
-            .action-badge svg { width: 17px; height: 17px; }
-            .rupee-glyph { font-size: 16px; }
-            .action-title { font-size: 13.5px; }
+            .action-badge { width: 36px; height: 36px; }
+            .action-badge svg { width: 18px; height: 18px; }
+            .rupee-glyph { font-size: 17px; }
+            .action-title { font-size: 15.5px; }
             .action-tag { display: none; }
-            .action-desc { font-size: 10px; line-height: 1.2; }
-            .action-arrow { width: 24px; height: 24px; }
+            .action-desc { font-size: 10.5px; line-height: 1.2; }
+            .action-arrow { width: 25px; height: 25px; }
             .action-arrow svg { width: 12px; height: 12px; }
 
             .brands { padding: 44px 16px; }
@@ -803,12 +748,12 @@
         <h1>Find Your Perfect Car in <span id="heroCityText">All Cities</span></h1>
         <p>Browse quality-checked pre-owned vehicles or sell your car for the best market value with instant support.</p>
 
-        <!-- SPINNY-STYLE FLOATING BUY & SELL PILL DOCK -->
+        <!-- DUAL PILL DOCK -->
         <div class="actions">
             <a href="/cars" id="buyActionLink" class="action-pill buy" data-theme="buy">
                 <div class="action-left">
                     <div class="action-badge">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
                     </div>
                     <div>
                         <div class="action-title-row">
@@ -819,13 +764,13 @@
                     </div>
                 </div>
                 <div class="action-arrow">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
 
             <span class="dock-divider" aria-hidden="true"></span>
 
-            <a href="/sell" class="action-pill sell" data-theme="sell">
+            <a href="/sell" id="sellActionLink" class="action-pill sell" data-theme="sell">
                 <div class="action-left">
                     <div class="action-badge">
                         <span class="rupee-glyph" aria-hidden="true">&#8377;</span>
@@ -839,7 +784,7 @@
                     </div>
                 </div>
                 <div class="action-arrow">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
         </div>
@@ -956,20 +901,11 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 </div>
                 <h3>Instant Direct Support</h3>
-                <p>Call or WhatsApp the DK CAR HUB team directly for test drives and inquiries.</p>
-                <div class="support-actions">
-                    <a
-                        href="https://wa.me/917013953342?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
-                        target="_blank"
-                        rel="noopener"
-                        class="support-chip wa"
-                    >
-                        WhatsApp: 7013953342
-                    </a>
-                    <a href="tel:7989957721" class="support-chip call">
-                        Call: 7989957721
-                    </a>
-                </div>
+                <p>Tap below to pick a support line for an instant call or WhatsApp message.</p>
+                <button type="button" class="support-trigger-btn" onclick="openSupportModal()">
+                    <span>Contact Support</span>
+                    <span>&rarr;</span>
+                </button>
             </div>
 
             <div class="benefit">
@@ -992,6 +928,53 @@
             <span>Verified Pre-Owned Cars &amp; Instant Valuation</span>
         </div>
     </footer>
+
+    <!-- SUPPORT NUMBERS MODAL -->
+    <div class="modal-backdrop" id="supportModal" onclick="if (event.target === this) closeSupportModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <h3>Instant Direct Support</h3>
+                    <p>Choose a number to call or message on WhatsApp immediately.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeSupportModal()">&times;</button>
+            </div>
+
+            <div class="support-list">
+                <div class="support-row">
+                    <div>
+                        <div class="support-num">7013953342</div>
+                        <div class="support-role">Primary Desk</div>
+                    </div>
+                    <div class="support-btns">
+                        <a href="tel:+917013953342" class="support-call">Call</a>
+                        <a
+                            href="https://wa.me/917013953342?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
+                            target="_blank"
+                            rel="noopener"
+                            class="support-wa"
+                        >WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="support-row">
+                    <div>
+                        <div class="support-num">7989957721</div>
+                        <div class="support-role">Secondary Desk</div>
+                    </div>
+                    <div class="support-btns">
+                        <a href="tel:+917989957721" class="support-call">Call</a>
+                        <a
+                            href="https://wa.me/917989957721?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
+                            target="_blank"
+                            rel="noopener"
+                            class="support-wa"
+                        >WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- USER PROFILE MODAL -->
     <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
@@ -1046,56 +1029,41 @@
 
     <div class="toast" id="toastBox"></div>
 
-    <!-- PRESS, RIPPLE & SLIDE THEME INTERACTION -->
+    <!-- INSTANT NAVIGATION & THEME PREVIEW (NO BLOCKING TIMEOUTS) -->
     <script>
-        (function initActionSlideThemes() {
+        (function initInstantNav() {
             const hero = document.getElementById('heroSection');
             const pills = document.querySelectorAll('.action-pill');
 
             pills.forEach(pill => {
-                let startX = null;
-                let activePointer = false;
                 const theme = pill.getAttribute('data-theme') || '';
 
-                const engage = (e) => {
-                    const rect = pill.getBoundingClientRect();
-                    const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-                    const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-
-                    activePointer = true;
-                    startX = e.clientX;
-                    pill.classList.remove('is-bouncing');
-                    pill.classList.add('is-sliding');
-                    pill.style.setProperty('--slide-x', '0px');
-                    pill.style.setProperty('--ripple-x', `${x}px`);
-                    pill.style.setProperty('--ripple-y', `${y}px`);
+                pill.addEventListener('pointerenter', () => {
                     if (hero && theme) hero.setAttribute('data-theme', theme);
-                };
+                });
 
-                const move = (clientX) => {
-                    if (!activePointer || startX === null) return;
-                    const delta = Math.max(-14, Math.min(14, (clientX - startX) * 0.25));
-                    pill.style.setProperty('--slide-x', `${delta.toFixed(1)}px`);
-                };
-
-                const release = () => {
-                    if (!activePointer) return;
-                    activePointer = false;
-                    startX = null;
-                    pill.classList.remove('is-sliding');
-                    pill.style.setProperty('--slide-x', '0px');
-                    pill.classList.add('is-bouncing');
-                    setTimeout(() => pill.classList.remove('is-bouncing'), 360);
+                pill.addEventListener('pointerleave', () => {
                     if (hero) hero.removeAttribute('data-theme');
-                };
+                });
 
-                pill.addEventListener('pointerdown', engage);
-                pill.addEventListener('pointermove', (e) => move(e.clientX));
-                pill.addEventListener('pointerup', release);
-                pill.addEventListener('pointercancel', release);
-                pill.addEventListener('pointerleave', release);
+                pill.addEventListener('click', (e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    const href = pill.getAttribute('href');
+                    if (!href) return;
+                    e.preventDefault();
+                    pill.classList.add('is-going');
+                    window.location.assign(href);
+                });
             });
         })();
+
+        function openSupportModal() {
+            document.getElementById('supportModal').classList.add('open');
+        }
+
+        function closeSupportModal() {
+            document.getElementById('supportModal').classList.remove('open');
+        }
     </script>
 
     <!-- SCALABLE LOCATION SYNC SCRIPT -->
@@ -1248,7 +1216,10 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeProfileModal();
+            if (e.key === 'Escape') {
+                closeProfileModal();
+                closeSupportModal();
+            }
         });
 
         refreshHomeNotifBadge();
