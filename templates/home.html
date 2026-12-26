@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DK CAR HUB — Buy &amp; Sell Verified Used Cars</title>
 
     <!-- PWA & APP ICONS -->
@@ -28,6 +28,8 @@
             --text-muted: #64748B;
             --border-color: #E2E8F0;
             --bg-page: #F8FAFC;
+            --hero-grad-start: rgba(46, 5, 78, 0.92);
+            --hero-grad-end: rgba(27, 20, 100, 0.90);
         }
 
         * {
@@ -42,6 +44,7 @@
             overflow-x: hidden;
             background: var(--bg-page);
             color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* NAVBAR */
@@ -267,9 +270,7 @@
             transition: all 0.2s ease;
         }
 
-        .admin-btn:hover {
-            background: var(--brand-dark);
-        }
+        .admin-btn:hover { background: var(--brand-dark); }
 
         .logout-btn {
             text-decoration: none;
@@ -295,11 +296,22 @@
         /* HERO SECTION */
         .hero {
             background:
-                linear-gradient(135deg, rgba(46, 5, 78, 0.92) 0%, rgba(27, 20, 100, 0.90) 100%),
+                linear-gradient(135deg, var(--hero-grad-start) 0%, var(--hero-grad-end) 100%),
                 url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
             text-align: center;
             color: #FFFFFF;
             padding: 84px 24px 96px;
+            transition: background 0.35s ease;
+        }
+
+        .hero[data-theme="buy"] {
+            --hero-grad-start: rgba(59, 7, 100, 0.94);
+            --hero-grad-end: rgba(49, 46, 129, 0.92);
+        }
+
+        .hero[data-theme="sell"] {
+            --hero-grad-start: rgba(6, 78, 59, 0.94);
+            --hero-grad-end: rgba(15, 118, 110, 0.92);
         }
 
         .hero-pill {
@@ -341,7 +353,7 @@
             line-height: 1.6;
         }
 
-        /* BUY & SELL ACTION CARDS */
+        /* BUY & SELL ACTION CARDS WITH SLIDE-THEME FEEDBACK */
         .actions {
             max-width: 780px;
             margin: 0 auto;
@@ -351,6 +363,9 @@
         }
 
         .action-card {
+            --slide-x: 0px;
+            position: relative;
+            overflow: hidden;
             background: #FFFFFF;
             border-radius: 20px;
             padding: 28px;
@@ -362,8 +377,28 @@
             justify-content: space-between;
             text-align: left;
             box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
             border: 2px solid transparent;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .action-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(var(--slide-x));
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.12s ease-out;
+        }
+
+        .action-card.buy::before {
+            background: linear-gradient(120deg, rgba(124, 58, 237, 0.16), rgba(79, 29, 122, 0.04));
+        }
+
+        .action-card.sell::before {
+            background: linear-gradient(120deg, rgba(5, 150, 105, 0.18), rgba(13, 148, 136, 0.04));
         }
 
         .action-card:hover {
@@ -371,13 +406,34 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
         }
 
-        .action-card.buy:hover { border-color: var(--brand-accent); }
-        .action-card.sell:hover { border-color: var(--sell-accent); }
+        .action-card.buy:hover,
+        .action-card.buy.is-sliding {
+            border-color: var(--brand-accent);
+            background: #FAF5FF;
+        }
+
+        .action-card.sell:hover,
+        .action-card.sell.is-sliding {
+            border-color: var(--sell-accent);
+            background: #ECFDF5;
+        }
+
+        .action-card.is-sliding {
+            transform: translateX(var(--slide-x)) scale(0.985);
+            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.42);
+        }
+
+        .action-card.is-sliding::before {
+            opacity: 1;
+        }
 
         .action-left {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             gap: 18px;
+            min-width: 0;
         }
 
         .action-icon {
@@ -388,27 +444,23 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: transform 0.2s ease;
         }
+
+        .action-card.is-sliding .action-icon { transform: scale(1.06); }
 
         .buy .action-icon { background: var(--brand-soft); color: var(--brand-primary); }
         .sell .action-icon { background: var(--sell-soft); color: var(--sell-accent); }
 
-        .rupee-glyph {
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .benefit-rupee {
-            font-size: 22px;
-            font-weight: 800;
-            line-height: 1;
-        }
+        .rupee-glyph { font-size: 28px; font-weight: 800; line-height: 1; }
+        .benefit-rupee { font-size: 22px; font-weight: 800; line-height: 1; }
 
         .action-title { font-size: 22px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
         .action-desc { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
         .action-arrow {
+            position: relative;
+            z-index: 1;
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -421,24 +473,16 @@
 
         .buy .action-arrow { background: var(--brand-primary); color: #FFFFFF; }
         .sell .action-arrow { background: var(--sell-accent); color: #FFFFFF; }
-        .action-card:hover .action-arrow { transform: translateX(4px); }
+        .action-card:hover .action-arrow,
+        .action-card.is-sliding .action-arrow { transform: translateX(4px); }
 
         /* BRANDS SECTION */
-        .brands {
-            padding: 72px 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        .brands { padding: 72px 24px; max-width: 1200px; margin: 0 auto; }
         .section-header { text-align: center; margin-bottom: 36px; }
         .section-header h2 { font-size: 32px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin-bottom: 8px; }
         .section-header p { color: var(--text-muted); font-size: 15px; }
 
-        .brand-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-            gap: 16px;
-        }
+        .brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; }
 
         .brand-card {
             background: #FFFFFF;
@@ -466,63 +510,18 @@
             box-shadow: 0 12px 24px -8px rgba(79, 29, 122, 0.14);
         }
 
-        .brand-logo-wrap {
-            width: 72px;
-            height: 54px;
-            border-radius: 12px;
-            background: #FFFFFF;
-            padding: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease;
-        }
-
+        .brand-logo-wrap { width: 72px; height: 54px; border-radius: 12px; background: #FFFFFF; padding: 6px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
         .brand-card:hover .brand-logo-wrap { transform: scale(1.06); }
         .brand-logo-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-
-        .brand-logo-fallback {
-            display: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-            font-size: 15px;
-            font-weight: 800;
-            align-items: center;
-            justify-content: center;
-        }
-
+        .brand-logo-fallback { display: none; width: 44px; height: 44px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-primary); font-size: 15px; font-weight: 800; align-items: center; justify-content: center; }
         .brand-tag { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
         /* BENEFITS SECTION */
         .benefits { background: #FFFFFF; padding: 72px 24px; border-top: 1px solid var(--border-color); }
         .benefit-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-
-        .benefit {
-            background: #F8FAFC;
-            padding: 28px 24px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            text-align: left;
-            transition: transform 0.2s ease;
-        }
-
+        .benefit { background: #F8FAFC; padding: 28px 24px; border-radius: 20px; border: 1px solid var(--border-color); text-align: left; transition: transform 0.2s ease; }
         .benefit:hover { transform: translateY(-3px); }
-
-        .benefit-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--brand-soft);
-            color: var(--brand-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-        }
-
+        .benefit-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
         .benefit h3 { color: var(--text-main); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
         .benefit p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 
@@ -530,7 +529,7 @@
         .footer { background: #1A0530; color: #FFFFFF; text-align: center; padding: 48px 24px; }
         .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
         .footer-tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
-        .footer-meta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+        .footer-meta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
         .footer-support-btn {
             display: inline-flex;
             align-items: center;
@@ -544,116 +543,34 @@
             font-size: 13px;
             transition: transform 0.15s ease, opacity 0.15s ease;
         }
-        .footer-support-btn:hover {
-            transform: translateY(-1px);
-            opacity: 0.95;
+        .footer-support-btn.secondary {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
+        .footer-support-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
         /* PROFILE MODAL */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.58);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 300;
-        }
-
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 300; }
         .modal-backdrop.open { display: flex; }
-
-        .modal-card {
-            width: 100%;
-            max-width: 540px;
-            background: #FFFFFF;
-            border-radius: 22px;
-            padding: 24px;
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .modal-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
+        .modal-card { width: 100%; max-width: 540px; background: #FFFFFF; border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3); max-height: 92vh; overflow-y: auto; }
+        .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
         .modal-head h3 { font-size: 20px; font-weight: 800; }
         .modal-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
-
-        .modal-close {
-            border: none;
-            background: #F1F5F9;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
+        .modal-close { border: none; background: #F1F5F9; width: 36px; height: 36px; border-radius: 10px; font-size: 18px; font-weight: 800; cursor: pointer; }
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .field { display: flex; flex-direction: column; gap: 5px; }
         .field.full { grid-column: 1 / -1; }
         .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
-
-        .field input,
-        .field textarea {
-            border: 1.5px solid var(--border-color);
-            border-radius: 11px;
-            padding: 10px 12px;
-            font-size: 14px;
-            outline: none;
-        }
-
+        .field input, .field textarea { border: 1.5px solid var(--border-color); border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none; }
         .field input[readonly] { background: #F8FAFC; color: var(--text-muted); }
         .field input:focus, .field textarea:focus { border-color: var(--brand-primary); }
         .field textarea { min-height: 76px; resize: vertical; }
-
         .modal-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-cancel { border: 1.5px solid var(--border-color); background: #FFFFFF; color: var(--text-main); padding: 10px 16px; min-height: 42px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .btn-save { border: none; background: var(--brand-primary); color: #FFFFFF; padding: 10px 20px; min-height: 42px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-        .btn-cancel {
-            border: 1.5px solid var(--border-color);
-            background: #FFFFFF;
-            color: var(--text-main);
-            padding: 10px 16px;
-            min-height: 42px;
-            border-radius: 11px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-save {
-            border: none;
-            background: var(--brand-primary);
-            color: #FFFFFF;
-            padding: 10px 20px;
-            min-height: 42px;
-            border-radius: 11px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background: #0F172A;
-            color: #FFFFFF;
-            padding: 12px 18px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
-            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
-            display: none;
-            z-index: 400;
-        }
+        .toast { position: fixed; bottom: 22px; right: 22px; background: #0F172A; color: #FFFFFF; padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25); display: none; z-index: 400; }
 
         /* MOBILE-FIRST OPTIMIZATION FOR PHONE USERS */
         @media (max-width: 768px) {
@@ -668,19 +585,9 @@
                 gap: 10px 12px;
             }
 
-            .nav-left,
-            .nav-right {
-                display: contents;
-            }
-
-            .logo-link {
-                grid-area: logo;
-                justify-self: start;
-            }
-
-            .logo {
-                height: 36px;
-            }
+            .nav-left, .nav-right { display: contents; }
+            .logo-link { grid-area: logo; justify-self: start; }
+            .logo { height: 36px; }
 
             .profile-pill {
                 grid-area: profile;
@@ -691,60 +598,45 @@
                 justify-content: center;
                 gap: 0;
             }
+            .profile-name { display: none; }
+            .profile-avatar { width: 32px; height: 32px; font-size: 12px; }
 
-            .profile-name {
-                display: none;
+            .location-picker { grid-area: location; justify-self: start; padding: 5px 10px; gap: 6px; min-height: 38px; max-width: 100%; }
+            .location-icon svg { width: 14px; height: 14px; }
+            .location-label { font-size: 9px; }
+            .location-select { font-size: 13px; }
+
+            .auth-actions { grid-area: logout; justify-self: end; gap: 6px; }
+            .inbox-btn, .logout-btn, .admin-btn { font-size: 12px; padding: 7px 10px; min-height: 38px; border-radius: 10px; }
+
+            .hero { padding: 38px 14px 46px; }
+            .hero h1 { font-size: 27px; line-height: 1.2; }
+            .hero p { font-size: 13.5px; margin-bottom: 22px; }
+
+            /* Side-by-side Buy & Sell on mobile */
+            .actions {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
             }
 
-            .profile-avatar {
-                width: 32px;
-                height: 32px;
-                font-size: 12px;
+            .action-card {
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: space-between;
+                padding: 14px;
+                min-height: 112px;
+                border-radius: 16px;
+                gap: 10px;
             }
 
-            .location-picker {
-                grid-area: location;
-                justify-self: start;
-                padding: 5px 10px;
-                gap: 6px;
-                min-height: 38px;
-                max-width: 100%;
-            }
+            .action-left { gap: 10px; width: 100%; }
+            .action-icon { width: 40px; height: 40px; border-radius: 12px; }
+            .rupee-glyph { font-size: 20px; }
+            .action-title { font-size: 15.5px; margin-bottom: 2px; }
+            .action-desc { font-size: 11px; line-height: 1.35; }
+            .action-arrow { width: 28px; height: 28px; align-self: flex-end; }
+            .action-arrow svg { width: 14px; height: 14px; }
 
-            .location-icon svg {
-                width: 14px;
-                height: 14px;
-            }
-
-            .location-label {
-                font-size: 9px;
-            }
-
-            .location-select {
-                font-size: 13px;
-            }
-
-            .auth-actions {
-                grid-area: logout;
-                justify-self: end;
-                gap: 6px;
-            }
-
-            .inbox-btn,
-            .logout-btn,
-            .admin-btn {
-                font-size: 12px;
-                padding: 7px 10px;
-                min-height: 38px;
-                border-radius: 10px;
-            }
-
-            .hero { padding: 44px 16px 52px; }
-            .hero h1 { font-size: 28px; line-height: 1.2; }
-            .hero p { font-size: 14px; margin-bottom: 26px; }
-            .actions { grid-template-columns: 1fr; gap: 14px; }
-            .action-card { padding: 20px 18px; min-height: 82px; border-radius: 18px; }
-            .action-title { font-size: 19px; }
             .brands { padding: 44px 16px; }
             .section-header h2 { font-size: 24px; }
             .brand-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -779,7 +671,7 @@
                 </div>
             </a>
 
-            <!-- LOCATION BAR (Populated dynamically via AVAILABLE_CITIES) -->
+            <!-- LOCATION BAR -->
             <div class="location-picker">
                 <span class="location-icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -816,7 +708,7 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
         <div class="hero-pill">Your Trusted Car Partner</div>
 
         <h1>Find Your Perfect Car in <span id="heroCityText">All Cities</span></h1>
@@ -824,7 +716,7 @@
 
         <!-- 2 PRIMARY OPTIONS: BUY & SELL -->
         <div class="actions">
-            <a href="/cars" id="buyActionLink" class="action-card buy">
+            <a href="/cars" id="buyActionLink" class="action-card buy" data-theme="buy">
                 <div class="action-left">
                     <div class="action-icon">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
@@ -839,7 +731,7 @@
                 </div>
             </a>
 
-            <a href="/sell" class="action-card sell">
+            <a href="/sell" class="action-card sell" data-theme="sell">
                 <div class="action-left">
                     <div class="action-icon">
                         <span class="rupee-glyph" aria-hidden="true">&#8377;</span>
@@ -987,17 +879,21 @@
         <div class="footer-meta">
             <span>Telangana &amp; Maharashtra, India</span>
             <span>&bull;</span>
-            <span>Need help ;</span>
             <a
                 href="https://wa.me/917013953342?text=Hello%20DK%20CAR%20HUB%20Support%2C%20I%20need%20help."
+                target="_blank"
+                rel="noopener"
                 class="footer-support-btn"
             >
-                Call DK support
+                WhatsApp Primary: 7013953342
+            </a>
+            <a href="tel:7989957721" class="footer-support-btn secondary">
+                Call Secondary: 7989957721
             </a>
         </div>
     </footer>
 
-    <!-- USER PROFILE MODAL (Personal details optional) -->
+    <!-- USER PROFILE MODAL -->
     <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
         <div class="modal-card">
             <div class="modal-head">
@@ -1049,6 +945,45 @@
     </div>
 
     <div class="toast" id="toastBox"></div>
+
+    <!-- PRESS & SLIDE THEME INTERACTION -->
+    <script>
+        (function initActionSlideThemes() {
+            const hero = document.getElementById('heroSection');
+            const cards = document.querySelectorAll('.action-card');
+
+            cards.forEach(card => {
+                let startX = null;
+                const theme = card.getAttribute('data-theme') || '';
+
+                const engage = (clientX) => {
+                    startX = clientX;
+                    card.classList.add('is-sliding');
+                    card.style.setProperty('--slide-x', '0px');
+                    if (hero && theme) hero.setAttribute('data-theme', theme);
+                };
+
+                const move = (clientX) => {
+                    if (startX === null) return;
+                    const delta = Math.max(-14, Math.min(14, (clientX - startX) * 0.25));
+                    card.style.setProperty('--slide-x', `${delta.toFixed(1)}px`);
+                };
+
+                const release = () => {
+                    startX = null;
+                    card.classList.remove('is-sliding');
+                    card.style.setProperty('--slide-x', '0px');
+                    if (hero) hero.removeAttribute('data-theme');
+                };
+
+                card.addEventListener('pointerdown', (e) => engage(e.clientX));
+                card.addEventListener('pointermove', (e) => move(e.clientX));
+                card.addEventListener('pointerup', release);
+                card.addEventListener('pointercancel', release);
+                card.addEventListener('pointerleave', release);
+            });
+        })();
+    </script>
 
     <!-- SCALABLE LOCATION SYNC SCRIPT -->
     <script>
