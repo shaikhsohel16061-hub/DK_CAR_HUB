@@ -10,7 +10,7 @@
     <link rel="manifest" href="/static/manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <meta name="theme-color" content="#4F1D7A">
+    <meta name="theme-color" content="#1D4ED8">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,8 @@
             --brand-soft: #F3E8FF;
             --admin-blue: #2563EB;
             --admin-blue-dark: #1D4ED8;
+            --blue-panel-top: #1D4ED8;
+            --blue-panel-bottom: #0F172A;
             --whatsapp-green: #16A34A;
             --text-main: #0F172A;
             --text-muted: #64748B;
@@ -42,8 +44,8 @@
         body {
             min-height: 100dvh;
             background:
-                radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.28), transparent 45%),
-                linear-gradient(145deg, #1E0A3C 0%, #2E054E 48%, #0F172A 100%);
+                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.35), transparent 45%),
+                linear-gradient(145deg, #0F172A 0%, #1E3A8A 52%, #2E054E 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -55,7 +57,7 @@
             width: 100%;
             max-width: 1080px;
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: 0.95fr 1.05fr;
             background: #FFFFFF;
             border-radius: 28px;
             overflow: hidden;
@@ -63,94 +65,9 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        /* Left Showcase Panel */
-        .showcase-panel {
-            background:
-                linear-gradient(165deg, rgba(46, 5, 78, 0.94) 0%, rgba(27, 20, 100, 0.95) 100%),
-                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
-            color: #FFFFFF;
-            padding: 48px 44px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 8px 14px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            width: fit-content;
-            margin-bottom: 22px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #34D399;
-            box-shadow: 0 0 10px #34D399;
-        }
-
-        .showcase-panel h1 {
-            font-size: 40px;
-            font-weight: 800;
-            line-height: 1.12;
-            letter-spacing: -0.025em;
-            margin-bottom: 12px;
-        }
-
-        .showcase-subtitle {
-            font-size: 15px;
-            line-height: 1.6;
-            color: rgba(255, 255, 255, 0.82);
-            margin-bottom: 28px;
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .trust-chip {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            padding: 13px 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .trust-chip svg {
-            color: #34D399;
-            flex-shrink: 0;
-        }
-
-        .showcase-footer {
-            margin-top: 32px;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            display: flex;
-            justify-content: space-between;
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.72);
-        }
-
-        /* Right Auth Panel */
+        /* White Auth Panel (First on Mobile & Desktop) */
         .auth-panel {
+            order: 1;
             padding: 40px 44px;
             display: flex;
             flex-direction: column;
@@ -381,9 +298,9 @@
             min-height: 48px;
             padding: 12px 16px;
             border-radius: 14px;
-            border: 1.5px solid #DDD6FE;
-            background: #FAF5FF;
-            color: var(--brand-primary);
+            border: 1.5px solid #BFDBFE;
+            background: #EFF6FF;
+            color: var(--admin-blue-dark);
             font-size: 13.5px;
             font-weight: 800;
             display: flex;
@@ -395,8 +312,8 @@
 
         .support-hub-btn:hover,
         .support-hub-btn[aria-expanded="true"] {
-            background: var(--brand-soft);
-            border-color: var(--brand-accent);
+            background: #DBEAFE;
+            border-color: var(--admin-blue);
         }
 
         .support-hub-left {
@@ -482,7 +399,7 @@
         }
 
         .btn-dial {
-            background: var(--brand-primary);
+            background: var(--admin-blue-dark);
             color: #FFFFFF;
         }
 
@@ -496,11 +413,99 @@
             color: #3730A3;
         }
 
+        /* Complete Blue Showcase Panel (Below White on Mobile) */
+        .showcase-panel {
+            order: 2;
+            background:
+                linear-gradient(165deg, rgba(29, 78, 216, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%),
+                url("/static/uploads/bmw-dark.jpg") center/cover no-repeat;
+            color: #FFFFFF;
+            padding: 48px 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            width: fit-content;
+            margin-bottom: 22px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34D399;
+            box-shadow: 0 0 10px #34D399;
+        }
+
+        .showcase-panel h1 {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+        }
+
+        .showcase-subtitle {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.86);
+            margin-bottom: 28px;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .trust-chip {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .trust-chip svg {
+            color: #34D399;
+            flex-shrink: 0;
+        }
+
+        .showcase-footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
         @media (max-width: 920px) {
             body {
                 padding: 0;
                 align-items: stretch;
-                background: #FFFFFF;
+                background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 56%, var(--blue-panel-top) 56%, var(--blue-panel-bottom) 100%);
             }
 
             .app-shell {
@@ -511,20 +516,29 @@
                 min-height: 100dvh;
                 width: 100%;
                 max-width: none;
-                background: #FFFFFF;
+                background: transparent;
             }
 
-            .showcase-panel {
-                display: none;
-            }
-
+            /* First: Full-width white login screen */
             .auth-panel {
                 min-height: 100dvh;
                 width: 100%;
-                padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+                padding: calc(20px + env(safe-area-inset-top)) 20px 28px;
                 justify-content: space-between;
-                border-radius: 0;
+                border-radius: 0 0 28px 28px;
                 background: #FFFFFF;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+                z-index: 2;
+            }
+
+            /* Below: Full blue brand section */
+            .showcase-panel {
+                min-height: 100dvh;
+                width: 100%;
+                padding: 36px 20px calc(32px + env(safe-area-inset-bottom));
+                border-radius: 28px 28px 0 0;
+                margin-top: -16px;
+                background: linear-gradient(165deg, var(--blue-panel-top) 0%, #1E3A8A 55%, var(--blue-panel-bottom) 100%);
             }
 
             .auth-topbar {
@@ -544,6 +558,20 @@
             .form-title {
                 font-size: 25px;
             }
+
+            .showcase-panel h1 {
+                font-size: 32px;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .showcase-footer {
+                flex-direction: column;
+                gap: 6px;
+            }
         }
     </style>
 </head>
@@ -551,7 +579,7 @@
 <body>
 
     <main class="app-shell">
-        <!-- AUTH PANEL (FULL-SCREEN WHITE ON MOBILE) -->
+        <!-- 1. WHITE AUTH PANEL -->
         <section class="auth-panel" aria-label="Login Panel">
             <div>
                 <div class="auth-topbar">
@@ -704,7 +732,7 @@
             </div>
         </section>
 
-        <!-- DESKTOP SHOWCASE PANEL -->
+        <!-- 2. COMPLETE BLUE SHOWCASE PANEL (BELOW WHITE ON MOBILE) -->
         <aside class="showcase-panel" aria-label="DK Car Hub Highlights">
             <div>
                 <div class="status-pill">
