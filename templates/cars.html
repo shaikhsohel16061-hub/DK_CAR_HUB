@@ -171,7 +171,6 @@
             transform: scale(0.92);
         }
 
-        /* Spinny-style mobile bottom navigation */
         .mobile-bottom-nav {
             display: none;
         }
@@ -1142,7 +1141,13 @@
             border-radius: 16px;
             padding: 14px 16px;
             margin-bottom: 12px;
+            gap: 10px;
             transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .call-number-card.primary {
+            border-color: #C4B5FD;
+            background: #FAF5FF;
         }
 
         .call-number-card:hover {
@@ -1398,7 +1403,7 @@
                 padding: 16px;
             }
             .cars-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 14px;
                 margin-bottom: 36px;
             }
@@ -1492,19 +1497,17 @@
             </div>
         </a>
 
-        <!-- Desktop navigation -->
         <div class="nav-actions">
             <a href="/home" class="nav-btn home">Home</a>
             <a href="/buy" class="nav-btn home">Buy Overview</a>
             <a href="/sell" class="nav-btn sell">Sell Car</a>
         </div>
 
-        <!-- Mobile top utility actions: Contact Us & Profile -->
         <div class="mobile-top-actions">
             <button
                 type="button"
                 class="mobile-icon-btn"
-                aria-label="Contact Us"
+                aria-label="Contact Support"
                 onclick="openDeskContactModal()"
             >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
@@ -1519,7 +1522,6 @@
         </div>
     </nav>
 
-    <!-- Spinny-style mobile bottom bar (auto-hides while scrolling, reappears on stop/up) -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
         <a href="/home" class="bottom-nav-item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -1532,10 +1534,6 @@
         <a href="/sell" class="bottom-nav-item sell">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             <span>Sell Car</span>
-        </a>
-        <a href="/inbox" class="bottom-nav-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-            <span>Inbox</span>
         </a>
     </nav>
 
@@ -1778,7 +1776,7 @@
                         onclick="openCallNumbersModal(this.closest('.car-card'))"
                     >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        Call
+                        Contact Support
                     </button>
 
                     <a
@@ -1831,7 +1829,6 @@
         </div>
     </div>
 
-    <!-- PHOTO-ONLY ZOOM LIGHTBOX -->
     <div class="photo-zoom-backdrop" id="photoZoomModal" onclick="if(event.target === this) closePhotoZoom()">
         <button type="button" class="zoom-close-btn" onclick="closePhotoZoom()" aria-label="Close Zoom">&times;</button>
         <div class="zoom-stage">
@@ -1843,7 +1840,6 @@
         <div class="zoom-thumbs" id="zoomThumbs"></div>
     </div>
 
-    <!-- VEHICLE DETAILS MODAL -->
     <div class="modal-backdrop" id="carModal" onclick="if(event.target === this) closeCarModal()">
         <div class="modal-card">
             <button type="button" class="modal-close" onclick="closeCarModal()" aria-label="Close">&times;</button>
@@ -1922,7 +1918,6 @@
         </div>
     </div>
 
-    <!-- DUAL CONTACT NUMBERS POPUP MODAL -->
     <div class="call-modal-backdrop" id="callNumbersModal" onclick="if(event.target === this) closeCallNumbersModal()">
         <div class="call-modal-box">
             <button type="button" class="modal-close" onclick="closeCallNumbersModal()" aria-label="Close">&times;</button>
@@ -1931,27 +1926,27 @@
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </div>
 
-            <h3>Call DK Car Hub</h3>
+            <h3>Contact Support</h3>
             <p class="call-modal-subtitle" id="callModalCarLabel">Connect directly with our Buy &amp; Inspection Desk</p>
 
-            <div class="call-number-card">
+            <div class="call-number-card primary">
                 <div class="call-number-info">
-                    <div class="call-number-label">Primary Desk</div>
-                    <div class="call-number-value">7989957721</div>
-                </div>
-                <div class="call-number-actions">
-                    <a href="tel:7989957721" class="mini-dial-btn">Call</a>
-                </div>
-            </div>
-
-            <div class="call-number-card">
-                <div class="call-number-info">
-                    <div class="call-number-label">Secondary Desk &amp; WhatsApp</div>
+                    <div class="call-number-label">Primary Desk &amp; WhatsApp</div>
                     <div class="call-number-value">7013953342</div>
                 </div>
                 <div class="call-number-actions">
                     <a href="tel:7013953342" class="mini-dial-btn">Call</a>
                     <a id="callModalWaMain" href="https://wa.me/917013953342" target="_blank" rel="noopener" class="mini-wa-btn">WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="call-number-card">
+                <div class="call-number-info">
+                    <div class="call-number-label">Secondary Support</div>
+                    <div class="call-number-value">7989957721</div>
+                </div>
+                <div class="call-number-actions">
+                    <a href="tel:7989957721" class="mini-dial-btn">Call</a>
                 </div>
             </div>
         </div>
@@ -2008,7 +2003,6 @@
 
         const WHATSAPP_NUMBER = "917013953342";
 
-        // Spinny-style mobile bottom bar: hide while scrolling, show when scrolling up or stopped
         (function initMobileBottomNav() {
             const bottomNav = document.getElementById('mobileBottomNav');
             if (!bottomNav) return;
@@ -2046,6 +2040,7 @@
             document.getElementById('callModalWaMain').href =
                 `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi DK Car Hub, I would like to enquire about available cars.')}`;
             document.getElementById('callNumbersModal').classList.add('open');
+            syncBodyOverflow();
         }
 
         function syncBodyOverflow() {
@@ -2467,7 +2462,7 @@
                 modalActions.innerHTML = `
                     <button type="button" id="modalCallBtn" class="btn-call">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        Call Now
+                        Contact Support
                     </button>
                     <a id="modalWaBtn" href="${buildDetailedWhatsAppUrl(carData)}" target="_blank" rel="noopener" class="btn-whatsapp">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
