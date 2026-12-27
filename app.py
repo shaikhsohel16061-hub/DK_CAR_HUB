@@ -1,3 +1,4 @@
+from urllib.parse import urlparse
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify, send_from_directory
 from werkzeug.utils import secure_filename
 import sqlite3
@@ -24,6 +25,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "DK_AUTO_HUB_PROD_SECRET_2026")
 app.config["SESSION_PERMANENT"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("SESSION_COOKIE_SECURE", "1").strip() == "1"
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 USE_POSTGRES = bool(DATABASE_URL and psycopg2 is not None)
@@ -38,6 +40,8 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 36 * 1024 * 1024
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+MAX_PHOTOS_PER_VEHICLE = 6
 
 
 # ==================================
@@ -249,6 +253,18 @@ def is_strict_admin():
     token = session.get("admin_sig", "")
     expected = compute_admin_signature()
     return bool(token) and hmac.compare_digest(str(token), expected)
+
+
+def safe_next_url(candidate, fallback="/cars"):
+    if not candidate:
+        return fallback
+    value = str(candidate).strip()
+    parsed = urlparse(value)
+    if parsed.scheme or parsed.netloc:
+        return fallback
+    if not value.startswith("/") or value.startswith("//"):
+        return fallback
+    return value
 
 
 _TABLES_READY = False
@@ -659,18 +675,19 @@ def get_extra_photos_map(conn, vehicles):
     for car in vehicles:
         inv_id_int = car[0]
         inv_id = str(inv_id_int)
+        primary_photo = car[14] if len(car) > 14 else ""
         linked_req_id = car[16] if len(car) > 16 and car[16] else None
 
         combined_extra = []
         if linked_req_id:
             for p in photos_by_req.get(linked_req_id, []):
-                if p not in combined_extra:
+                if p and p != primary_photo and p not in combined_extra:
                     combined_extra.append(p)
         for p in photos_by_inv.get(inv_id_int, []):
-            if p not in combined_extra:
+            if p and p != primary_photo and p not in combined_extra:
                 combined_extra.append(p)
 
-        extra_photos_map[inv_id] = combined_extra[:5]
+        extra_photos_map[inv_id] = combined_extra[: MAX_PHOTOS_PER_VEHICLE - 1]
 
     return extra_photos_map
 
@@ -685,7 +702,7 @@ def get_all_photos_map(conn, vehicles):
         if primary:
             combined.append(primary)
         for p in extra_map.get(inv_id, []):
-            if p not in combined and len(combined) < 6:
+            if p not in combined and len(combined) < MAX_PHOTOS_PER_VEHICLE:
                 combined.append(p)
         all_map[inv_id] = combined
     return all_map
@@ -709,6 +726,7 @@ def manifest():
 def service_worker():
     response = send_from_directory("static", "sw.js", mimetype="application/javascript")
     response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     return response
 
 
@@ -1345,7 +1363,7 @@ def admin_edit_inventory(vehicle_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    next_page = request.form.get("next_page", "/cars")
+    next_page = safe_next_url(request.form.get("next_page"), fallback="/cars")
     description = clean_description(request.form.get("description", ""))
 
     conn = get_db()
@@ -1392,7 +1410,7 @@ def admin_upload_inventory_photos(vehicle_id):
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    next_page = request.form.get("next_page", "/cars")
+    next_page = safe_next_url(request.form.get("next_page"), fallback="/cars")
     files = [f for f in request.files.getlist("extra_photos") if f and f.filename]
     conn = get_db()
     try:
@@ -1403,13 +1421,15 @@ def admin_upload_inventory_photos(vehicle_id):
                 "SELECT DISTINCT file_name FROM vehicle_photos WHERE inventory_id=? OR (request_id IS NOT NULL AND request_id=?)",
                 (vehicle_id, req_id)
             ).fetchall()
-            current_count = (1 if primary_photo else 0) + len(existing_rows)
-            remaining_slots = max(0, 6 - current_count)
+            existing_names = {r[0].strip() for r in existing_rows if r and r[0]}
+            if primary_photo and primary_photo.strip():
+                existing_names.add(primary_photo.strip())
+            remaining_slots = max(0, MAX_PHOTOS_PER_VEHICLE - len(existing_names))
             base_ts = int(time.time())
 
             for idx, photo in enumerate(files[:remaining_slots]):
                 saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/inventory")
-                if not saved_ref:
+                if not saved_ref or saved_ref in existing_names:
                     continue
 
                 if not primary_photo and idx == 0:
@@ -1420,6 +1440,7 @@ def admin_upload_inventory_photos(vehicle_id):
                         "INSERT INTO vehicle_photos (request_id, file_name, inventory_id) VALUES (?, ?, ?)",
                         (req_id, saved_ref, vehicle_id)
                     )
+                existing_names.add(saved_ref)
 
         conn.commit()
     finally:
@@ -1427,13 +1448,13 @@ def admin_upload_inventory_photos(vehicle_id):
     return redirect(next_page)
 
 
-@app.route("/admin/inventory/toggle-sold/<int:vehicle_id>")
+@app.route("/admin/inventory/toggle-sold/<int:vehicle_id>", methods=["POST"])
 def admin_toggle_sold(vehicle_id):
     if not is_strict_admin():
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    next_page = request.args.get("next", "/cars")
+    next_page = safe_next_url(request.form.get("next_page") or request.args.get("next"), fallback="/cars")
     conn = get_db()
     try:
         row = conn.execute("SELECT status FROM inventory WHERE id=?", (vehicle_id,)).fetchone()
@@ -1446,15 +1467,16 @@ def admin_toggle_sold(vehicle_id):
     return redirect(next_page)
 
 
-@app.route("/admin/inventory/delete/<int:vehicle_id>")
+@app.route("/admin/inventory/delete/<int:vehicle_id>", methods=["POST"])
 def admin_delete_inventory(vehicle_id):
     if not is_strict_admin():
         session.clear()
         return redirect(url_for("login", admin=1))
 
-    next_page = request.args.get("next", "/cars")
+    next_page = safe_next_url(request.form.get("next_page") or request.args.get("next"), fallback="/cars")
     conn = get_db()
     try:
+        conn.execute("DELETE FROM vehicle_photos WHERE inventory_id=?", (vehicle_id,))
         conn.execute("DELETE FROM inventory WHERE id=?", (vehicle_id,))
         conn.commit()
     finally:
@@ -1510,13 +1532,13 @@ def sell():
 
         saved_names = []
         base_ts = int(time.time())
-        for idx, photo in enumerate(uploaded_files[:6]):
+        for idx, photo in enumerate(uploaded_files[:MAX_PHOTOS_PER_VEHICLE]):
             saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/sell-requests")
-            if saved_ref:
+            if saved_ref and saved_ref not in saved_names:
                 saved_names.append(saved_ref)
 
         photo_name = saved_names[0] if saved_names else ""
-        extra_names = saved_names[1:6]
+        extra_names = saved_names[1:MAX_PHOTOS_PER_VEHICLE]
 
         seller_name = (
             pick_form_value(request.form, "seller_name", "name", "owner_name")
@@ -1742,7 +1764,7 @@ def admin_buyers():
     return render_admin_tab("buyers")
 
 
-@app.route("/admin/approve/<int:req_id>")
+@app.route("/admin/approve/<int:req_id>", methods=["POST"])
 def admin_approve(req_id):
     if not is_strict_admin():
         session.clear()
@@ -1772,7 +1794,7 @@ def admin_approve(req_id):
     return redirect(url_for("admin") + f"#req-{req_id}")
 
 
-@app.route("/admin/reject/<int:req_id>")
+@app.route("/admin/reject/<int:req_id>", methods=["POST"])
 def admin_reject(req_id):
     if not is_strict_admin():
         session.clear()
@@ -1894,24 +1916,28 @@ def admin_upload_photos(req_id):
     conn = get_db()
     try:
         req = conn.execute("SELECT photo_name FROM sell_requests WHERE id=?", (req_id,)).fetchone()
-        existing_extra = conn.execute("SELECT COUNT(*) FROM vehicle_photos WHERE request_id=?", (req_id,)).fetchone()[0]
-        current_count = (1 if (req and req[0]) else 0) + existing_extra
-        remaining_slots = max(0, 6 - current_count)
+        primary_photo = req[0] if req else ""
+        existing_rows = conn.execute("SELECT DISTINCT file_name FROM vehicle_photos WHERE request_id=?", (req_id,)).fetchall()
+        existing_names = {r[0].strip() for r in existing_rows if r and r[0]}
+        if primary_photo and primary_photo.strip():
+            existing_names.add(primary_photo.strip())
+        remaining_slots = max(0, MAX_PHOTOS_PER_VEHICLE - len(existing_names))
         base_ts = int(time.time())
 
         for idx, photo in enumerate(files[:remaining_slots]):
             saved_ref = save_car_photo(photo, prefix=f"{base_ts}_{idx}_", folder="dk-car-hub/sell-requests")
-            if not saved_ref:
+            if not saved_ref or saved_ref in existing_names:
                 continue
 
-            if not (req and req[0]) and idx == 0:
+            if not primary_photo and idx == 0:
                 conn.execute("UPDATE sell_requests SET photo_name=? WHERE id=?", (saved_ref, req_id))
-                req = (saved_ref,)
+                primary_photo = saved_ref
             else:
                 conn.execute(
                     "INSERT INTO vehicle_photos (request_id, file_name) VALUES (?, ?)",
                     (req_id, saved_ref)
                 )
+            existing_names.add(saved_ref)
 
         conn.commit()
     finally:
@@ -1919,7 +1945,7 @@ def admin_upload_photos(req_id):
     return redirect(url_for("admin") + f"#req-{req_id}")
 
 
-@app.route("/admin/publish/<int:req_id>")
+@app.route("/admin/publish/<int:req_id>", methods=["POST"])
 def admin_publish(req_id):
     if not is_strict_admin():
         session.clear()
