@@ -899,7 +899,10 @@
             const badge = document.getElementById('homeNotifBadge');
             if (!badge) return;
             try {
-                const res = await fetch('/api/notifications/unread-count', { cache: 'no-store' });
+                const res = await fetch('/api/notifications/unread-count', {
+                    cache: 'no-store',
+                    credentials: 'same-origin'
+                });
                 if (!res.ok) return;
                 const data = await res.json();
                 const count = Number(data.unread_count || 0);
@@ -919,7 +922,7 @@
         async function openProfileModal() {
             document.getElementById('profileModal').classList.add('open');
             try {
-                const res = await fetch('/api/profile');
+                const res = await fetch('/api/profile', { credentials: 'same-origin' });
                 if (res.ok) {
                     const data = await res.json();
                     if (data.profile) {
@@ -956,6 +959,7 @@
                 const res = await fetch('/api/profile', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
                     body: JSON.stringify(payload)
                 });
                 const data = await res.json();
