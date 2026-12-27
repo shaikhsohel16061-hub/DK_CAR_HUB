@@ -1,4 +1,4 @@
-const CACHE_VERSION = "dk-car-hub-v20261226-2";
+const CACHE_VERSION = "dk-car-hub-v20261227-1";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_ASSETS = [
@@ -8,6 +8,10 @@ const STATIC_ASSETS = [
 
 function isCatalogOrSellPage(url) {
   return url.pathname === "/cars" || url.pathname === "/sell";
+}
+
+function hasSessionCookie() {
+  return typeof document !== "undefined" && document.cookie.includes("session=");
 }
 
 self.addEventListener("install", (event) => {
@@ -55,30 +59,28 @@ self.addEventListener("fetch", (event) => {
   const isHtmlNav =
     request.mode === "navigate" || request.headers.get("accept")?.includes("text/html");
 
-  // Stale-while-revalidate for /cars and /sell so repeat clicks are instant
-  if (isHtmlNav && url.origin === self.location.origin && isCatalogOrSellPage(url)) {
+  // Network-first for HTML navigations so auth/admin state and fresh listings stay accurate
+  if (isHtmlNav && url.origin === self.location.origin) {
     event.respondWith(
-      caches.open(PAGES_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const networkPromise = fetch(request)
-          .then((response) => {
-            if (response && response.ok) {
-              cache.put(request, response.clone());
-            }
-            return response;
-          })
-          .catch(() => null);
-
-        return cached || (await networkPromise) || (await cache.match("/cars")) || Response.error();
-      })
-    );
-    return;
-  }
-
-  // Network-first for other HTML navigations
-  if (isHtmlNav) {
-    event.respondWith(
-      fetch(request).catch(() => caches.match(request))
+      (async () => {
+        try {
+          const networkResponse = await fetch(request);
+          if (networkResponse && networkResponse.ok && isCatalogOrSellPage(url) && !hasSessionCookie()) {
+            const cache = await caches.open(PAGES_CACHE);
+            cache.put(request, networkResponse.clone()).catch(() => {});
+          }
+          return networkResponse;
+        } catch (_) {
+          if (isCatalogOrSellPage(url) && !hasSessionCookie()) {
+            const cached = await caches.match(request);
+            if (cached) return cached;
+          }
+          return new Response("Offline — please reconnect to view latest listings.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+        }
+      })()
     );
     return;
   }
