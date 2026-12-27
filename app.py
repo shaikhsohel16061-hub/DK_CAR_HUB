@@ -387,6 +387,7 @@ def create_tables():
             message TEXT NOT NULL,
             target_url TEXT DEFAULT '/notifications',
             is_read INTEGER NOT NULL DEFAULT 0,
+            is_cleared INTEGER NOT NULL DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         """)
@@ -409,6 +410,7 @@ def create_tables():
                 "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS car_id INTEGER",
                 "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS target_url TEXT DEFAULT '/notifications'",
                 "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS is_read INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS is_cleared INTEGER NOT NULL DEFAULT 0",
                 "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
             ]
         else:
@@ -427,6 +429,7 @@ def create_tables():
                 "ALTER TABLE notifications ADD COLUMN car_id INTEGER",
                 "ALTER TABLE notifications ADD COLUMN target_url TEXT DEFAULT '/notifications'",
                 "ALTER TABLE notifications ADD COLUMN is_read INTEGER DEFAULT 0",
+                "ALTER TABLE notifications ADD COLUMN is_cleared INTEGER DEFAULT 0",
                 "ALTER TABLE notifications ADD COLUMN created_at TIMESTAMP",
             ]
 
@@ -444,6 +447,15 @@ try:
     ensure_tables()
 except Exception as exc:
     app.logger.warning(f"Initial table setup deferred: {exc}")
+
+
+# ==================================
+# HEALTH CHECK
+# ==================================
+
+@app.route("/health")
+def health():
+    return jsonify({"status": "ok", "db": "postgres" if USE_POSTGRES else "sqlite"})
 
 
 # ==================================
@@ -472,9 +484,9 @@ def push_notification(conn, mobile, title, message, category="sell_request",
     conn.execute(
         """
         INSERT INTO notifications (
-            recipient_mobile, category, sell_request_id, car_id, title, message, target_url, is_read
+            recipient_mobile, category, sell_request_id, car_id, title, message, target_url, is_read, is_cleared
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, 0)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0)
         """,
         (clean, category, sell_request_id, car_id, title, message, target_url),
     )
@@ -704,22 +716,23 @@ def service_worker():
 # NOTIFICATION INBOX & API
 # ==================================
 
-def _fetch_notifications_rows(mobile, limit=60):
+def _fetch_notifications_rows(mobile, limit=60, include_cleared=False):
     try:
         ensure_tables()
     except Exception as exc:
         app.logger.warning(f"ensure_tables in notifications failed: {exc}")
 
     clean_mobile = normalize_mobile(mobile) if mobile else ""
+    cleared_clause = "" if include_cleared else " AND COALESCE(is_cleared, 0) = 0"
     conn = get_db()
     try:
         try:
             if clean_mobile:
                 rows = conn.execute(
-                    """
+                    f"""
                     SELECT id, category, title, message, target_url, is_read, created_at
                     FROM notifications
-                    WHERE recipient_mobile = ?
+                    WHERE recipient_mobile = ?{cleared_clause}
                     ORDER BY id DESC
                     LIMIT ?
                     """,
@@ -727,9 +740,10 @@ def _fetch_notifications_rows(mobile, limit=60):
                 ).fetchall()
             else:
                 rows = conn.execute(
-                    """
+                    f"""
                     SELECT id, category, title, message, target_url, is_read, created_at
                     FROM notifications
+                    WHERE 1=1{cleared_clause}
                     ORDER BY id DESC
                     LIMIT ?
                     """,
@@ -831,7 +845,12 @@ def api_notifications_unread_count():
         conn = get_db()
         try:
             row = conn.execute(
-                "SELECT COUNT(*) FROM notifications WHERE recipient_mobile = ? AND COALESCE(is_read, 0) = 0",
+                """
+                SELECT COUNT(*) FROM notifications
+                WHERE recipient_mobile = ?
+                  AND COALESCE(is_read, 0) = 0
+                  AND COALESCE(is_cleared, 0) = 0
+                """,
                 (mobile,),
             ).fetchone()
         finally:
@@ -861,7 +880,7 @@ def api_notifications_read():
                 )
             else:
                 conn.execute(
-                    "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ?",
+                    "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ? AND COALESCE(is_cleared, 0) = 0",
                     (mobile,),
                 )
             conn.commit()
@@ -882,7 +901,7 @@ def api_notifications_read_all():
         conn = get_db()
         try:
             conn.execute(
-                "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ?",
+                "UPDATE notifications SET is_read = 1 WHERE recipient_mobile = ? AND COALESCE(is_cleared, 0) = 0",
                 (mobile,),
             )
             conn.commit()
@@ -890,6 +909,134 @@ def api_notifications_read_all():
             conn.close()
     except Exception as exc:
         app.logger.warning(f"Mark all read failed: {exc}")
+    return jsonify({"status": "ok"})
+
+
+@app.route("/api/notifications/delete", methods=["POST"])
+def api_notifications_delete():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    notif_id = data.get("id")
+    if not notif_id:
+        return jsonify({"status": "error", "error": "Missing id"}), 400
+
+    hard_delete = bool(data.get("permanent", False))
+
+    try:
+        ensure_tables()
+        conn = get_db()
+        try:
+            if hard_delete:
+                conn.execute(
+                    "DELETE FROM notifications WHERE id = ? AND recipient_mobile = ?",
+                    (notif_id, mobile),
+                )
+            else:
+                conn.execute(
+                    "UPDATE notifications SET is_cleared = 1, is_read = 1 WHERE id = ? AND recipient_mobile = ?",
+                    (notif_id, mobile),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Delete notification failed: {exc}")
+        return jsonify({"status": "error"}), 500
+
+    return jsonify({"status": "ok"})
+
+
+@app.route("/api/notifications/delete-batch", methods=["POST"])
+def api_notifications_delete_batch():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    ids = data.get("ids") or []
+    if not isinstance(ids, list) or not ids:
+        return jsonify({"status": "error", "error": "Missing ids"}), 400
+
+    clean_ids = [i for i in ids if str(i).isdigit()]
+    if not clean_ids:
+        return jsonify({"status": "error", "error": "Invalid ids"}), 400
+
+    placeholders = ",".join("?" for _ in clean_ids)
+    try:
+        ensure_tables()
+        conn = get_db()
+        try:
+            conn.execute(
+                f"UPDATE notifications SET is_cleared = 1, is_read = 1 WHERE recipient_mobile = ? AND id IN ({placeholders})",
+                [mobile, *clean_ids],
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Batch delete notifications failed: {exc}")
+        return jsonify({"status": "error"}), 500
+
+    return jsonify({"status": "ok", "count": len(clean_ids)})
+
+
+@app.route("/api/notifications/clear", methods=["POST"])
+def api_notifications_clear():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    hard_delete = bool(data.get("permanent", False))
+
+    try:
+        ensure_tables()
+        conn = get_db()
+        try:
+            if hard_delete:
+                conn.execute(
+                    "DELETE FROM notifications WHERE recipient_mobile = ?",
+                    (mobile,),
+                )
+            else:
+                conn.execute(
+                    "UPDATE notifications SET is_cleared = 1, is_read = 1 WHERE recipient_mobile = ?",
+                    (mobile,),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Clear notifications failed: {exc}")
+        return jsonify({"status": "error"}), 500
+
+    return jsonify({"status": "ok", "undo_available": not hard_delete})
+
+
+@app.route("/api/notifications/undo-clear", methods=["POST"])
+def api_notifications_undo_clear():
+    mobile = normalize_mobile(session.get("mobile"))
+    if not mobile:
+        return jsonify({"status": "unauthorized"}), 401
+
+    try:
+        ensure_tables()
+        conn = get_db()
+        try:
+            conn.execute(
+                "UPDATE notifications SET is_cleared = 0 WHERE recipient_mobile = ?",
+                (mobile,),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+    except Exception as exc:
+        app.logger.warning(f"Undo clear notifications failed: {exc}")
+        return jsonify({"status": "error"}), 500
+
     return jsonify({"status": "ok"})
 
 
