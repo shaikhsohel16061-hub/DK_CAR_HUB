@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#4F1D7A">
-    <link rel="manifest" href="/static/manifest.json">
+    <link rel="manifest" href="/manifest.json">
     <title>Available Cars Catalog | DK CAR HUB</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,6 +195,7 @@
             justify-content: center;
             text-decoration: none;
             cursor: pointer;
+            padding: 0;
             transition: transform 0.12s ease, background 0.2s ease;
         }
 
@@ -205,6 +206,20 @@
 
         .mobile-icon-btn:active {
             transform: scale(0.92);
+        }
+
+        .profile-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
         }
 
         .mobile-bottom-nav {
@@ -1128,6 +1143,126 @@
             font-weight: 800;
         }
 
+        .profile-modal-card {
+            width: 100%;
+            max-width: 540px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+            max-height: 92vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .profile-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .profile-modal-head h3 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .profile-modal-head p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .profile-close-btn {
+            border: none;
+            background: #F1F5F9;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .field input,
+        .field textarea {
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .field input[readonly] {
+            background: #F8FAFC;
+            color: var(--text-muted);
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--brand-primary);
+        }
+
+        .field textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            border: 1.5px solid var(--border-color);
+            background: #FFFFFF;
+            color: var(--text-main);
+            padding: 10px 16px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            border: none;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            min-height: 42px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .call-modal-backdrop {
             display: none;
             position: fixed;
@@ -1300,6 +1435,21 @@
             margin-bottom: 4px;
         }
 
+        .toast {
+            position: fixed;
+            bottom: 84px;
+            right: 22px;
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+            display: none;
+            z-index: 1400;
+        }
+
         @media (max-width: 960px) {
             .filter-bar {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1456,10 +1606,10 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 7px;
             }
-            .admin-form-grid {
+            .admin-form-grid, .form-grid {
                 grid-template-columns: 1fr;
             }
-            .admin-modal-card {
+            .admin-modal-card, .profile-modal-card {
                 padding: 16px;
             }
             .cars-grid {
@@ -1531,10 +1681,9 @@
         {%- endif -%}
     {%- endmacro %}
 
-    {% set home_url = '/home' %}
-    {% set profile_url = '/admin' if is_admin is sameas true else home_url %}
+    {% set is_admin_user = is_admin in [true, 1, 'true', 'True', '1'] %}
 
-    {% if is_admin is sameas true %}
+    {% if is_admin_user %}
     <div class="admin-mode-bar">
         <span>&#128274; Admin Mode Active — Edit Details, Upload Photos, Mark Sold, or Delete Any Vehicle</span>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -1588,13 +1737,36 @@
             >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </button>
-            <a
-                href="{{ profile_url }}"
+
+            {% if user_mobile %}
+            <button
+                type="button"
                 class="mobile-icon-btn"
                 aria-label="Profile"
+                title="Edit your profile details"
+                onclick="openProfileModal()"
+            >
+                <span class="profile-avatar">{{ (user_name or 'U')[:1]|upper }}</span>
+            </button>
+            {% elif is_admin_user %}
+            <a
+                href="/admin"
+                class="mobile-icon-btn"
+                aria-label="Admin Panel"
+                title="Admin Panel"
             >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </a>
+            {% else %}
+            <a
+                href="/home"
+                class="mobile-icon-btn"
+                aria-label="Home"
+                title="Home"
+            >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+            {% endif %}
         </div>
     </nav>
 
@@ -1875,7 +2047,7 @@
                 </div>
             </div>
 
-            {% if is_admin is sameas true %}
+            {% if is_admin_user %}
             <div class="admin-card-controls">
                 <button
                     type="button"
@@ -1910,6 +2082,57 @@
             <h3>No cars match your search or filters</h3>
             <p>Try clearing your search or one or more filters to see all available vehicles.</p>
             <button type="button" class="reset-btn" onclick="resetAllFilters()">Clear All Filters</button>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL (MATCHES HOME PAGE) -->
+    <div class="modal-backdrop" id="profileModal" onclick="if (event.target === this) closeProfileModal()">
+        <div class="profile-modal-card">
+            <div class="profile-modal-head">
+                <div>
+                    <h3>My Profile</h3>
+                    <p>Login Name &amp; Mobile are linked to your account. All additional personal details below are optional.</p>
+                </div>
+                <button type="button" class="profile-close-btn" onclick="closeProfileModal()">&times;</button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="pfName">Full Name</label>
+                        <input type="text" id="pfName" name="name" value="{{ user_name or '' }}" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="pfMobile">Mobile Number</label>
+                        <input type="text" id="pfMobile" name="mobile" value="{{ user_mobile or '' }}" autocomplete="tel" readonly>
+                    </div>
+                    <div class="field">
+                        <label for="pfEmail">Email (Optional)</label>
+                        <input type="email" id="pfEmail" name="email" autocomplete="email" placeholder="name@example.com">
+                    </div>
+                    <div class="field">
+                        <label for="pfCity">City (Optional)</label>
+                        <input type="text" id="pfCity" name="city" autocomplete="address-level2" placeholder="e.g. Hyderabad, Nanded">
+                    </div>
+                    <div class="field">
+                        <label for="pfBudget">Preferred Budget (Optional)</label>
+                        <input type="text" id="pfBudget" name="preferred_budget" placeholder="e.g. ₹5L - ₹8L">
+                    </div>
+                    <div class="field">
+                        <label for="pfAddress">Address (Optional)</label>
+                        <input type="text" id="pfAddress" name="address" autocomplete="street-address" placeholder="Street / Area / Landmark">
+                    </div>
+                    <div class="field full">
+                        <label for="pfNotes">Personal Notes / Car Preferences (Optional)</label>
+                        <textarea id="pfNotes" name="notes" placeholder="Any preferences, ownership expectations, etc."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProfileModal()">Cancel</button>
+                    <button type="submit" class="btn-save" id="saveProfileBtn">Save Details</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -2039,7 +2262,7 @@
         </div>
     </div>
 
-    {% if is_admin is sameas true %}
+    {% if is_admin_user %}
     <div class="admin-modal-backdrop" id="adminEditModal" onclick="if(event.target === this) closeAdminModals()">
         <div class="admin-modal-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2081,10 +2304,12 @@
     </div>
     {% endif %}
 
+    <div class="toast" id="toastBox"></div>
+
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/static/sw.js?v=20261227', { updateViaCache: 'none' })
+                navigator.serviceWorker.register('/sw.js', { scope: '/' })
                     .then(reg => reg.update())
                     .catch(() => {});
             });
@@ -2106,6 +2331,88 @@
         function formatINR(rawPrice) {
             const num = parseNumericPrice(rawPrice);
             return num > 0 ? `₹${num.toLocaleString('en-IN')}` : `₹${rawPrice || 0}`;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.textContent = msg;
+            box.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2800);
+        }
+
+        function syncBodyOverflow() {
+            const zoomOpen = document.getElementById('photoZoomModal')?.classList.contains('open');
+            const carOpen = document.getElementById('carModal')?.classList.contains('open');
+            const callOpen = document.getElementById('callNumbersModal')?.classList.contains('open');
+            const profOpen = document.getElementById('profileModal')?.classList.contains('open');
+            const edOpen = document.getElementById('adminEditModal')?.style.display === 'flex';
+            const phOpen = document.getElementById('adminPhotoModal')?.style.display === 'flex';
+            document.body.style.overflow = (zoomOpen || carOpen || callOpen || profOpen || edOpen || phOpen) ? 'hidden' : '';
+        }
+
+        async function openProfileModal() {
+            document.getElementById('profileModal').classList.add('open');
+            syncBodyOverflow();
+            try {
+                const res = await fetch('/api/profile', { credentials: 'same-origin' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.profile) {
+                        document.getElementById('pfName').value = data.profile.name || '';
+                        document.getElementById('pfMobile').value = data.profile.mobile || '';
+                        document.getElementById('pfEmail').value = data.profile.email || '';
+                        document.getElementById('pfCity').value = data.profile.city || '';
+                        document.getElementById('pfBudget').value = data.profile.preferred_budget || '';
+                        document.getElementById('pfAddress').value = data.profile.address || '';
+                        document.getElementById('pfNotes').value = data.profile.notes || '';
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('open');
+            syncBodyOverflow();
+        }
+
+        async function saveProfile(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveProfileBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+
+            const payload = {
+                name: document.getElementById('pfName').value.trim(),
+                email: document.getElementById('pfEmail').value.trim(),
+                city: document.getElementById('pfCity').value.trim(),
+                preferred_budget: document.getElementById('pfBudget').value.trim(),
+                address: document.getElementById('pfAddress').value.trim(),
+                notes: document.getElementById('pfNotes').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (res.ok && data.status === 'ok') {
+                    closeProfileModal();
+                    showToast('Details saved');
+                    setTimeout(() => window.location.reload(), 450);
+                } else {
+                    showToast(data.error || 'Could not save details');
+                }
+            } catch (_) {
+                showToast('Network error while saving details');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Details';
+            }
         }
 
         (function initMobileBottomNav() {
@@ -2146,15 +2453,6 @@
                 `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi DK Car Hub, I would like to enquire about available cars.')}`;
             document.getElementById('callNumbersModal').classList.add('open');
             syncBodyOverflow();
-        }
-
-        function syncBodyOverflow() {
-            const zoomOpen = document.getElementById('photoZoomModal')?.classList.contains('open');
-            const carOpen = document.getElementById('carModal')?.classList.contains('open');
-            const callOpen = document.getElementById('callNumbersModal')?.classList.contains('open');
-            const edOpen = document.getElementById('adminEditModal')?.style.display === 'flex';
-            const phOpen = document.getElementById('adminPhotoModal')?.style.display === 'flex';
-            document.body.style.overflow = (zoomOpen || carOpen || callOpen || edOpen || phOpen) ? 'hidden' : '';
         }
 
         function resolvePhotoUrl(entry) {
@@ -2646,7 +2944,7 @@
             document.getElementById('modalEmiOutput').textContent = `₹${emi.toLocaleString('en-IN')} / mo`;
         }
 
-        {% if is_admin is sameas true %}
+        {% if is_admin_user %}
         function closeAdminModals() {
             const edM = document.getElementById('adminEditModal');
             const phM = document.getElementById('adminPhotoModal');
@@ -2712,6 +3010,7 @@
                 closePhotoZoom();
                 closeCallNumbersModal();
                 closeCarModal();
+                closeProfileModal();
                 if (typeof closeAdminModals === 'function') closeAdminModals();
             } else if (document.getElementById('photoZoomModal').classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepZoomPhoto(-1);
