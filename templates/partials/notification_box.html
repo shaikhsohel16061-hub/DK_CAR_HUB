@@ -164,6 +164,20 @@
 </div>
 
 <script>
+  function isNotifReadValue(val) {
+    return val === true || val === 1 || val === '1' || val === 'true' || val === 't';
+  }
+
+  function escapeNotifHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+  }
+
   function syncHomeNotifBadge() {
     const badge = document.getElementById('homeNotifBadge');
     if (!badge) return;
@@ -179,45 +193,73 @@
     syncHomeNotifBadge();
   }
 
-  async function refreshNotifListFromApi() {
+  function renderNotifItems(items) {
     const listEl = document.getElementById('notifList');
     if (!listEl) return;
+
+    if (!Array.isArray(items) || items.length === 0) {
+      listEl.className = 'notif-empty';
+      listEl.textContent = 'No notifications yet.';
+      updateNotifSub();
+      return;
+    }
+
+    listEl.className = 'notif-list';
+    listEl.innerHTML = items.map((n) => {
+      const id = String(n.id ?? '');
+      const isUnread = !isNotifReadValue(n.is_read);
+      const rawUrl = String(n.target_url ?? '');
+      const safeUrl = rawUrl.startsWith('/') && !rawUrl.startsWith('//') ? rawUrl : '';
+      const title = String(n.title ?? 'Notification');
+      const msg = String(n.message ?? '');
+      const created = String(n.created_at ?? '');
+
+      return `
+        <li class="notif-item ${isUnread ? 'unread' : ''}" data-id="${escapeNotifHtml(id)}" onclick="markOneNotifRead('${escapeNotifHtml(id)}', this)">
+          <div>
+            <div class="notif-title">${escapeNotifHtml(title)}</div>
+            <div class="notif-msg">${escapeNotifHtml(msg)}</div>
+            <div class="notif-time">${escapeNotifHtml(created)}</div>
+          </div>
+          ${safeUrl ? `<a class="notif-link" href="${escapeNotifHtml(safeUrl)}" onclick="openNotifTarget(event, '${escapeNotifHtml(id)}', this)">Open &rarr;</a>` : ''}
+        </li>
+      `;
+    }).join('');
+    updateNotifSub();
+  }
+
+  async function refreshNotifListFromApi() {
+    const listEl = document.getElementById('notifList');
+    const sub = document.getElementById('notifSub');
+    if (!listEl) return;
+
     try {
-      const res = await fetch('/api/notifications', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const items = Array.isArray(data.notifications) ? data.notifications : [];
-      if (!items.length) {
-        listEl.className = 'notif-empty';
-        listEl.textContent = 'No notifications yet.';
-        updateNotifSub();
+      const res = await fetch('/api/notifications', {
+        cache: 'no-store',
+        credentials: 'same-origin'
+      });
+
+      if (res.status === 401 || res.status === 403) {
+        if (sub) sub.textContent = 'Sign in to view inbox';
         return;
       }
 
-      listEl.className = 'notif-list';
-      listEl.innerHTML = items.map((n) => {
-        const id = String(n.id || '');
-        const isUnread = !n.is_read;
-        const rawUrl = String(n.target_url || '');
-        const safeUrl = rawUrl.startsWith('/') && !rawUrl.startsWith('//') ? rawUrl : '';
-        const title = String(n.title || 'Notification');
-        const msg = String(n.message || '');
-        const created = String(n.created_at || '');
-        const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      if (!res.ok) {
+        console.warn('Notifications API error:', res.status);
+        if (sub) sub.textContent = `Inbox unavailable (${res.status})`;
+        return;
+      }
 
-        return `
-          <li class="notif-item ${isUnread ? 'unread' : ''}" data-id="${esc(id)}" onclick="markOneNotifRead('${esc(id)}', this)">
-            <div>
-              <div class="notif-title">${esc(title)}</div>
-              <div class="notif-msg">${esc(msg)}</div>
-              <div class="notif-time">${esc(created)}</div>
-            </div>
-            ${safeUrl ? `<a class="notif-link" href="${esc(safeUrl)}" onclick="openNotifTarget(event, '${esc(id)}', this)">Open &rarr;</a>` : ''}
-          </li>
-        `;
-      }).join('');
-      updateNotifSub();
-    } catch (_) {}
+      const data = await res.json();
+      const items = Array.isArray(data)
+        ? data
+        : (Array.isArray(data.notifications) ? data.notifications : []);
+
+      renderNotifItems(items);
+    } catch (err) {
+      console.error('Failed to refresh notifications:', err);
+      if (sub) sub.textContent = 'Could not sync inbox';
+    }
   }
 
   function openNotifBox(event) {
@@ -245,10 +287,13 @@
       await fetch('/api/notifications/read', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
         body: JSON.stringify({ id }),
         keepalive: true
       });
-    } catch (_) {}
+    } catch (err) {
+      console.error('Failed to mark notification read:', err);
+    }
   }
 
   async function markOneNotifRead(id, el) {
@@ -274,13 +319,24 @@
     document.querySelectorAll('#notifList .notif-item.unread').forEach(el => el.classList.remove('unread'));
     updateNotifSub();
     try {
-      await fetch('/api/notifications/read-all', { method: 'POST', keepalive: true });
-    } catch (_) {}
+      await fetch('/api/notifications/read-all', {
+        method: 'POST',
+        credentials: 'same-origin',
+        keepalive: true
+      });
+    } catch (err) {
+      console.error('Failed to mark all notifications read:', err);
+    }
   }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeNotifBox();
   });
 
-  document.addEventListener('DOMContentLoaded', updateNotifSub);
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNotifSub();
+    if (window.location.pathname === '/notifications') {
+      refreshNotifListFromApi();
+    }
+  });
 </script>
