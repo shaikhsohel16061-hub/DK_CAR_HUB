@@ -809,11 +809,15 @@ def notifications_inbox():
 def api_notifications():
     mobile = normalize_mobile(session.get("mobile"))
     if not mobile and not is_strict_admin():
-        return jsonify({"unread_count": 0, "items": []})
+        return jsonify({"unread_count": 0, "notifications": [], "items": []})
 
     items = _fetch_notifications_rows(mobile if mobile else None, limit=30)
     unread_count = sum(1 for item in items if not item["is_read"])
-    return jsonify({"unread_count": unread_count, "items": items})
+    return jsonify({
+        "unread_count": unread_count,
+        "notifications": items,
+        "items": items,
+    })
 
 
 @app.route("/api/notifications/unread-count")
@@ -961,11 +965,16 @@ def home():
     if not session.get("mobile") and not is_strict_admin():
         return redirect(url_for("login"))
 
+    mobile = normalize_mobile(session.get("mobile"))
+    admin_flag = is_strict_admin()
+    items = _fetch_notifications_rows(mobile if mobile else None, limit=30)
+
     return render_template(
         "home.html",
         user_name=session.get("name", ""),
         user_mobile=session.get("mobile", ""),
-        is_admin=is_strict_admin()
+        is_admin=admin_flag,
+        notifications=items,
     )
 
 
@@ -1367,10 +1376,11 @@ def sell():
             or session.get("name", "")
             or "Mobile Seller"
         )
-        seller_mobile = (
+        raw_seller_mobile = (
             pick_form_value(request.form, "seller_mobile", "mobile", "phone", "contact")
             or session.get("mobile", "")
         )
+        seller_mobile = normalize_mobile(raw_seller_mobile) or raw_seller_mobile
         brand = pick_form_value(request.form, "brand", "car_brand", "make")
         model = pick_form_value(request.form, "model", "car_model", "variant")
         reg_year = pick_form_value(request.form, "reg_year", "year", "mfg_year")
@@ -1623,7 +1633,22 @@ def admin_reject(req_id):
 
     conn = get_db()
     try:
+        req = conn.execute(
+            "SELECT seller_mobile, brand, model FROM sell_requests WHERE id=?",
+            (req_id,)
+        ).fetchone()
         conn.execute("UPDATE sell_requests SET status='Rejected' WHERE id=?", (req_id,))
+        if req and req[0]:
+            car_label = f"{req[1] or ''} {req[2] or ''}".strip() or "car"
+            push_notification(
+                conn,
+                mobile=req[0],
+                category="sell_request",
+                sell_request_id=req_id,
+                title="Request Rejected",
+                message=f"Your request for {car_label} was rejected.",
+                target_url="/notifications",
+            )
         conn.commit()
     finally:
         conn.close()
