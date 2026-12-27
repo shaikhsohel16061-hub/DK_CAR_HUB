@@ -77,7 +77,7 @@
             box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
         }
 
-        .nav-left { display: flex; align-items: center; gap: 20px; }
+        .nav-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .logo { height: 50px; width: auto; object-fit: contain; display: block; }
 
         .logo-fallback {
@@ -108,7 +108,7 @@
             background: #F8FAFC;
             border: 1.5px solid var(--border-color);
             padding: 6px 14px;
-            min-height: 42px;
+            min-height: 40px;
             border-radius: 999px;
             font-size: 13px;
             font-weight: 700;
@@ -878,7 +878,7 @@
             <div class="city-pill">
                 <span aria-hidden="true">&#128205;</span>
                 <select id="buyCitySelect" aria-label="Location">
-                    <option value="">All Cities</option>
+                    <option value="" selected>All Cities</option>
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Nizamabad">Nizamabad</option>
                     <option value="Latur">Latur</option>
@@ -943,16 +943,6 @@
         </form>
 
         <div class="filters-drawer" id="buyFiltersDrawer">
-            <div class="filter-group">
-                <label for="buyFilterLocation">Location</label>
-                <select id="buyFilterLocation" class="filter-select">
-                    <option value="">All Cities</option>
-                    <option value="Hyderabad">Hyderabad</option>
-                    <option value="Nizamabad">Nizamabad</option>
-                    <option value="Latur">Latur</option>
-                    <option value="Nanded">Nanded</option>
-                </select>
-            </div>
             <div class="filter-group">
                 <label for="buyFilterCar">Car / Model</label>
                 <input type="text" id="buyFilterCar" class="filter-text-input" placeholder="e.g. Dzire, Swift, Creta">
@@ -1262,8 +1252,8 @@
             document.body.style.overflow = (zoomOpen || contactOpen || edOpen || phOpen) ? 'hidden' : '';
         }
 
-        function openBuyContactModal() { document.getElementById('buyContactModal').classList.add('open'); syncBodyOverflow(); }
-        function closeBuyContactModal() { document.getElementById('buyContactModal').classList.remove('open'); syncBodyOverflow(); }
+        function openBuyContactModal() { document.getElementById('buyContactModal')?.classList.add('open'); syncBodyOverflow(); }
+        function closeBuyContactModal() { document.getElementById('buyContactModal')?.classList.remove('open'); syncBodyOverflow(); }
 
         const buyCitySelect = document.getElementById('buyCitySelect');
         const buyHeroCity = document.getElementById('buyHeroCity');
@@ -1275,7 +1265,6 @@
         const buyFilterCountBadge = document.getElementById('buyFilterCountBadge');
         const buyFiltersDrawer = document.getElementById('buyFiltersDrawer');
         const buySearchInput = document.getElementById('buySearchInput');
-        const buyFilterLocation = document.getElementById('buyFilterLocation');
         const buyFilterCar = document.getElementById('buyFilterCar');
         const buyFilterBrand = document.getElementById('buyFilterBrand');
         const buyFilterFuel = document.getElementById('buyFilterFuel');
@@ -1321,6 +1310,7 @@
 
         function updateFeatEMI(el) {
             const box = el.closest('.feat-emi-panel');
+            if (!box) return;
             const loanSlider = box.querySelector('.feat-loan');
             const tenureSlider = box.querySelector('.feat-tenure');
             const rateSlider = box.querySelector('.feat-rate');
@@ -1343,6 +1333,7 @@
 
         function syncFromNumber(input, kind) {
             const box = input.closest('.feat-emi-panel');
+            if (!box) return;
             const val = Math.max(0, parseFloat(input.value) || 0);
             if (kind === 'loan') {
                 const slider = box.querySelector('.feat-loan');
@@ -1358,6 +1349,7 @@
 
         function clampNumberInput(input, kind) {
             const box = input.closest('.feat-emi-panel');
+            if (!box) return;
             const val = Math.max(0, parseFloat(input.value) || 0);
             if (kind === 'loan') {
                 const slider = box.querySelector('.feat-loan');
@@ -1394,32 +1386,40 @@
         }
 
         function syncCityLinks(city) {
-            buyHeroCity.textContent = city ? city : 'All Cities';
-            const cityParam = city ? `?city=${encodeURIComponent(city)}` : '';
-            heroBrowseBtn.href = `/cars${cityParam}`;
-            navAllCarsBtn.href = `/cars${cityParam}`;
+            const normalizedCity = city || '';
+            if (buyHeroCity) buyHeroCity.textContent = normalizedCity ? normalizedCity : 'All Cities';
+            const cityParam = normalizedCity ? `?city=${encodeURIComponent(normalizedCity)}` : '';
+            if (heroBrowseBtn) heroBrowseBtn.href = `/cars${cityParam}`;
+            if (navAllCarsBtn) navAllCarsBtn.href = `/cars${cityParam}`;
             dynamicLinks.forEach(link => {
                 const base = link.getAttribute('data-base');
                 if (!base) return;
                 const sep = base.includes('?') ? '&' : '?';
-                link.href = city ? `${base}${sep}city=${encodeURIComponent(city)}` : base;
+                link.href = normalizedCity ? `${base}${sep}city=${encodeURIComponent(normalizedCity)}` : base;
             });
         }
 
         function updateBuyFilterBadge() {
-            const activeCount = [buyFilterLocation.value, buyFilterCar.value.trim(), buyFilterBrand.value, buyFilterFuel.value, buyFilterPrice.value, buyFilterStatus.value].filter(Boolean).length;
+            if (!buyFilterCountBadge) return;
+            const activeCount = [
+                buyFilterCar?.value.trim(),
+                buyFilterBrand?.value,
+                buyFilterFuel?.value,
+                buyFilterPrice?.value,
+                buyFilterStatus?.value
+            ].filter(Boolean).length;
             buyFilterCountBadge.textContent = activeCount;
             buyFilterCountBadge.classList.toggle('visible', activeCount > 0);
         }
 
         function applyBuyFilters() {
-            const q = buySearchInput.value.toLowerCase().trim();
-            const loc = buyFilterLocation.value.toLowerCase().trim();
-            const car = buyFilterCar.value.toLowerCase().trim();
-            const brand = buyFilterBrand.value.toLowerCase().trim();
-            const fuel = buyFilterFuel.value.toLowerCase().trim();
-            const maxPrice = parseFloat(buyFilterPrice.value) || Infinity;
-            const statusFilter = buyFilterStatus.value;
+            const q = (buySearchInput?.value || '').toLowerCase().trim();
+            const loc = (buyCitySelect?.value || '').toLowerCase().trim();
+            const car = (buyFilterCar?.value || '').toLowerCase().trim();
+            const brand = (buyFilterBrand?.value || '').toLowerCase().trim();
+            const fuel = (buyFilterFuel?.value || '').toLowerCase().trim();
+            const maxPrice = parseFloat(buyFilterPrice?.value) || Infinity;
+            const statusFilter = buyFilterStatus?.value || '';
             updateBuyFilterBadge();
 
             let visible = 0;
@@ -1445,25 +1445,32 @@
         }
 
         function resetAllBuyFilters() {
-            buySearchInput.value = ''; buyFilterLocation.value = ''; buyFilterCar.value = ''; buyFilterBrand.value = ''; buyFilterFuel.value = ''; buyFilterPrice.value = ''; buyFilterStatus.value = ''; buyCitySelect.value = '';
-            syncCityLinks(''); applyBuyFilters();
+            if (buySearchInput) buySearchInput.value = '';
+            if (buyFilterCar) buyFilterCar.value = '';
+            if (buyFilterBrand) buyFilterBrand.value = '';
+            if (buyFilterFuel) buyFilterFuel.value = '';
+            if (buyFilterPrice) buyFilterPrice.value = '';
+            if (buyFilterStatus) buyFilterStatus.value = '';
+            if (buyCitySelect) buyCitySelect.value = '';
+            syncCityLinks('');
+            applyBuyFilters();
         }
 
-        buyFilterToggleBtn.addEventListener('click', () => {
-            const isOpen = buyFiltersDrawer.classList.toggle('open');
-            buyFilterToggleBtn.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        [buyFilterLocation, buyFilterBrand, buyFilterFuel, buyFilterPrice, buyFilterStatus].forEach(el => {
-            el.addEventListener('change', () => {
-                if (el === buyFilterLocation) { buyCitySelect.value = el.value; syncCityLinks(el.value); }
-                applyBuyFilters();
+        if (buyFilterToggleBtn && buyFiltersDrawer) {
+            buyFilterToggleBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isOpen = buyFiltersDrawer.classList.toggle('open');
+                buyFilterToggleBtn.setAttribute('aria-expanded', String(isOpen));
             });
+        }
+
+        [buyFilterBrand, buyFilterFuel, buyFilterPrice, buyFilterStatus].forEach(el => {
+            if (el) el.addEventListener('change', applyBuyFilters);
         });
 
-        buyFilterCar.addEventListener('input', applyBuyFilters);
-        buySearchInput.addEventListener('input', applyBuyFilters);
-        buyResetFiltersBtn.addEventListener('click', resetAllBuyFilters);
+        buyFilterCar?.addEventListener('input', applyBuyFilters);
+        buySearchInput?.addEventListener('input', applyBuyFilters);
+        buyResetFiltersBtn?.addEventListener('click', resetAllBuyFilters);
 
         function stepFeaturedPhoto(wrap, delta) {
             const photos = JSON.parse(wrap.dataset.photos || '[]');
@@ -1486,11 +1493,11 @@
             buyZoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
             if (buyZoomIdx < 0 || buyZoomIdx >= buyZoomPhotos.length) buyZoomIdx = 0;
             renderBuyPhotoZoom();
-            document.getElementById('buyPhotoZoomModal').classList.add('open');
+            document.getElementById('buyPhotoZoomModal')?.classList.add('open');
             syncBodyOverflow();
         }
 
-        function closeBuyPhotoZoom() { document.getElementById('buyPhotoZoomModal').classList.remove('open'); syncBodyOverflow(); }
+        function closeBuyPhotoZoom() { document.getElementById('buyPhotoZoomModal')?.classList.remove('open'); syncBodyOverflow(); }
 
         function renderBuyPhotoZoom() {
             const mainImg = document.getElementById('buyZoomMainImg');
@@ -1498,11 +1505,12 @@
             const thumbs = document.getElementById('buyZoomThumbs');
             const prevBtn = document.getElementById('buyZoomPrevBtn');
             const nextBtn = document.getElementById('buyZoomNextBtn');
+            if (!mainImg || !counter || !thumbs) return;
             mainImg.src = resolvePhotoUrl(buyZoomPhotos[buyZoomIdx]);
             counter.textContent = `${buyZoomIdx + 1} / ${buyZoomPhotos.length}`;
             const showArrows = buyZoomPhotos.length > 1;
-            prevBtn.style.display = showArrows ? 'flex' : 'none';
-            nextBtn.style.display = showArrows ? 'flex' : 'none';
+            if (prevBtn) prevBtn.style.display = showArrows ? 'flex' : 'none';
+            if (nextBtn) nextBtn.style.display = showArrows ? 'flex' : 'none';
             thumbs.innerHTML = '';
             buyZoomPhotos.forEach((p, idx) => {
                 const t = document.createElement('img');
@@ -1550,16 +1558,22 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') { closeBuyPhotoZoom(); closeBuyContactModal(); if (typeof closeAdminModals === 'function') closeAdminModals(); }
-            else if (document.getElementById('buyPhotoZoomModal').classList.contains('open')) {
+            else if (document.getElementById('buyPhotoZoomModal')?.classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepBuyZoomPhoto(-1);
                 if (e.key === 'ArrowRight') stepBuyZoomPhoto(1);
             }
         });
 
-        buyCitySelect.value = ''; syncCityLinks(''); applyBuyFilters();
-        buyCitySelect.addEventListener('change', (e) => {
-            const val = e.target.value; buyFilterLocation.value = val; syncCityLinks(val); applyBuyFilters();
-        });
+        if (buyCitySelect) {
+            buyCitySelect.value = '';
+            buyCitySelect.addEventListener('change', (e) => {
+                const val = e.target.value;
+                syncCityLinks(val);
+                applyBuyFilters();
+            });
+        }
+        syncCityLinks('');
+        applyBuyFilters();
     </script>
 
 </body>
