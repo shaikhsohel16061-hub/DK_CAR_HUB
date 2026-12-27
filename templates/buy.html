@@ -408,6 +408,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            touch-action: pan-y;
         }
 
         .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
@@ -661,7 +662,7 @@
         }
 
         .zoom-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
-        .zoom-stage { position: relative; width: 100%; max-width: 1100px; height: 76vh; display: flex; align-items: center; justify-content: center; }
+        .zoom-stage { position: relative; width: 100%; max-width: 1100px; height: 76vh; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
         .zoom-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
 
         .zoom-nav-btn {
@@ -898,7 +899,7 @@
             <button type="button" class="mobile-icon-btn" aria-label="Contact Us" onclick="openBuyContactModal()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </button>
-            <a href="{{ '/admin' if is_admin is sameas true else '/notifications' }}" class="mobile-icon-btn" aria-label="Notifications">
+            <a href="{{ '/admin' if is_admin is sameas true else '/profile' }}" class="mobile-icon-btn" aria-label="Profile">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </a>
         </div>
@@ -911,7 +912,7 @@
         </a>
         <a href="/buy" class="bottom-nav-item active" aria-current="page">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <span>Buy</span>
+            <span>Buy Overview</span>
         </a>
         <a href="/sell" class="bottom-nav-item sell">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
@@ -1021,7 +1022,7 @@
         <div class="section-top">
             <div>
                 <h2>Latest Verified Arrivals (<span id="buyVisibleCount">{{ vehicles|length }}</span>)</h2>
-                <p>Click any photo to zoom, use arrows to browse photos, or slide EMI controls below</p>
+                <p>Click or swipe any photo to browse &amp; zoom, or slide EMI controls below</p>
             </div>
             <a href="/cars" class="view-all-link dynamic-link" data-base="/cars">See All {{ vehicles|length }} Cars &rarr;</a>
         </div>
@@ -1033,6 +1034,21 @@
             {% set card_pics = (([car[14]] if car[14] else []) + extra_list)[:6] %}
             {% set car_label = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
             {% set wa_msg = "Hi DK Car Hub, I am interested in buying this car:\n\n• Car: " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ")\n• Price: ₹" ~ car[13] ~ "\n• Fuel & Transmission: " ~ car[7] ~ " | " ~ car[8] ~ "\n• KM Driven: " ~ car[9] ~ " km (" ~ car[10] ~ ")\n• Location: " ~ car[11] ~ "\n\nPlease share more details." %}
+            {% set car_payload = {
+                "id": car[0],
+                "brand": car[4] or "",
+                "model": car[5] or "",
+                "year": car[6] or "",
+                "fuel": car[7] or "-",
+                "transmission": car[8] or "-",
+                "km": car[9] or "-",
+                "owner": car[10] or "-",
+                "location": car[11] or "-",
+                "description": car[12] or "",
+                "price": car[13] or "0",
+                "status": car[15] or "Published",
+                "photo_count": card_pics|length
+            } %}
 
             <div
                 class="feat-card"
@@ -1050,6 +1066,8 @@
                 data-status="{{ car[15] }}"
                 data-label="{{ car_label | e }}"
             >
+                <script type="application/json" class="car-payload-json">{{ car_payload | tojson | safe }}</script>
+
                 <div class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos="{{ (card_pics | tojson) | forceescape }}" data-idx="0" onclick="openBuyPhotoZoom(this)">
                     <span class="verified-badge">DK Assured</span>
                     {% if car[15] == 'Sold' %}<span class="sold-ribbon">SOLD OUT</span>{% endif %}
@@ -1072,7 +1090,7 @@
                         <div class="feat-meta">{{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[10] }} &bull; {{ car[11] }}</div>
                         <div class="feat-desc">{{ car[12] or 'Verified vehicle inspected by DK Car Hub.' }}</div>
                         <div class="feat-footer">
-                            <span class="feat-price">₹{{ car[13] }}</span>
+                            <span class="feat-price" data-raw-price="{{ car[13] }}">₹{{ car[13] }}</span>
                             {% if car[15] == 'Sold' %}
                             <span class="feat-cta sold-text">Marked Sold</span>
                             {% else %}
@@ -1122,8 +1140,8 @@
 
                 {% if is_admin is sameas true %}
                 <div class="admin-card-controls">
-                    <button type="button" class="adm-btn adm-edit" onclick="openAdminEditModal({{ (car | tojson) | forceescape }})">Edit Details</button>
-                    <button type="button" class="adm-btn adm-photo" onclick="openAdminPhotoModal({{ car[0] }}, '{{ (car[4] ~ ' ' ~ car[5]) | e }}', {{ card_pics|length }})">+ Photos ({{ card_pics|length }}/6)</button>
+                    <button type="button" class="adm-btn adm-edit" data-admin-edit>Edit Details</button>
+                    <button type="button" class="adm-btn adm-photo" data-admin-photo>+ Photos ({{ card_pics|length }}/6)</button>
                     <form method="POST" action="/admin/inventory/toggle-sold/{{ car[0] }}">
                         <input type="hidden" name="next_page" value="/buy">
                         <button type="submit" class="adm-btn adm-sold {{ 'is-sold' if car[15] == 'Sold' else '' }}">{{ 'Re-list Available' if car[15] == 'Sold' else 'Mark as Sold' }}</button>
@@ -1172,7 +1190,7 @@
 
     <div class="photo-zoom-backdrop" id="buyPhotoZoomModal" onclick="if(event.target === this) closeBuyPhotoZoom()">
         <button type="button" class="zoom-close-btn" onclick="closeBuyPhotoZoom()" aria-label="Close Zoom">&times;</button>
-        <div class="zoom-stage">
+        <div class="zoom-stage" id="buyZoomStage">
             <button type="button" class="zoom-nav-btn prev" id="buyZoomPrevBtn" onclick="stepBuyZoomPhoto(-1)">&#8249;</button>
             <img id="buyZoomMainImg" src="" alt="Zoomed Vehicle Photo">
             <button type="button" class="zoom-nav-btn next" id="buyZoomNextBtn" onclick="stepBuyZoomPhoto(1)">&#8250;</button>
@@ -1210,10 +1228,10 @@
     <div class="admin-modal-backdrop" id="adminPhotoModal" onclick="if(event.target === this) closeAdminModals()">
         <div class="admin-modal-card" style="max-width:440px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h3 style="font-size:18px;font-weight:800;" id="photoModalTitle">Upload Vehicle Photos</h3>
+                <h3 style="font-size:18px;font-weight:800;" id="buyPhotoModalTitle">Upload Vehicle Photos</h3>
                 <button type="button" onclick="closeAdminModals()" style="border:none;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px;">&times;</button>
             </div>
-            <p id="photoModalInfo" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+            <p id="buyPhotoModalInfo" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
             <form id="adminPhotoForm" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="next_page" value="/buy">
                 <input type="file" name="extra_photos" accept="image/*" multiple required style="width:100%;padding:12px;border:1.5px dashed #C084FC;border-radius:12px;margin-bottom:14px;">
@@ -1293,6 +1311,33 @@
         function parseNumericPrice(raw) {
             const num = parseFloat(String(raw || '0').replace(/[^0-9.]/g, ''));
             return isNaN(num) ? 0 : num;
+        }
+
+        function formatINR(rawPrice) {
+            const num = parseNumericPrice(rawPrice);
+            return num > 0 ? `₹${num.toLocaleString('en-IN')}` : `₹${rawPrice || 0}`;
+        }
+
+        function extractBuyCarData(card) {
+            const payloadEl = card.querySelector('.car-payload-json');
+            if (payloadEl) {
+                try { return JSON.parse(payloadEl.textContent); } catch (e) {}
+            }
+            return {
+                id: card.dataset.id || null,
+                brand: card.dataset.brand || '',
+                model: card.dataset.model || '',
+                year: card.dataset.year || '',
+                fuel: card.dataset.fuel || '-',
+                transmission: card.dataset.transmission || '-',
+                km: card.dataset.km || '-',
+                owner: card.dataset.owner || '-',
+                location: card.dataset.city || '-',
+                description: card.dataset.description || '',
+                price: card.dataset.price || '0',
+                status: card.dataset.status || 'Published',
+                photo_count: 0
+            };
         }
 
         function computeMonthlyEMI(principal, annualRate, months) {
@@ -1375,6 +1420,11 @@
         }
 
         featCards.forEach(card => {
+            const priceEl = card.querySelector('.feat-price[data-raw-price]');
+            if (priceEl) {
+                priceEl.textContent = formatINR(priceEl.dataset.rawPrice || card.dataset.price);
+            }
+
             const price = parseNumericPrice(card.dataset.price);
             const loanSlider = card.querySelector('.feat-emi-panel .feat-loan');
             if (loanSlider) {
@@ -1497,15 +1547,27 @@
         buyResetFiltersBtn?.addEventListener('click', resetAllBuyFilters);
 
         function stepFeaturedPhoto(wrap, delta) {
-            const photos = JSON.parse(wrap.dataset.photos || '[]');
+            let photos = [];
+            try { photos = JSON.parse(wrap.dataset.photos || '[]'); } catch (e) { photos = []; }
             if (photos.length <= 1) return;
-            let idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
+            const idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
             wrap.dataset.idx = idx;
             const img = wrap.querySelector('img');
             if (img) { img.style.display = 'block'; img.src = resolvePhotoUrl(photos[idx]); }
             const badge = wrap.querySelector('.feat-photo-badge');
             if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
         }
+
+        document.querySelectorAll('.feat-img-wrap').forEach(wrap => {
+            let startX = 0;
+            wrap.addEventListener('touchstart', e => {
+                startX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            wrap.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 45) stepFeaturedPhoto(wrap, dx < 0 ? 1 : -1);
+            }, { passive: true });
+        });
 
         let buyZoomPhotos = [];
         let buyZoomIdx = 0;
@@ -1551,6 +1613,19 @@
             renderBuyPhotoZoom();
         }
 
+        (function initBuyZoomSwipe() {
+            const stage = document.getElementById('buyZoomStage');
+            if (!stage) return;
+            let startX = 0;
+            stage.addEventListener('touchstart', e => {
+                startX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            stage.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 45) stepBuyZoomPhoto(dx < 0 ? 1 : -1);
+            }, { passive: true });
+        })();
+
         {% if is_admin is sameas true %}
         function closeAdminModals() {
             const edM = document.getElementById('adminEditModal');
@@ -1560,24 +1635,45 @@
             syncBodyOverflow();
         }
 
-        function openAdminEditModal(car) {
-            document.getElementById('adminEditForm').action = `/admin/inventory/edit/${car[0]}`;
-            document.getElementById('edBrand').value = car[4] || ''; document.getElementById('edModel').value = car[5] || '';
-            document.getElementById('edYear').value = car[6] || ''; document.getElementById('edFuel').value = car[7] || '';
-            document.getElementById('edTrans').value = car[8] || ''; document.getElementById('edKm').value = car[9] || '';
-            document.getElementById('edOwner').value = car[10] || ''; document.getElementById('edLoc').value = car[11] || '';
-            document.getElementById('edDesc').value = car[12] || ''; document.getElementById('edPrice').value = car[13] || '';
+        function openAdminEditModal(carData) {
+            document.getElementById('adminEditForm').action = `/admin/inventory/edit/${carData.id}`;
+            document.getElementById('edBrand').value = carData.brand || '';
+            document.getElementById('edModel').value = carData.model || '';
+            document.getElementById('edYear').value = carData.year || '';
+            document.getElementById('edFuel').value = carData.fuel || '';
+            document.getElementById('edTrans').value = carData.transmission || '';
+            document.getElementById('edKm').value = carData.km || '';
+            document.getElementById('edOwner').value = carData.owner || '';
+            document.getElementById('edLoc').value = carData.location || '';
+            document.getElementById('edDesc').value = carData.description || '';
+            document.getElementById('edPrice').value = carData.price || '';
             document.getElementById('adminEditModal').style.display = 'flex';
             syncBodyOverflow();
         }
 
-        function openAdminPhotoModal(id, title, count) {
-            document.getElementById('adminPhotoForm').action = `/admin/inventory/upload-photos/${id}`;
-            document.getElementById('photoModalTitle').textContent = `Add Photos: ${title}`;
-            document.getElementById('photoModalInfo').textContent = `Currently ${count}/6 photos uploaded. You can add up to ${Math.max(0, 6 - count)} more.`;
+        function openAdminPhotoModal(carData) {
+            const title = `${carData.brand} ${carData.model}`.trim();
+            const count = parseInt(carData.photo_count || 0, 10);
+            document.getElementById('adminPhotoForm').action = `/admin/inventory/upload-photos/${carData.id}`;
+            document.getElementById('buyPhotoModalTitle').textContent = `Add Photos: ${title}`;
+            document.getElementById('buyPhotoModalInfo').textContent = `Currently ${count}/6 photos uploaded. You can add up to ${Math.max(0, 6 - count)} more.`;
             document.getElementById('adminPhotoModal').style.display = 'flex';
             syncBodyOverflow();
         }
+
+        document.querySelectorAll('[data-admin-edit]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.feat-card');
+                if (card) openAdminEditModal(extractBuyCarData(card));
+            });
+        });
+
+        document.querySelectorAll('[data-admin-photo]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.feat-card');
+                if (card) openAdminPhotoModal(extractBuyCarData(card));
+            });
+        });
         {% endif %}
 
         document.addEventListener('keydown', (e) => {
