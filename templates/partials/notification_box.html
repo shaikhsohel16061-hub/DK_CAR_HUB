@@ -45,17 +45,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .notif-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: #0F172A; }
   .notif-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
 
-  .notif-actions { display: flex; gap: 8px; align-items: center; }
+  .notif-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .notif-btn {
     border: 1.5px solid #E2E8F0;
     background: #FFFFFF;
     color: #4F1D7A;
-    padding: 7px 12px;
+    padding: 7px 11px;
     border-radius: 10px;
     font-weight: 700;
     font-size: 12px;
@@ -63,6 +64,8 @@
     white-space: nowrap;
   }
   .notif-btn:hover { border-color: #7C3AED; background: #F3E8FF; }
+  .notif-btn.danger { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+  .notif-btn.danger:hover { background: #FEE2E2; border-color: #F87171; }
 
   .notif-close {
     border: none;
@@ -95,24 +98,26 @@
   }
   .notif-item:last-child { border-bottom: none; }
   .notif-item.unread { border-left: 4px solid #7C3AED; background: #FAF5FF; }
+  .notif-item-main { flex: 1; min-width: 0; }
 
   .notif-title { font-weight: 800; font-size: 14px; color: #0F172A; }
   .notif-msg { color: #334155; font-size: 13px; margin-top: 3px; line-height: 1.45; overflow-wrap: anywhere; }
   .notif-time { color: #94A3B8; font-size: 11px; margin-top: 6px; }
 
-  .notif-link {
+  .notif-clear-btn {
     align-self: center;
-    color: #4F1D7A;
-    background: #F3E8FF;
-    padding: 7px 11px;
-    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    padding: 6px 10px;
+    border-radius: 9px;
     font-weight: 700;
     font-size: 12px;
-    text-decoration: none;
+    cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .notif-link:hover { background: #4F1D7A; color: #FFFFFF; }
+  .notif-clear-btn:hover { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
 
   .notif-empty {
     padding: 28px 18px;
@@ -131,6 +136,7 @@
       </div>
       <div class="notif-actions">
         <button type="button" class="notif-btn" onclick="markAllNotifsRead()">Mark all read</button>
+        <button type="button" class="notif-btn danger" onclick="clearAllNotifs()">Clear all</button>
         <button type="button" class="notif-close" aria-label="Close" onclick="closeNotifBox()">&times;</button>
       </div>
     </div>
@@ -139,21 +145,22 @@
     {% if items %}
       <ul class="notif-list" id="notifList">
         {% for n in items if n %}
-          {% set raw_url = (n.target_url | default('')) or '' %}
-          {% set safe_url = raw_url if raw_url.startswith('/') and not raw_url.startswith('//') else '' %}
           <li
             class="notif-item {{ 'unread' if not (n.is_read | default(false)) else '' }}"
             data-id="{{ n.id | default('') }}"
             onclick="markOneNotifRead('{{ n.id | default('') }}', this)"
           >
-            <div>
+            <div class="notif-item-main">
               <div class="notif-title">{{ n.title | default('Notification') }}</div>
               <div class="notif-msg">{{ n.message | default('') }}</div>
               <div class="notif-time">{{ n.created_at | default('') }}</div>
             </div>
-            {% if safe_url %}
-              <a class="notif-link" href="{{ safe_url }}" onclick="openNotifTarget(event, '{{ n.id | default('') }}', this)">Open &rarr;</a>
-            {% endif %}
+            <button
+              type="button"
+              class="notif-clear-btn"
+              aria-label="Clear notification"
+              onclick="clearOneNotif(event, '{{ n.id | default('') }}', this.closest('.notif-item'))"
+            >Clear</button>
           </li>
         {% endfor %}
       </ul>
@@ -164,6 +171,22 @@
 </div>
 
 <script>
+  const CLEARED_NOTIFS_KEY = 'dk_car_hub_cleared_notifs_v1';
+
+  function getClearedNotifIds() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(CLEARED_NOTIFS_KEY) || '[]'));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveClearedNotifIds(setObj) {
+    try {
+      localStorage.setItem(CLEARED_NOTIFS_KEY, JSON.stringify(Array.from(setObj)));
+    } catch (e) {}
+  }
+
   function isNotifReadValue(val) {
     return val === true || val === 1 || val === '1' || val === 'true' || val === 't';
   }
@@ -193,11 +216,28 @@
     syncHomeNotifBadge();
   }
 
+  function ensureEmptyNotifState() {
+    const listEl = document.getElementById('notifList');
+    if (!listEl) return;
+    const remaining = listEl.querySelectorAll('.notif-item').length;
+    if (remaining === 0) {
+      listEl.className = 'notif-empty';
+      listEl.textContent = 'No notifications yet.';
+    }
+    updateNotifSub();
+  }
+
   function renderNotifItems(items) {
     const listEl = document.getElementById('notifList');
     if (!listEl) return;
 
-    if (!Array.isArray(items) || items.length === 0) {
+    const cleared = getClearedNotifIds();
+    const filtered = (Array.isArray(items) ? items : []).filter((n) => {
+      const id = String(n?.id ?? '').trim();
+      return !id || !cleared.has(id);
+    });
+
+    if (filtered.length === 0) {
       listEl.className = 'notif-empty';
       listEl.textContent = 'No notifications yet.';
       updateNotifSub();
@@ -205,23 +245,21 @@
     }
 
     listEl.className = 'notif-list';
-    listEl.innerHTML = items.map((n) => {
+    listEl.innerHTML = filtered.map((n) => {
       const id = String(n.id ?? '');
       const isUnread = !isNotifReadValue(n.is_read);
-      const rawUrl = String(n.target_url ?? '');
-      const safeUrl = rawUrl.startsWith('/') && !rawUrl.startsWith('//') ? rawUrl : '';
       const title = String(n.title ?? 'Notification');
       const msg = String(n.message ?? '');
       const created = String(n.created_at ?? '');
 
       return `
         <li class="notif-item ${isUnread ? 'unread' : ''}" data-id="${escapeNotifHtml(id)}" onclick="markOneNotifRead('${escapeNotifHtml(id)}', this)">
-          <div>
+          <div class="notif-item-main">
             <div class="notif-title">${escapeNotifHtml(title)}</div>
             <div class="notif-msg">${escapeNotifHtml(msg)}</div>
             <div class="notif-time">${escapeNotifHtml(created)}</div>
           </div>
-          ${safeUrl ? `<a class="notif-link" href="${escapeNotifHtml(safeUrl)}" onclick="openNotifTarget(event, '${escapeNotifHtml(id)}', this)">Open &rarr;</a>` : ''}
+          <button type="button" class="notif-clear-btn" aria-label="Clear notification" onclick="clearOneNotif(event, '${escapeNotifHtml(id)}', this.closest('.notif-item'))">Clear</button>
         </li>
       `;
     }).join('');
@@ -245,7 +283,6 @@
       }
 
       if (!res.ok) {
-        console.warn('Notifications API error:', res.status);
         if (sub) sub.textContent = `Inbox unavailable (${res.status})`;
         return;
       }
@@ -303,16 +340,54 @@
     await sendNotifRead(id);
   }
 
-  async function openNotifTarget(event, id, linkEl) {
-    event.preventDefault();
-    event.stopPropagation();
-    const item = linkEl.closest('.notif-item');
-    if (item && item.classList.contains('unread')) {
-      item.classList.remove('unread');
-      updateNotifSub();
-      await sendNotifRead(id);
+  async function clearOneNotif(event, id, el) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
     }
-    window.location.href = linkEl.href;
+    const cleanId = String(id ?? el?.dataset?.id ?? '').trim();
+    const cleared = getClearedNotifIds();
+    if (cleanId) {
+      cleared.add(cleanId);
+      saveClearedNotifIds(cleared);
+    }
+    if (el) el.remove();
+    ensureEmptyNotifState();
+
+    if (cleanId) {
+      try {
+        await fetch('/api/notifications/clear', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ id: cleanId }),
+          keepalive: true
+        });
+      } catch (err) {
+        console.error('Failed to clear notification on server:', err);
+      }
+    }
+  }
+
+  async function clearAllNotifs() {
+    const cleared = getClearedNotifIds();
+    document.querySelectorAll('#notifList .notif-item').forEach((el) => {
+      const id = String(el.dataset.id ?? '').trim();
+      if (id) cleared.add(id);
+      el.remove();
+    });
+    saveClearedNotifIds(cleared);
+    ensureEmptyNotifState();
+
+    try {
+      await fetch('/api/notifications/clear-all', {
+        method: 'POST',
+        credentials: 'same-origin',
+        keepalive: true
+      });
+    } catch (err) {
+      console.error('Failed to clear all notifications on server:', err);
+    }
   }
 
   async function markAllNotifsRead() {
@@ -334,7 +409,12 @@
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    updateNotifSub();
+    const cleared = getClearedNotifIds();
+    document.querySelectorAll('#notifList .notif-item').forEach((el) => {
+      const id = String(el.dataset.id ?? '').trim();
+      if (id && cleared.has(id)) el.remove();
+    });
+    ensureEmptyNotifState();
     if (window.location.pathname === '/notifications') {
       refreshNotifListFromApi();
     }
