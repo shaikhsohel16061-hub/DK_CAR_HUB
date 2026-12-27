@@ -55,6 +55,7 @@
       <a href="/home">&larr; Home</a>
       <a href="/cars">Buy Car</a>
       <a href="/sell">Sell Car</a>
+      <a href="{{ '/admin' if is_admin is sameas true else '/profile' }}">Profile</a>
     </div>
   </header>
 
