@@ -49,12 +49,12 @@ MAX_PHOTOS_PER_VEHICLE = 6
 # ==================================
 
 INSERT_ID_TABLES = (
-    "INTO users",
-    "INTO sell_requests",
-    "INTO inventory",
-    "INTO vehicle_photos",
-    "INTO buyer_inquiries",
-    "INTO notifications",
+    "users",
+    "sell_requests",
+    "inventory",
+    "vehicle_photos",
+    "buyer_inquiries",
+    "notifications",
 )
 
 
@@ -69,20 +69,21 @@ class DBCursor:
             return sql.replace("?", "%s")
         return sql
 
+    def _should_return_id(self, upper_sql):
+        if not self._is_postgres:
+            return False
+        if not upper_sql.startswith("INSERT") or "RETURNING" in upper_sql:
+            return False
+        return any(f"INTO {tbl.upper()}" in upper_sql for tbl in INSERT_ID_TABLES)
+
     def execute(self, sql, params=()):
         adapted = self._adapt_sql(sql)
-        upper_sql = adapted.strip().upper()
-        if (
-            self._is_postgres
-            and upper_sql.startswith("INSERT")
-            and "RETURNING" not in upper_sql
-            and any(tbl in adapted for tbl in INSERT_ID_TABLES)
-        ):
+        upper_sql = " ".join(adapted.strip().upper().split())
+        if self._should_return_id(upper_sql):
             adapted_ret = f"{adapted.rstrip().rstrip(';')} RETURNING id"
             self._cur.execute(adapted_ret, params)
             row = self._cur.fetchone()
-            if row:
-                self.lastrowid = row[0]
+            self.lastrowid = row[0] if row else None
             return self
 
         self._cur.execute(adapted, params)
@@ -603,7 +604,7 @@ def clean_description(raw_value):
 
 def record_buyer_lead(conn, buyer_name, buyer_mobile, car_name, buyer_location):
     buyer_name = (buyer_name or "").strip() or "Registered Buyer"
-    buyer_mobile = (buyer_mobile or "").strip()
+    buyer_mobile = normalize_mobile(buyer_mobile) or (buyer_mobile or "").strip()
     car_name = (car_name or "").strip() or "Browsing Buy Cars"
     buyer_location = (buyer_location or "").strip() or "All Cities"
 
@@ -891,10 +892,10 @@ def api_notifications_read():
     try:
         conn = get_db()
         try:
-            if notif_id:
+            if notif_id is not None and str(notif_id).isdigit():
                 conn.execute(
                     "UPDATE notifications SET is_read = 1 WHERE id = ? AND recipient_mobile = ?",
-                    (notif_id, mobile),
+                    (int(notif_id), mobile),
                 )
             else:
                 conn.execute(
@@ -938,8 +939,8 @@ def api_notifications_delete():
 
     data = request.get_json(silent=True) or {}
     notif_id = data.get("id")
-    if not notif_id:
-        return jsonify({"status": "error", "error": "Missing id"}), 400
+    if notif_id is None or not str(notif_id).isdigit():
+        return jsonify({"status": "error", "error": "Missing or invalid id"}), 400
 
     hard_delete = bool(data.get("permanent", False))
 
@@ -950,12 +951,12 @@ def api_notifications_delete():
             if hard_delete:
                 conn.execute(
                     "DELETE FROM notifications WHERE id = ? AND recipient_mobile = ?",
-                    (notif_id, mobile),
+                    (int(notif_id), mobile),
                 )
             else:
                 conn.execute(
                     "UPDATE notifications SET is_cleared = 1, is_read = 1 WHERE id = ? AND recipient_mobile = ?",
-                    (notif_id, mobile),
+                    (int(notif_id), mobile),
                 )
             conn.commit()
         finally:
@@ -978,7 +979,7 @@ def api_notifications_delete_batch():
     if not isinstance(ids, list) or not ids:
         return jsonify({"status": "error", "error": "Missing ids"}), 400
 
-    clean_ids = [i for i in ids if str(i).isdigit()]
+    clean_ids = [int(i) for i in ids if str(i).isdigit()]
     if not clean_ids:
         return jsonify({"status": "error", "error": "Invalid ids"}), 400
 
@@ -1296,7 +1297,9 @@ def buy():
         vehicles=vehicles,
         extra_photos_map=extra_photos_map,
         all_photos_map=all_photos_map,
-        is_admin=admin_flag
+        is_admin=admin_flag,
+        user_name=session.get("name", ""),
+        user_mobile=session.get("mobile", ""),
     )
 
 
@@ -1349,7 +1352,9 @@ def cars():
         brands=brands,
         extra_photos_map=extra_photos_map,
         all_photos_map=all_photos_map,
-        is_admin=admin_flag
+        is_admin=admin_flag,
+        user_name=session.get("name", ""),
+        user_mobile=session.get("mobile", ""),
     )
 
 
@@ -2036,17 +2041,27 @@ def admin_publish(req_id):
 def emi():
     emi_value = None
     vehicle_price = request.args.get("price", "")
+    emi_error = None
 
     if request.method == "POST":
-        P = float(request.form["loan_amount"])
-        annual_rate = float(request.form["interest_rate"])
-        n = int(request.form["months"])
+        vehicle_price = request.form.get("vehicle_price", "")
+        try:
+            P = float(request.form.get("loan_amount", "0") or 0)
+            annual_rate = float(request.form.get("interest_rate", "0") or 0)
+            n = int(request.form.get("months", "0") or 0)
+            if P <= 0 or n <= 0:
+                emi_error = "Please enter a valid loan amount and tenure."
+            else:
+                r = annual_rate / (12 * 100)
+                if r == 0:
+                    emi_value = round(P / n, 2)
+                else:
+                    factor = (1 + r) ** n
+                    emi_value = round((P * r * factor) / (factor - 1), 2)
+        except (ValueError, TypeError):
+            emi_error = "Please enter valid numeric EMI values."
 
-        r = annual_rate / (12 * 100)
-        emi_value = round((P * r * ((1 + r) ** n)) / (((1 + r) ** n) - 1), 2)
-        vehicle_price = request.form["vehicle_price"]
-
-    return render_template("emi.html", emi=emi_value, vehicle_price=vehicle_price)
+    return render_template("emi.html", emi=emi_value, vehicle_price=vehicle_price, emi_error=emi_error)
 
 
 @app.route("/logout")
