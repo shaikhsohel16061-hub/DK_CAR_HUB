@@ -1,6 +1,6 @@
 {
-  "name": "DK CAR HUB",
-  "short_name": "DK Car Hub",
+  "name": "DK Cars",
+  "short_name": "DK Cars",
   "description": "Buy & Sell Verified Used Cars — Your Trusted Car Partner",
   "start_url": "/home",
   "scope": "/",
