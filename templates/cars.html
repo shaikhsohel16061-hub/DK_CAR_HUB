@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#4F1D7A">
     <link rel="manifest" href="/manifest.json">
-    <title>Available Cars Catalog | DK CAR HUB</title>
+    <title>Available Cars Catalog | DK Cars</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1698,7 +1698,7 @@
             <a href="/home" style="text-decoration:none;">
                 <img
                     src="/static/logo.png"
-                    alt="DK CAR HUB"
+                    alt="DK Cars"
                     class="logo"
                     onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
                 >
@@ -1706,7 +1706,7 @@
                     <span class="logo-fallback-icon">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
                     </span>
-                    DK CAR HUB
+                    DK Cars
                 </div>
             </a>
 
@@ -1983,7 +1983,7 @@
                     </div>
                 </div>
 
-                <div class="card-description">{{ car[12] or 'Verified vehicle inspected by DK Car Hub.' }}</div>
+                <div class="card-description">{{ car[12] or 'Verified vehicle inspected by DK Cars.' }}</div>
 
                 <div class="card-emi-strip">
                     <div class="emi-slider-row">
@@ -2019,7 +2019,7 @@
                 </div>
 
                 {% set full_car_name = car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13] %}
-                {% set wa_detailed_msg = "Hi DK Car Hub, I am interested in buying this car:\n\n• Car: " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ")\n• Price: ₹" ~ car[13] ~ "\n• Fuel & Transmission: " ~ car[7] ~ " | " ~ car[8] ~ "\n• KM Driven: " ~ car[9] ~ " km (" ~ car[10] ~ ")\n• Location: " ~ car[11] ~ "\n\nPlease share more details." %}
+                {% set wa_detailed_msg = "Hi DK Cars, I am interested in buying this car:\n\n• Car: " ~ car[4] ~ " " ~ car[5] ~ " (" ~ car[6] ~ ")\n• Price: ₹" ~ car[13] ~ "\n• Fuel & Transmission: " ~ car[7] ~ " | " ~ car[8] ~ "\n• KM Driven: " ~ car[9] ~ " km (" ~ car[10] ~ ")\n• Location: " ~ car[11] ~ "\n\nPlease share more details." %}
                 <div class="contact-actions">
                     {% if car[15] == 'Sold' %}
                     <div class="btn-sold-banner">This Vehicle is Sold Out</div>
@@ -2236,7 +2236,7 @@
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </div>
 
-            <h3>Call DK Car Hub</h3>
+            <h3>Call DK Cars</h3>
             <p class="call-modal-subtitle" id="callModalCarLabel">Connect directly with our Buy &amp; Inspection Desk</p>
 
             <div class="call-number-card primary">
@@ -2450,7 +2450,7 @@
         function openDeskContactModal() {
             document.getElementById('callModalCarLabel').textContent = 'Connect directly with our Buy & Inspection Desk';
             document.getElementById('callModalWaMain').href =
-                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi DK Car Hub, I would like to enquire about available cars.')}`;
+                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi DK Cars, I would like to enquire about available cars.')}`;
             document.getElementById('callNumbersModal').classList.add('open');
             syncBodyOverflow();
         }
@@ -2567,7 +2567,7 @@
 
         function buildDetailedWhatsAppUrl(carData) {
             const text =
-                `Hi DK Car Hub, I am interested in buying this car:\n\n` +
+                `Hi DK Cars, I am interested in buying this car:\n\n` +
                 `• Car: ${carData.brand} ${carData.model} (${carData.year})\n` +
                 `• Price: ${formatINR(carData.price)}\n` +
                 `• Fuel & Transmission: ${carData.fuel} | ${carData.transmission}\n` +
@@ -2594,7 +2594,7 @@
                 km: card.dataset.km || "-",
                 owner: card.dataset.owner || "-",
                 location: card.dataset.location || "-",
-                description: card.dataset.description || "Verified vehicle inspected by DK Car Hub.",
+                description: card.dataset.description || "Verified vehicle inspected by DK Cars.",
                 price: card.dataset.price || "0",
                 status: card.dataset.status || "Published",
                 photo_count: 0
@@ -2881,7 +2881,7 @@
             document.getElementById('modalFuel').textContent = carData.fuel;
             document.getElementById('modalKm').textContent = `${carData.km} km`;
             document.getElementById('modalOwner').textContent = carData.owner;
-            document.getElementById('modalDesc').textContent = carData.description || "Verified vehicle inspected by DK Car Hub.";
+            document.getElementById('modalDesc').textContent = carData.description || "Verified vehicle inspected by DK Cars.";
 
             const emiBox = document.getElementById('modalEmiBox');
             emiBox.classList.toggle('hidden', isSold);
