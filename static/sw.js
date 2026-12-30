@@ -1,4 +1,4 @@
-const CACHE_VERSION = "dk-car-hub-v20261227-1";
+const CACHE_VERSION = "dk-car-hub-v20261230-1";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_ASSETS = [
@@ -8,10 +8,6 @@ const STATIC_ASSETS = [
 
 function isCatalogOrSellPage(url) {
   return url.pathname === "/cars" || url.pathname === "/sell";
-}
-
-function hasSessionCookie() {
-  return typeof document !== "undefined" && document.cookie.includes("session=");
 }
 
 self.addEventListener("install", (event) => {
@@ -65,14 +61,15 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         try {
           const networkResponse = await fetch(request);
-          if (networkResponse && networkResponse.ok && isCatalogOrSellPage(url) && !hasSessionCookie()) {
+          if (networkResponse && networkResponse.ok && isCatalogOrSellPage(url)) {
             const cache = await caches.open(PAGES_CACHE);
             cache.put(request, networkResponse.clone()).catch(() => {});
           }
           return networkResponse;
         } catch (_) {
-          if (isCatalogOrSellPage(url) && !hasSessionCookie()) {
-            const cached = await caches.match(request);
+          if (isCatalogOrSellPage(url)) {
+            const pageCache = await caches.open(PAGES_CACHE);
+            const cached = await pageCache.match(request);
             if (cached) return cached;
           }
           return new Response("Offline — please reconnect to view latest listings.", {
@@ -85,27 +82,45 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets
+  // Stale-while-revalidate for same-origin static assets
   if (isStaticAsset(request)) {
     event.respondWith(
-      caches.open(STATIC_CACHE).then((cache) =>
-        cache.match(request).then((cached) => {
-          const networkFetch = fetch(request)
-            .then((response) => {
-              if (response && response.ok) {
-                cache.put(request, response.clone());
-              }
-              return response;
-            })
-            .catch(() => cached);
+      (async () => {
+        const cache = await caches.open(STATIC_CACHE);
+        const cached = await cache.match(request);
 
-          return cached || networkFetch;
-        })
-      )
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone()).catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkFetch);
+          return cached;
+        }
+
+        const networkResponse = await networkFetch;
+        return (
+          networkResponse ||
+          new Response("", { status: 504, statusText: "Gateway Timeout" })
+        );
+      })()
     );
     return;
   }
 
-  // Default network passthrough
-  event.respondWith(fetch(request));
+  // Safe network passthrough with fallback (prevents line 110 uncaught rejection)
+  event.respondWith(
+    fetch(request).catch(async () => {
+      const cached = await caches.match(request);
+      return (
+        cached ||
+        new Response("", { status: 503, statusText: "Service Unavailable" })
+      );
+    })
+  );
 });
