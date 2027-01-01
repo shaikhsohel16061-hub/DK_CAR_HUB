@@ -81,7 +81,6 @@
 
         .nav-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
-        /* MATCHED HOME, LOGIN & SELL LOGO LOCKUP */
         .logo-link {
             text-decoration: none;
             display: inline-flex;
@@ -179,6 +178,8 @@
 
         .nav-btn.home { background: var(--brand-soft); color: var(--brand-primary); }
         .nav-btn.home:hover { background: var(--brand-primary); color: #FFFFFF; }
+        .nav-btn.sell { background: #ECFDF5; color: #059669; }
+        .nav-btn.sell:hover { background: #059669; color: #FFFFFF; }
         .nav-btn.catalog { background: var(--brand-primary); color: #FFFFFF; }
 
         .mobile-top-actions { display: none; align-items: center; gap: 8px; }
@@ -195,10 +196,27 @@
             justify-content: center;
             text-decoration: none;
             cursor: pointer;
+            padding: 0;
             transition: transform 0.12s ease;
         }
 
+        .mobile-icon-btn svg { display: block; flex-shrink: 0; }
         .mobile-icon-btn:active { transform: scale(0.92); }
+
+        .profile-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
         .mobile-bottom-nav { display: none; }
 
         .buy-hero {
@@ -548,90 +566,6 @@
         .feat-cta { font-size: 13px; font-weight: 700; color: var(--brand-accent); }
         .feat-cta.sold-text { color: #DC2626; font-weight: 800; }
 
-        .feat-emi-panel {
-            background: #F8FAFC;
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 14px;
-            margin-bottom: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .emi-slider-row { display: flex; flex-direction: column; gap: 5px; }
-        .emi-slider-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .emi-slider-head label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.01em; }
-
-        .emi-val-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--brand-primary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .emi-inline-num {
-            width: 82px;
-            border: none;
-            border-bottom: 1.5px solid #CBD5E1;
-            background: transparent;
-            text-align: right;
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--brand-primary);
-            padding: 1px 2px;
-            outline: none;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .emi-inline-num:focus { border-bottom-color: var(--brand-accent); }
-
-        .emi-range {
-            --pct: 50%;
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 5px;
-            border-radius: 999px;
-            outline: none;
-            cursor: pointer;
-            background: linear-gradient(
-                to right,
-                var(--brand-accent) 0%,
-                var(--brand-accent) var(--pct),
-                #E2E8F0 var(--pct),
-                #E2E8F0 100%
-            );
-        }
-
-        .emi-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--brand-primary);
-            border: 2.5px solid #FFFFFF;
-            box-shadow: 0 2px 6px rgba(79, 29, 122, 0.35);
-            cursor: pointer;
-        }
-
-        .emi-output-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 8px;
-            border-top: 1px dashed var(--border-color);
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .emi-output-bar strong { color: #059669; font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-
         .feat-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 
         .btn-compact {
@@ -645,12 +579,12 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
+            border: none;
+            cursor: pointer;
         }
 
         .btn-call-pill { background: var(--brand-primary); color: #FFFFFF; }
         .btn-wa-pill { background: var(--whatsapp-green); color: #FFFFFF; }
-        .btn-call-soft { background: var(--brand-soft); color: var(--brand-primary); border-radius: 999px; }
-        .btn-wa-soft { background: #DCFCE7; color: #15803D; border-radius: 999px; }
 
         .empty-state {
             grid-column: 1 / -1;
@@ -660,9 +594,6 @@
             padding: 56px 24px;
             text-align: center;
         }
-
-        .empty-state h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-        .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 18px; }
 
         .photo-zoom-backdrop {
             display: none;
@@ -696,7 +627,6 @@
             justify-content: center;
         }
 
-        .zoom-close-btn:hover { background: rgba(255, 255, 255, 0.28); }
         .zoom-stage { position: relative; width: 100%; max-width: 1100px; height: 76vh; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
         .zoom-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
 
@@ -788,30 +718,6 @@
 
         .contact-desk-card.primary { border-color: #C4B5FD; background: #FAF5FF; }
 
-        .admin-card-controls {
-            background: #F5F3FF;
-            border-top: 1.5px solid #DDD6FE;
-            padding: 12px 16px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .admin-card-controls form { margin: 0; display: flex; }
-
-        .adm-btn { width: 100%; padding: 10px; min-height: 40px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-        .adm-edit { background: #3B82F6; color: #FFFFFF; }
-        .adm-photo { background: #4F1D7A; color: #FFFFFF; }
-        .adm-sold { background: #F59E0B; color: #FFFFFF; }
-        .adm-sold.is-sold { background: #10B981; color: #FFFFFF; }
-        .adm-del { background: #EF4444; color: #FFFFFF; }
-
-        .admin-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); z-index: 1200; align-items: center; justify-content: center; padding: 16px; }
-        .admin-modal-card { background: #FFFFFF; max-width: 600px; width: 100%; border-radius: 20px; padding: 24px; max-height: 92vh; overflow-y: auto; }
-        .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-        .admin-form-grid input, .admin-form-grid textarea { width: 100%; padding: 10px 12px; min-height: 42px; border-radius: 10px; border: 1.5px solid var(--border-color); font-size: 13px; font-weight: 600; }
-        .admin-form-grid label { font-size: 11px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; }
-
         @media (max-width: 768px) {
             body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
             .admin-mode-bar { padding: 8px 12px; font-size: 11px; gap: 6px; }
@@ -875,7 +781,6 @@
             .filters-drawer.open { grid-template-columns: 1fr; padding: 14px; }
             .section { padding: 24px 12px 6px; }
             .featured-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 28px; }
-            .admin-form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -892,18 +797,13 @@
         {%- endif -%}
     {%- endmacro %}
 
-    {% set home_url = url_for('home') if 'home' in (config.get('VIEW_FUNCS', {}) or {}) else '/home' %}
-    {% if is_admin is sameas true %}
-        {% set profile_url = url_for('admin_dashboard') if 'admin_dashboard' in (config.get('VIEW_FUNCS', {}) or {}) else '/admin' %}
-    {% else %}
-        {% set profile_url = url_for('profile') if 'profile' in (config.get('VIEW_FUNCS', {}) or {}) else home_url %}
-    {% endif %}
+    {% set is_admin_user = is_admin in [true, 1, 'true', 'True', '1'] %}
 
-    {% if is_admin is sameas true %}
+    {% if is_admin_user %}
     <div class="admin-mode-bar">
-        <span>&#128274; Admin Mode Active — Edit Details, Upload Photos, Mark Sold, or Delete Any Vehicle</span>
+        <span>&#128274; Admin Mode Active — Manage Buy Overview &amp; Inventory</span>
         <div style="display:flex;gap:8px;align-items:center;">
-            <a href="{{ profile_url }}">&larr; Admin Dashboard</a>
+            <a href="/admin">&larr; Admin Dashboard</a>
             <a href="/logout" style="background:#DC2626;">Admin Logout</a>
         </div>
     </div>
@@ -916,7 +816,7 @@
                     src="{{ url_for('static', filename='icons/icon-192.png') }}?v=4"
                     alt="DK"
                     class="logo"
-                    onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                    onerror="this.onerror=null; this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';"
                 >
                 <span class="brand-wordmark">DK Cars</span>
                 <div id="logoFallback" class="logo-fallback">
@@ -939,6 +839,7 @@
 
         <div class="nav-actions">
             <a href="/home" class="nav-btn home">Home</a>
+            <a href="/sell" class="nav-btn sell">Sell Car</a>
             <a href="/cars" id="navAllCarsBtn" class="nav-btn catalog">Browse All Cars &rarr;</a>
         </div>
 
@@ -946,10 +847,368 @@
             <button type="button" class="mobile-icon-btn" aria-label="Contact Us" onclick="openBuyContactModal()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
             </button>
-            <a href="{{ profile_url }}" class="mobile-icon-btn" aria-label="Profile">
+            {% if user_mobile %}
+            <a href="/cars" class="mobile-icon-btn" aria-label="Profile" title="{{ user_name or 'Profile' }}">
+                <span class="profile-avatar">{{ (user_name or 'U')[:1]|upper }}</span>
+            </a>
+            {% elif is_admin_user %}
+            <a href="/admin" class="mobile-icon-btn" aria-label="Admin Dashboard">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
             </a>
+            {% else %}
+            <a href="/home" class="mobile-icon-btn" aria-label="Home">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+            {% endif %}
         </div>
     </nav>
 
-    <!-- Rest of buy.html unchanged -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+        <a href="/home" class="bottom-nav-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+        </a>
+        <a href="/cars" class="bottom-nav-item active" aria-current="page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <span>Buy</span>
+        </a>
+        <a href="/sell" class="bottom-nav-item sell">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>Sell Car</span>
+        </a>
+    </nav>
+
+    <section class="buy-hero">
+        <div class="hero-badge">DK Assured Used Cars</div>
+        <h1>Find Your Next Verified Car</h1>
+        <p>Search by model, brand, fuel, transmission, or budget — or jump straight into the full catalog.</p>
+        <a href="/cars" class="btn-primary-large">Explore Full Inventory &rarr;</a>
+    </section>
+
+    <div class="search-wrapper">
+        <form class="search-toolbar" id="buySearchForm" action="/cars" method="GET">
+            <div class="search-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" name="q" id="buySearchInput" class="search-input" placeholder="Search Swift, Creta, Baleno, Automatic, Diesel...">
+            </div>
+            <button type="button" id="buyFilterToggle" class="filter-toggle-btn" aria-expanded="false" aria-controls="buyFiltersDrawer">
+                Filters <span id="buyFilterBadge" class="filter-count-badge">0</span>
+            </button>
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <div class="filters-drawer" id="buyFiltersDrawer">
+            <div class="filter-group">
+                <label for="buyBrandSelect">Brand</label>
+                <select id="buyBrandSelect" class="filter-select">
+                    <option value="">All Brands</option>
+                    <option value="Maruti Suzuki">Maruti Suzuki</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Tata">Tata</option>
+                    <option value="Mahindra">Mahindra</option>
+                    <option value="Toyota">Toyota</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="buyFuelSelect">Fuel Type</label>
+                <select id="buyFuelSelect" class="filter-select">
+                    <option value="">All Fuels</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                    <option value="Electric">Electric</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="buyBudgetSelect">Max Budget</label>
+                <select id="buyBudgetSelect" class="filter-select">
+                    <option value="">Any Budget</option>
+                    <option value="300000">Under ₹3 Lakhs</option>
+                    <option value="500000">Under ₹5 Lakhs</option>
+                    <option value="1000000">Under ₹10 Lakhs</option>
+                    <option value="2500000">Under ₹25 Lakhs</option>
+                </select>
+            </div>
+            <div class="drawer-actions">
+                <button type="button" class="reset-btn" id="buyResetBtn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Quick Categories</h2>
+                <p>Filter the full catalog directly by body style or transmission</p>
+            </div>
+            <a href="/cars" class="view-all-link">View All Cars &rarr;</a>
+        </div>
+        <div class="quick-pills-grid">
+            <a href="/cars?q=Automatic" class="type-card">Automatic Cars</a>
+            <a href="/cars?fuel=Petrol" class="type-card">Petrol Cars</a>
+            <a href="/cars?fuel=Diesel" class="type-card">Diesel Cars</a>
+            <a href="/cars?fuel=CNG" class="type-card">CNG Cars</a>
+            <a href="/cars?price=500000" class="type-card">Under ₹5 Lakh</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-top">
+            <div>
+                <h2>Featured Vehicles</h2>
+                <p>Recently listed cars — click any photo to zoom</p>
+            </div>
+            <a href="/cars" class="view-all-link">See Full Catalog &rarr;</a>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+            {% set photos_lookup = extra_photos_map | default({}) %}
+            {% for car in (featured_vehicles or []) %}
+            {% set extra_list = photos_lookup.get(car[0]|string, []) %}
+            {% set all_photos = (([car[14]] if car[14] else []) + extra_list)[:6] %}
+            <div class="feat-card" data-brand="{{ car[4] }}" data-fuel="{{ car[7] }}" data-price="{{ car[13] }}" data-location="{{ car[11] }}">
+                <div class="feat-img-wrap {{ 'is-sold' if car[15] == 'Sold' else '' }}" data-photos="{{ (all_photos | tojson) | forceescape }}" data-idx="0" onclick="openFeatZoom(this)">
+                    <span class="verified-badge">DK Assured</span>
+                    {% if car[15] == 'Sold' %}<span class="sold-ribbon">SOLD OUT</span>{% endif %}
+                    {% if all_photos|length > 0 %}
+                    <img src="{{ photo_url(all_photos[0]) }}" alt="{{ car[4] }} {{ car[5] }}" onerror="this.onerror=null; this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                    <div class="no-photo-label" style="display:none;">Photo unavailable</div>
+                    {% if all_photos|length > 1 %}
+                    <button type="button" class="feat-arrow prev" onclick="event.stopPropagation(); stepFeatPhoto(this.parentElement, -1)">&#8249;</button>
+                    <button type="button" class="feat-arrow next" onclick="event.stopPropagation(); stepFeatPhoto(this.parentElement, 1)">&#8250;</button>
+                    {% endif %}
+                    <span class="feat-photo-badge">1 / {{ all_photos|length }}</span>
+                    {% else %}
+                    <div class="no-photo-label">No photo uploaded</div>
+                    {% endif %}
+                </div>
+
+                <div class="feat-body">
+                    <a href="/cars?q={{ (car[4] ~ ' ' ~ car[5]) | urlencode }}" class="feat-link-area">
+                        <div class="feat-title">{{ car[4] }} {{ car[5] }}</div>
+                        <div class="feat-meta">{{ car[6] }} &bull; {{ car[9] }} km &bull; {{ car[7] }} &bull; {{ car[8] }} &bull; {{ car[11] }}</div>
+                        <div class="feat-desc">{{ car[12] or 'Verified vehicle inspected by DK Cars.' }}</div>
+                    </a>
+                    <div class="feat-footer">
+                        <div class="feat-price" data-raw-price="{{ car[13] }}">₹{{ car[13] }}</div>
+                        <span class="feat-cta {{ 'sold-text' if car[15] == 'Sold' else '' }}">{{ 'Sold Out' if car[15] == 'Sold' else 'View in Catalog →' }}</span>
+                    </div>
+                    <div class="feat-contact-row">
+                        <button type="button" class="btn-compact btn-call-pill" onclick="openBuyContactModal('{{ car[4] }} {{ car[5] }} ({{ car[6] }})')">Call</button>
+                        <a href="https://wa.me/917013953342?text={{ ('Hi DK Cars, I am interested in ' ~ car[4] ~ ' ' ~ car[5] ~ ' (' ~ car[6] ~ ') - ₹' ~ car[13]) | urlencode }}" target="_blank" rel="noopener" class="btn-compact btn-wa-pill">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>Browse our full inventory</h3>
+                <p>See all currently available vehicles on the catalog page.</p>
+                <a href="/cars" class="btn-primary-large">Open Cars Catalog</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- PHOTO ZOOM LIGHTBOX -->
+    <div class="photo-zoom-backdrop" id="featZoomModal" onclick="if(event.target === this) closeFeatZoom()">
+        <button type="button" class="zoom-close-btn" onclick="closeFeatZoom()" aria-label="Close">&times;</button>
+        <div class="zoom-stage" id="featZoomStage">
+            <button type="button" class="zoom-nav-btn prev" id="featZoomPrev" onclick="stepFeatZoom(-1)">&#8249;</button>
+            <img id="featZoomImg" src="" alt="Vehicle Photo">
+            <button type="button" class="zoom-nav-btn next" id="featZoomNext" onclick="stepFeatZoom(1)">&#8250;</button>
+        </div>
+        <div class="zoom-counter-pill" id="featZoomCounter">1 / 1</div>
+        <div class="zoom-thumbs" id="featZoomThumbs"></div>
+    </div>
+
+    <!-- CONTACT DESK MODAL -->
+    <div class="contact-modal-backdrop" id="buyContactModal" onclick="if(event.target === this) closeBuyContactModal()">
+        <div class="contact-modal-box">
+            <button type="button" class="contact-close-btn" onclick="closeBuyContactModal()" aria-label="Close">&times;</button>
+            <h3 style="font-size:20px;font-weight:800;">Contact DK Cars</h3>
+            <p id="buyContactSub" style="font-size:13px;color:var(--text-muted);margin-top:4px;">Buy &amp; Inspection Desk</p>
+            <div class="contact-desk-card primary">
+                <div style="text-align:left;">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">PRIMARY</div>
+                    <div style="font-size:17px;font-weight:800;">7013953342</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <a href="tel:7013953342" class="btn-compact btn-call-pill">Call</a>
+                    <a id="buyWaLink" href="https://wa.me/917013953342" target="_blank" rel="noopener" class="btn-compact btn-wa-pill">WhatsApp</a>
+                </div>
+            </div>
+            <div class="contact-desk-card">
+                <div style="text-align:left;">
+                    <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY</div>
+                    <div style="font-size:17px;font-weight:800;">7989957721</div>
+                </div>
+                <a href="tel:7989957721" class="btn-compact btn-call-pill">Call</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+            });
+        }
+
+        function resolvePhotoUrl(entry) {
+            if (!entry) return '/static/icons/icon-192.png?v=4';
+            if (entry.startsWith('http://') || entry.startsWith('https://') || entry.startsWith('/')) return entry;
+            return `/static/uploads/${entry}`;
+        }
+
+        function stepFeatPhoto(wrap, delta) {
+            let photos = [];
+            try { photos = JSON.parse(wrap.dataset.photos || '[]'); } catch (_) {}
+            if (photos.length <= 1) return;
+            const idx = (parseInt(wrap.dataset.idx || '0', 10) + delta + photos.length) % photos.length;
+            wrap.dataset.idx = idx;
+            const img = wrap.querySelector('img');
+            if (img) {
+                img.onerror = () => { img.onerror = null; img.style.display = 'none'; };
+                img.style.display = 'block';
+                img.src = resolvePhotoUrl(photos[idx]);
+            }
+            const badge = wrap.querySelector('.feat-photo-badge');
+            if (badge) badge.textContent = `${idx + 1} / ${photos.length}`;
+        }
+
+        let featZoomPhotos = [];
+        let featZoomIdx = 0;
+
+        function openFeatZoom(wrap) {
+            try { featZoomPhotos = JSON.parse(wrap.dataset.photos || '[]'); } catch (_) { featZoomPhotos = []; }
+            if (!featZoomPhotos.length) return;
+            featZoomIdx = parseInt(wrap.dataset.idx || '0', 10) || 0;
+            renderFeatZoom();
+            document.getElementById('featZoomModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeatZoom() {
+            document.getElementById('featZoomModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function renderFeatZoom() {
+            const img = document.getElementById('featZoomImg');
+            img.onerror = () => { img.onerror = null; img.src = '/static/icons/icon-192.png?v=4'; };
+            img.src = resolvePhotoUrl(featZoomPhotos[featZoomIdx]);
+            document.getElementById('featZoomCounter').textContent = `${featZoomIdx + 1} / ${featZoomPhotos.length}`;
+            const thumbs = document.getElementById('featZoomThumbs');
+            thumbs.innerHTML = '';
+            featZoomPhotos.forEach((p, i) => {
+                const t = document.createElement('img');
+                t.onerror = () => { t.onerror = null; t.src = '/static/icons/icon-192.png?v=4'; };
+                t.src = resolvePhotoUrl(p);
+                t.className = `zoom-thumb-img ${i === featZoomIdx ? 'active' : ''}`;
+                t.onclick = () => { featZoomIdx = i; renderFeatZoom(); };
+                thumbs.appendChild(t);
+            });
+        }
+
+        function stepFeatZoom(delta) {
+            if (featZoomPhotos.length <= 1) return;
+            featZoomIdx = (featZoomIdx + delta + featZoomPhotos.length) % featZoomPhotos.length;
+            renderFeatZoom();
+        }
+
+        function openBuyContactModal(carLabel) {
+            const sub = document.getElementById('buyContactSub');
+            const wa = document.getElementById('buyWaLink');
+            if (carLabel) {
+                sub.textContent = `Enquiring for: ${carLabel}`;
+                wa.href = `https://wa.me/917013953342?text=${encodeURIComponent('Hi DK Cars, I am interested in ' + carLabel)}`;
+            } else {
+                sub.textContent = 'Buy & Inspection Desk';
+                wa.href = 'https://wa.me/917013953342';
+            }
+            document.getElementById('buyContactModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBuyContactModal() {
+            document.getElementById('buyContactModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        const toggleBtn = document.getElementById('buyFilterToggle');
+        const drawer = document.getElementById('buyFiltersDrawer');
+        const badge = document.getElementById('buyFilterBadge');
+        const brandSel = document.getElementById('buyBrandSelect');
+        const fuelSel = document.getElementById('buyFuelSelect');
+        const budgetSel = document.getElementById('buyBudgetSelect');
+        const citySel = document.getElementById('buyCitySelect');
+        const searchForm = document.getElementById('buySearchForm');
+
+        toggleBtn.addEventListener('click', () => {
+            const open = !drawer.classList.contains('open');
+            drawer.classList.toggle('open', open);
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        function updateBuyBadge() {
+            const n = [brandSel.value, fuelSel.value, budgetSel.value].filter(Boolean).length;
+            badge.textContent = n;
+            badge.classList.toggle('visible', n > 0);
+        }
+
+        [brandSel, fuelSel, budgetSel].forEach(el => el.addEventListener('change', updateBuyBadge));
+
+        document.getElementById('buyResetBtn').addEventListener('click', () => {
+            brandSel.value = '';
+            fuelSel.value = '';
+            budgetSel.value = '';
+            if (citySel) citySel.value = '';
+            updateBuyBadge();
+        });
+
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const params = new URLSearchParams();
+            const q = document.getElementById('buySearchInput').value.trim();
+            if (q) params.set('q', q);
+            if (brandSel.value) params.set('brand', brandSel.value);
+            if (fuelSel.value) params.set('fuel', fuelSel.value);
+            if (budgetSel.value) params.set('price', budgetSel.value);
+            if (citySel && citySel.value) params.set('city', citySel.value);
+            const qs = params.toString();
+            window.location.href = qs ? `/cars?${qs}` : '/cars';
+        });
+
+        document.querySelectorAll('.feat-price[data-raw-price]').forEach(el => {
+            const num = parseFloat(String(el.dataset.rawPrice || '0').replace(/[^0-9.]/g, ''));
+            if (Number.isFinite(num) && num > 0) el.textContent = `₹${num.toLocaleString('en-IN')}`;
+        });
+
+        (function initMobileBottomNav() {
+            const nav = document.getElementById('mobileBottomNav');
+            if (!nav) return;
+            let lastY = window.scrollY;
+            let timer = null;
+            window.addEventListener('scroll', () => {
+                if (window.innerWidth > 768) { nav.classList.remove('nav-hidden'); return; }
+                const y = window.scrollY;
+                if (y > lastY + 2 && y > 80) nav.classList.add('nav-hidden');
+                else if (y < lastY - 2 || y <= 40) nav.classList.remove('nav-hidden');
+                lastY = y;
+                clearTimeout(timer);
+                timer = setTimeout(() => nav.classList.remove('nav-hidden'), 250);
+            }, { passive: true });
+        })();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeFeatZoom(); closeBuyContactModal(); }
+            else if (document.getElementById('featZoomModal').classList.contains('open')) {
+                if (e.key === 'ArrowLeft') stepFeatZoom(-1);
+                if (e.key === 'ArrowRight') stepFeatZoom(1);
+            }
+        });
+    </script>
+</body>
+
+</html>
