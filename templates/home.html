@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DK Cars — Buy &amp; Sell Verified Used Cars</title>
 
-    <!-- PWA & APP ICONS (replace icons/icon-192.png with the purple-themed DK Cars icon) -->
+    <!-- PWA & APP ICONS -->
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
@@ -76,13 +76,14 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            gap: 12px;
             flex-shrink: 0;
         }
 
         .logo {
-            height: 54px;
-            width: 54px;
-            border-radius: 14px;
+            height: 48px;
+            width: 48px;
+            border-radius: 13px;
             object-fit: cover;
             display: block;
             background: var(--brand-dark);
@@ -90,26 +91,38 @@
             box-shadow: 0 6px 16px rgba(46, 5, 78, 0.18);
         }
 
+        .brand-wordmark {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
         .logo-fallback {
             display: none;
             align-items: center;
             gap: 10px;
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 800;
             color: var(--brand-primary);
             letter-spacing: -0.02em;
+            line-height: 1;
             text-decoration: none;
         }
 
         .logo-fallback-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             background: var(--brand-primary);
-            color: white;
-            border-radius: 10px;
+            color: #FFFFFF;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         /* LOCATION SELECTOR BAR */
@@ -440,8 +453,10 @@
         @media (max-width: 768px) {
             .navbar { padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo profile" "location logout"; align-items: center; gap: 10px 12px; }
             .nav-left, .nav-right { display: contents; }
-            .logo-link { grid-area: logo; justify-self: start; }
-            .logo { height: 40px; width: 40px; border-radius: 10px; }
+            .logo-link { grid-area: logo; justify-self: start; gap: 9px; }
+            .logo { height: 38px; width: 38px; border-radius: 10px; }
+            .brand-wordmark, .logo-fallback { font-size: 19px; }
+            .logo-fallback-icon { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
             .profile-pill { grid-area: profile; justify-self: end; padding: 4px; min-width: 40px; min-height: 40px; justify-content: center; gap: 0; }
             .profile-name { display: none; }
             .profile-avatar { width: 32px; height: 32px; font-size: 12px; }
@@ -485,11 +500,10 @@
     <nav class="navbar">
         <div class="nav-left">
             <a href="/home" class="logo-link">
-                <img src="{{ url_for('static', filename='logo-purple.png') }}" alt="DK Cars" class="logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" alt="DK" class="logo" onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                <span class="brand-wordmark">DK Cars</span>
                 <div id="logoFallback" class="logo-fallback">
-                    <span class="logo-fallback-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-                    </span>
+                    <span class="logo-fallback-icon">DK</span>
                     DK Cars
                 </div>
             </a>
