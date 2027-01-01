@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#2E1065">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/static/manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=4">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=4">
     <title>Available Cars Catalog | DK Cars</title>
@@ -1744,7 +1744,7 @@
                     src="{{ url_for('static', filename='icons/icon-192.png') }}?v=4"
                     alt="DK"
                     class="logo"
-                    onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                    onerror="this.onerror=null; this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';"
                 >
                 <span class="brand-wordmark">DK Cars</span>
                 <div id="logoFallback" class="logo-fallback">
@@ -1980,7 +1980,7 @@
                 <img
                     src="{{ photo_url(all_photos[0]) }}"
                     alt="{{ car[4] }} {{ car[5] }}"
-                    onerror="this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('no-photo-msg')) this.nextElementSibling.style.display='flex';"
+                    onerror="this.onerror=null; this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('no-photo-msg')) this.nextElementSibling.style.display='flex';"
                 >
                 <div class="no-photo-msg" style="display:none;">Photo unavailable</div>
                 {% if all_photos|length > 1 %}
@@ -2352,9 +2352,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js', { scope: '/' })
-                    .then(reg => reg.update())
-                    .catch(() => {});
+                navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
             });
         }
 
@@ -2518,6 +2516,12 @@
             wrap.dataset.idx = idx;
             const img = wrap.querySelector('img');
             if (img) {
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.style.display = 'none';
+                    const fallbackMsg = wrap.querySelector('.no-photo-msg');
+                    if (fallbackMsg) fallbackMsg.style.display = 'flex';
+                };
                 img.style.display = 'block';
                 img.src = resolvePhotoUrl(photos[idx]);
             }
@@ -2569,6 +2573,10 @@
             const prevBtn = document.getElementById('zoomPrevBtn');
             const nextBtn = document.getElementById('zoomNextBtn');
 
+            mainImg.onerror = () => {
+                mainImg.onerror = null;
+                mainImg.src = '/static/icons/icon-192.png?v=4';
+            };
             mainImg.src = resolvePhotoUrl(zoomPhotos[zoomIdx]);
             counter.textContent = `${zoomIdx + 1} / ${zoomPhotos.length}`;
 
@@ -2579,6 +2587,10 @@
             thumbs.innerHTML = '';
             zoomPhotos.forEach((p, idx) => {
                 const t = document.createElement('img');
+                t.onerror = () => {
+                    t.onerror = null;
+                    t.src = '/static/icons/icon-192.png?v=4';
+                };
                 t.src = resolvePhotoUrl(p);
                 t.className = `zoom-thumb-img ${idx === zoomIdx ? 'active' : ''}`;
                 t.onclick = () => {
