@@ -8,9 +8,9 @@
 
     <!-- PWA & APP ICONS -->
     <link rel="manifest" href="/static/manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
-    <meta name="theme-color" content="#4F1D7A">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=4">
+    <meta name="theme-color" content="#2E1065">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
             --brand-deep: #3B0764;
             --brand-indigo: #1E1B4B;
             --brand-accent: #7C3AED;
-            --brand-dark: #1E1B4B;
+            --brand-dark: #2E054E;
             --brand-soft: #F3E8FF;
             --whatsapp-green: #16A34A;
             --text-main: #0F172A;
@@ -169,38 +169,59 @@
             margin-bottom: 28px;
         }
 
-        .brand-link {
+        /* MATCHED HOME LOGO LOCKUP */
+        .logo-link {
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
         .logo {
             height: 48px;
-            width: auto;
+            width: 48px;
+            padding: 2px;
+            border-radius: 13px;
             object-fit: contain;
             display: block;
+            background: var(--brand-dark);
+            border: 1.5px solid rgba(79, 29, 122, 0.25);
+            box-shadow: 0 6px 16px rgba(46, 5, 78, 0.18);
+        }
+
+        .brand-wordmark {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--brand-primary);
+            letter-spacing: -0.02em;
+            line-height: 1;
         }
 
         .logo-fallback {
             display: none;
             align-items: center;
             gap: 10px;
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 800;
             color: var(--brand-primary);
             letter-spacing: -0.02em;
+            line-height: 1;
+            text-decoration: none;
         }
 
         .logo-fallback-icon {
-            width: 36px;
-            height: 36px;
+            width: 40px;
+            height: 40px;
             background: var(--brand-primary);
             color: #FFFFFF;
-            border-radius: 10px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         /* Filled Purple/Indigo Admin Login Pill */
@@ -516,7 +537,6 @@
                 background: transparent;
             }
 
-            /* Compact Spinny-like white auth sheet on top */
             .auth-panel {
                 order: 1;
                 min-height: auto;
@@ -533,8 +553,26 @@
                 margin-bottom: 4px;
             }
 
+            .logo-link {
+                gap: 9px;
+            }
+
             .logo {
                 height: 38px;
+                width: 38px;
+                border-radius: 10px;
+            }
+
+            .brand-wordmark,
+            .logo-fallback {
+                font-size: 19px;
+            }
+
+            .logo-fallback-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 13px;
+                border-radius: 9px;
             }
 
             .admin-pill-btn {
@@ -573,7 +611,6 @@
                 padding-top: 14px;
             }
 
-            /* Continuous purple/indigo showcase sheet right below */
             .showcase-panel {
                 order: 2;
                 min-height: auto;
@@ -630,17 +667,16 @@
         <section class="auth-panel" aria-label="Login Panel">
             <div>
                 <div class="auth-topbar">
-                    <a href="/" class="brand-link" aria-label="DK Cars">
+                    <a href="/" class="logo-link" aria-label="DK Cars">
                         <img
-                            src="/static/logo.png"
-                            alt="DK Cars"
+                            src="{{ url_for('static', filename='icons/icon-192.png') }}?v=4"
+                            alt="DK"
                             class="logo"
-                            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+                            onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';"
                         >
+                        <span class="brand-wordmark">DK Cars</span>
                         <div id="logoFallback" class="logo-fallback">
-                            <span class="logo-fallback-icon">
-                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-                            </span>
+                            <span class="logo-fallback-icon">DK</span>
                             DK Cars
                         </div>
                     </a>
