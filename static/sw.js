@@ -1,9 +1,11 @@
-const CACHE_VERSION = "dk-car-hub-v20261230-1";
+const CACHE_VERSION = "dk-car-hub-v20270101-1";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
+
+// Only precache assets that are guaranteed to exist with 200 OK
 const STATIC_ASSETS = [
-  "/static/logo.png",
-  "/static/manifest.json"
+  "/static/manifest.json",
+  "/static/icons/icon-192.png?v=4"
 ];
 
 function isCatalogOrSellPage(url) {
@@ -14,7 +16,16 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(STATIC_CACHE)
-      .then((cache) => cache.addAll(STATIC_ASSETS).catch(() => {}))
+      .then((cache) =>
+        Promise.allSettled(
+          STATIC_ASSETS.map((asset) =>
+            fetch(asset, { cache: "no-store" }).then((res) => {
+              if (res && res.ok) return cache.put(asset, res);
+              return null;
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -39,7 +50,7 @@ function isStaticAsset(request) {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return false;
   if (!url.pathname.startsWith("/static/")) return false;
-  if (url.pathname.startsWith("/static/sw.js")) return false;
+  if (url.pathname === "/sw.js" || url.pathname.endsWith("/sw.js")) return false;
   return /\.(png|jpe?g|webp|gif|svg|ico|css|js|woff2?|json)$/i.test(url.pathname);
 }
 
@@ -52,28 +63,40 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
   const isHtmlNav =
     request.mode === "navigate" || request.headers.get("accept")?.includes("text/html");
 
   // Network-first for HTML navigations so auth/admin state and fresh listings stay accurate
-  if (isHtmlNav && url.origin === self.location.origin) {
+  if (isHtmlNav) {
     event.respondWith(
       (async () => {
         try {
           const networkResponse = await fetch(request);
-          if (networkResponse && networkResponse.ok && isCatalogOrSellPage(url)) {
+          // Do not cache authenticated/admin query views in PAGES_CACHE
+          const hasAdminParam = url.searchParams.has("admin");
+          if (
+            networkResponse &&
+            networkResponse.ok &&
+            !hasAdminParam &&
+            isCatalogOrSellPage(url)
+          ) {
             const cache = await caches.open(PAGES_CACHE);
             cache.put(request, networkResponse.clone()).catch(() => {});
           }
           return networkResponse;
         } catch (_) {
-          if (isCatalogOrSellPage(url)) {
+          if (!url.searchParams.has("admin") && isCatalogOrSellPage(url)) {
             const pageCache = await caches.open(PAGES_CACHE);
             const cached = await pageCache.match(request);
             if (cached) return cached;
           }
           return new Response("Offline — please reconnect to view latest listings.", {
             status: 503,
+            statusText: "Service Unavailable",
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });
         }
@@ -82,12 +105,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for same-origin static assets
+  // Stale-while-revalidate for same-origin static assets (ignoreSearch for ?v=4 cache-busting)
   if (isStaticAsset(request)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(STATIC_CACHE);
-        const cached = await cache.match(request);
+        const cached = await cache.match(request, { ignoreSearch: true });
 
         const networkFetch = fetch(request)
           .then((response) => {
@@ -113,7 +136,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Safe network passthrough with fallback (prevents line 110 uncaught rejection)
+  // Safe network passthrough with fallback
   event.respondWith(
     fetch(request).catch(async () => {
       const cached = await caches.match(request);
