@@ -8,8 +8,8 @@
 
     <!-- PWA & APP ICONS -->
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=3">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <meta name="theme-color" content="#2E1065">
 
     <!-- Prefetch primary routes for snappy transitions -->
@@ -83,9 +83,8 @@
         .logo {
             height: 48px;
             width: 48px;
-            padding: 2px;
             border-radius: 13px;
-            object-fit: contain;
+            object-fit: cover;
             display: block;
             background: var(--brand-dark);
             border: 1.5px solid rgba(79, 29, 122, 0.25);
@@ -501,7 +500,7 @@
     <nav class="navbar">
         <div class="nav-left">
             <a href="/home" class="logo-link">
-                <img src="{{ url_for('static', filename='icons/icon-192.png') }}?v=3" alt="DK" class="logo" onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" alt="DK" class="logo" onerror="this.style.display='none'; document.querySelector('.brand-wordmark').style.display='none'; document.getElementById('logoFallback').style.display='flex';">
                 <span class="brand-wordmark">DK Cars</span>
                 <div id="logoFallback" class="logo-fallback">
                     <span class="logo-fallback-icon">DK</span>
